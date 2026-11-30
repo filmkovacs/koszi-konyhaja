@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Koszi konyhája</title>
+<meta name="description" content="Fehérjedús receptek Koszinak: egyszerű, gyors, finom.">
+<meta name="theme-color" content="#ff7a00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Koszi konyhája">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="view" tabindex="-1"></main>
+<nav class="tabs" aria-label="Fő menü">
+ <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Kezdő</a>
+ <a href="#/receptek" data-tab="receptek"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z M9 9h7 M9 13h7 M9 17h4"/></svg>Receptek</a>
+ <a href="#/lista" data-tab="lista"><svg viewBox="0 0 24 24"><path d="M4 6h2 M9 6h11 M4 12h2 M9 12h11 M4 18h2 M9 18h11"/></svg>Bevásárlás<span class="badge" id="listBadge" hidden></span></a>
+ <a href="#/kedvencek" data-tab="kedvencek"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Kedvencek</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="foods.js"></script>
+<script src="recipes.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

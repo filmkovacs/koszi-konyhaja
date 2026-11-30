@@ -1,0 +1,33 @@
+// Tápérték 100 g-ra: [kcal, fehérje g, szénhidrát g, zsír g]. Nyers/száraz állapot, ahol számít.
+// Forrás: általános tápanyagtáblázatok (USDA FoodData Central, átlagolt értékek, kerekítve).
+window.FOODS = {
+  csirkemell:[110,23,0,1.5], csirkecomb:[150,19,0,8], csirkedarált:[143,17.4,0,8],
+  pulykamell:[105,24,0,1], pulykasonka:[105,18,2,3], pulykakolbasz:[165,16,2,10],
+  marhadarált5:[137,21,0,5], marhadarált10:[176,20,0,10], sertéskaraj:[143,21,0,6], bacon:[400,13,1,38],
+  lazac:[208,20,0,13], tonhalkonzerv:[116,26,0,1], tonhalsteak:[109,24,0,1], garnéla:[85,20,0,0.5],
+  tőkehal:[82,18,0,0.7], tojás:[143,12.6,0.7,9.5], tojásfehérje:[52,11,0.7,0.2],
+  skyr:[63,11,4,0.2], görögjoghurt0:[59,10,3.6,0.4], görögjoghurt2:[73,10,3.9,2], natúrjoghurt:[61,3.5,4.7,3.3],
+  túró:[90,13,3.5,2.5], cottage:[98,11,3.4,4.3], mozzarellalight:[160,23,1,7], mozzarella:[250,18,2,19],
+  parmezán:[392,36,0,26], cheddar:[403,25,1.3,33], feta:[264,14,4,21], főzőtejszín:[115,3,4,9],
+  tej15:[46,3.4,4.8,1.5], fehérjepor:[380,78,8,5], kazeinpor:[360,80,5,2], mogyoróvaj:[588,25,20,50],
+  vaj:[717,0.9,0.1,81], olívaolaj:[884,0,0,100], kókusztejlight:[75,0.7,3,7], kesudió:[553,18,30,44],
+  rizs:[360,7,79,0.6], basmati:[355,8,78,0.9], penne:[353,12.5,71,1.5], fehérjetészta:[352,24,55,2.5],
+  spagetti:[353,12.5,71,1.5], linguine:[353,12.5,71,1.5], lasagnelap:[350,12,72,1.5], orzo:[357,13,72,1.5],
+  makaróni:[353,12.5,71,1.5], gnocchi:[155,4,33,0.5], bulgur:[342,12,76,1.3], zabpehely:[372,13.5,58.7,7],
+  krumpli:[77,2,17,0.1], édesburgonya:[86,1.6,20,0.1], tortilla:[310,8.5,51,7.5], teljeskiörlésűtortilla:[290,9.5,45,7],
+  pita:[275,9,55,1.2], kenyér:[250,9,47,3], liszt:[364,10,76,1], kukoricakeményítő:[381,0.3,91,0.1],
+  csicseriborsókonzerv:[120,7,17,2.6], vörösbabkonzerv:[100,7,15,0.5], kukoricakonzerv:[80,2.5,15,1.2],
+  edamame:[121,12,9,5], zöldborsó:[81,5.4,14,0.4], brokkoli:[34,2.8,7,0.4], cukkini:[17,1.2,3.1,0.3],
+  spenót:[23,2.9,3.6,0.4], paprika:[31,1,6,0.3], hagyma:[40,1.1,9.3,0.1], lilahagyma:[40,1.1,9.3,0.1],
+  fokhagyma:[149,6.4,33,0.5], gyömbér:[80,1.8,18,0.8], paradicsom:[18,0.9,3.9,0.2], koktélparadicsom:[18,0.9,3.9,0.2],
+  paradicsompüré:[82,4.3,19,0.5], passata:[32,1.4,6,0.2], hámozottparadicsom:[24,1.2,4,0.2], uborka:[15,0.7,3.6,0.1],
+  saláta:[15,1.4,2.9,0.2], gomba:[22,3.1,3.3,0.3], répa:[41,0.9,10,0.2], avokádó:[160,2,8.5,14.7],
+  lime:[30,0.7,10.5,0.2], citrom:[29,1.1,9,0.3], banán:[89,1.1,23,0.3], bogyós:[50,0.8,12,0.3],
+  datolya:[282,2.5,75,0.4], méz:[304,0.3,82,0], juharszirup:[260,0,67,0.1], kakaópor:[228,19.6,58,13.7],
+  étcsoki:[580,7.8,46,43], édesítő:[0,0,0,0], szójaszósz:[53,8,4.9,0.6], teriyaki:[89,5.9,15.6,0.1],
+  sriracha:[93,1.9,19,0.9], csípősszósz:[12,0.5,0.8,0.4], pesztó:[460,5,6,45], salsa:[36,1.5,7,0.2],
+  currypaszta:[120,2,12,7], tandoorifűszer:[250,10,45,8], fűszer:[0,0,0,0], alaplé:[5,0.5,0.5,0.2],
+  szezám:[573,17.7,23,49.7], mogyoró:[567,25.8,16,49], sütőpor:[0,0,0,0], tojássárgája:[322,16,3.6,27],
+  zabliszt:[404,14.7,65.7,9.1], rizsecet:[18,0,0.04,0], szezámolaj:[884,0,0,100], kókuszreszelék:[660,6.9,24,64],
+  krémsajtlight:[170,8,6,13], zabkeksz:[440,7,65,17], pankó:[395,13,77,4], kecsap:[100,1.2,24,0.1]
+};
