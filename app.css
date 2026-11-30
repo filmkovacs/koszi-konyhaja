@@ -189,3 +189,18 @@ section{margin-top:24px}
 .wbox .btn:not(.ghost){background:#111;color:#fff}
 .warrow{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);transform:translateX(-50%);font:900 40px Rubik,sans-serif;color:#fff;animation:bob 1s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,8px)}}
+
+.tag.own{background:#4a90ff;color:#fff}
+.addBtn{margin-top:14px;min-height:46px;font-size:16px}
+.own label{display:block;font-weight:700;font-size:14px;margin-top:14px}
+.own label small,.own legend small{font-weight:500;color:var(--soft)}
+.own input,.own select,.own textarea{display:block;width:100%;margin-top:6px;font:16px/1.4 Inter,sans-serif;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.own input:focus,.own select:focus,.own textarea:focus{outline:none;border-color:var(--or)}
+.own textarea{resize:vertical}
+.own .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.own fieldset{border:2px dashed var(--line);border-radius:14px;margin:16px 0 0;padding:4px 12px 12px}
+.own legend{font-weight:700;font-size:14px;padding:0 6px}
+.own .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.own .four label{font-size:12px;margin-top:6px}
+.own .four input{padding:10px 6px;text-align:center}
+.own button.btn{margin-top:20px}
