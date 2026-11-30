@@ -3,8 +3,13 @@
 const FOODS=window.FOODS, ALL=window.RECIPES, ART=window.ART;
 const CATS=[["csirke","Csirke"],["teszta","Tészta és gnocchi"],["gyros","Gyros és street food"],["indiai","Indiai"],["tenger","Tenger gyümölcsei"],["edes","Édes, de fehérjés"],["csalad","Családi"]];
 const CATNAME=Object.fromEntries(CATS);
+// Az ajándék fűszerek (Fűszerbár)
+const SPICES=[["gulyas","Gulyás Cuvée","Mesterkeverék gulyáshoz, pörkölthöz, paprikás ételekhez"],["fokhagymas","Extra fokhagymás","Ínyenc fokhagymás keverék csirkéhez, garnélához, gyroshoz"],["steak","Pecsenye-grill-steak","Steakhez, darált húshoz, grillhez"],["nagymama","Nagymama Grill","Tepsis csirkéhez, krumplihoz, sütős fogásokhoz"],["chili","Chili pehely maggal","Csípősség a felnőtt adagba: tésztához, curryhez, wokhoz"]];
+const SPNAME=Object.fromEntries(SPICES.map(x=>[x[0],x[1]]));
+const jar=c=>`<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="9" y="4" width="22" height="8" rx="2" fill="#111"/><path d="M7 14 H33 V40 Q33 44 29 44 H11 Q7 44 7 40 Z" fill="${c}" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="22" width="16" height="12" rx="2" fill="#fff" stroke="#111" stroke-width="2"/></svg>`;
+const JARC={gulyas:"#e0442b",fokhagymas:"#f3e7c4",steak:"#8a5a3c",nagymama:"#ffb020",chili:"#d81e1e"};
 const SHORT={csirke:"Csirke",teszta:"Tészta",gyros:"Gyros",indiai:"Indiai",tenger:"Tenger",edes:"Édes",csalad:"Családi"};
-const WEEK1=new Date(2026,11,14); // 2026. december 14., hétfő: az első heti új adag
+const WEEK1=new Date(2026,11,21); // 2026. december 21., hétfő: az első heti új adag (az átadás dec. 16.)
 const DAY=864e5;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -94,6 +99,8 @@ function home(){
    <div class="cats">${CATS.map(([k,n])=>`<a class="cat c-${k}" href="#/receptek/${k}">${ART[k]}${esc(SHORT[k])}</a>`).join("")}</div></section>
   <section><div class="sh"><h2>Fehérjebombák</h2><a href="#/receptek/bomba">Mind →</a></div>
    <div class="row">${live().filter(r=>r.bomb&&r.c!=="edes").sort((a,b)=>b.mac[1]-a.mac[1]).slice(0,6).map(r=>card(r)).join("")}</div></section>
+  <section><div class="sh"><h2>A fűszerpolcod</h2></div><p class="small" style="margin:-6px 0 10px">Receptek az ajándék fűszereidhez. Koppints egy üvegre!</p>
+   <div class="spices">${SPICES.map(([k,n])=>`<a class="spice" href="#/receptek/f-${k}">${jar(JARC[k])}<span>${esc(n)}</span><small>${ALL.filter(r=>unlocked(r)&&(r.fsz||[]).includes(k)).length} recept</small></a>`).join("")}</div></section>
   <section><div class="sh"><h2>Családi vacsorák</h2><a href="#/receptek/csalad">Mind →</a></div><p class="small" style="margin:-6px 0 10px">4 főre: 2 felnőtt, 2 gyerek. Nem csíp, mindenki szereti.</p>
    <div class="row">${live().filter(r=>r.c==="csalad").slice(0,3).concat(live().filter(r=>r.fam&&r.c!=="edes").sort(()=>0).filter((r,i)=>i%5===dayIx()%5).slice(0,3)).map(r=>card(r)).join("")}</div></section>
   ${favList.length?`<section><div class="sh"><h2>Kedvenceid</h2><a href="#/kedvencek">Mind →</a></div><div class="row">${favList.slice(0,6).map(r=>card(r)).join("")}</div></section>`:""}
@@ -103,7 +110,8 @@ function home(){
 function list(cat){
   const q=(store.get("q","")||"");
   const chips=[["","Mind"],["bomba","Fehérjebomba"],["gyors","20 perc alatt"],...CATS.map(([k])=>[k,SHORT[k]])];
-  return `<header class="top">${BRAND}<h1>Receptek</h1><p>${live().length} recept feloldva, ${ALL.length-live().length} még titkos.</p></header>
+  const sp=(cat||"").startsWith("f-")?SPICES.find(x=>x[0]===cat.slice(2)):null;
+  return `<header class="top">${BRAND}<h1>${sp?esc(sp[1]):"Receptek"}</h1><p>${sp?esc(sp[2]):`${live().length} recept feloldva, ${ALL.length-live().length} még titkos.`}</p></header>
   <div class="pad"><input class="search" id="q" type="search" placeholder="Keresés: csirke, gnocchi, curry…" value="${esc(q)}" autocomplete="off">
   <div class="chips">${chips.map(([k,n])=>`<a class="chip${(cat||"")===k?" on":""}" href="#/receptek${k?"/"+k:""}">${esc(n)}</a>`).join("")}</div>
   <div class="grid" id="results"></div></div>`;
@@ -111,7 +119,7 @@ function list(cat){
 function filterList(cat){
   const q=($("#q")?.value||"").trim().toLowerCase();store.set("q",q);
   let rs=ALL.slice();
-  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat)rs=rs.filter(r=>r.c===cat);
+  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat)rs=rs.filter(r=>r.c===cat);
   if(q)rs=rs.filter(r=>unlocked(r)&&(r.t+" "+r.s+" "+r.i.map(x=>x[2]).join(" ")).toLowerCase().includes(q));
   rs.sort((a,b)=>(unlocked(b)-unlocked(a))||((a.w||0)-(b.w||0)));
   $("#results").innerHTML=rs.length?rs.map(r=>card(r)).join(""):`<div class="empty" style="grid-column:1/-1">${ART.fence}<h2>Nincs ilyen recept</h2><p>Próbálj mást, például „csirke” vagy „curry”.</p></div>`;
@@ -139,6 +147,7 @@ function recipe(id){
     <div class="btns2"><button class="btn ghost" id="toShop">Bevásárlólistára</button><button class="btn ghost" id="print">Nyomtatás</button></div><button class="btn ghost" id="share" style="margin-top:10px">Megosztás</button></section>
    <section><h2 style="font-size:22px;font-weight:800">Elkészítés</h2><ol class="steps">${r.p.map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></section>
    ${r.tip?`<section><div class="tip"><b>Séftipp:</b> ${esc(r.tip)}</div></section>`:""}
+   ${(r.fsz||[]).length?`<section><div class="spicetip">${jar(JARC[r.fsz[0]])}<div><b>A fűszerpolcodról:</b> ${r.fsz.map(k=>esc(SPNAME[k])).join(", ")}. ${r.fsz.includes("chili")&&r.fsz.length===1?"Szórd a felnőtt adagra a végén, ízlés szerint.":"Bátran használd a receptben szereplő fűszerek helyett vagy mellett."}</div></div></section>`:""}
    <div class="yazio"><h2>Yazio-kártya</h2><p class="small" style="margin:4px 0 0">Egyszer vidd fel saját receptként, utána egy koppintással naplózhatod.</p>
     <div class="name"><span>${esc(yname)}</span><button data-copy="${esc(yname)}">Másolás</button></div>
     <div class="macros"><div><strong>${r.mac[0]}</strong>kcal</div><div class="p"><strong>${r.mac[1]} g</strong>fehérje</div><div><strong>${r.mac[2]} g</strong>szénh.</div><div><strong>${r.mac[3]} g</strong>zsír</div></div>
@@ -199,6 +208,31 @@ function startTimer(sec){
   f();tick=setInterval(f,500);
 }
 
+
+/* ---- üdvözlés és kezdőképernyőre tétel ---- */
+let installEvt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=$("#wInstall");if(b)b.hidden=false});
+function standalone(){try{return navigator.standalone||matchMedia("(display-mode: standalone)").matches}catch(e){return false}}
+function welcome(force){
+  if(!force&&(standalone()||store.get("welcomed",false)||sessionStorage.getItem?.("koszi:later")))return;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const share='<svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
+  const plus='<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+  const el=document.createElement("div");el.className="welcome";el.setAttribute("role","dialog");el.setAttribute("aria-label","Üdvözlés");
+  el.innerHTML=`<div class="wbox">${BRAND}<div class="wart">${ART.squat}</div>
+  <h2>Szia, Koszi! Ez a te konyhád.</h2><p>Tedd ki a telefonod kezdőképernyőjére, így igazi appként nyílik meg, és internet nélkül is működik.</p>
+  ${ios?`<ol class="wsteps"><li><span class="n">1</span><span>Koppints a Safari <b>Megosztás</b> gombjára ${share}. Ha nem látod, előbb a <b>⋯</b> gombra.</span></li>
+  <li><span class="n">2</span><span>Görgess le, és válaszd: <b>Főképernyőhöz adás</b> ${plus}</span></li>
+  <li><span class="n">3</span><span>Jobb fent: <b>Hozzáadás</b>. Kész!</span></li></ol>`:`<button class="btn" id="wInstall" ${installEvt?"":"hidden"}>Telepítés a kezdőképernyőre</button><p class="small">Ha nem látod a gombot: a böngésző menüjében válaszd a „Hozzáadás a kezdőképernyőhöz” lehetőséget.</p>`}
+  <div class="btns2"><button class="btn ghost" id="wLater">Később</button><button class="btn" id="wDone">Megvan!</button></div></div>
+  ${ios?'<div class="warrow" aria-hidden="true">↓</div>':""}`;
+  document.body.appendChild(el);
+  const close=()=>el.remove();
+  $("#wDone").onclick=()=>{store.set("welcomed",true);close()};
+  $("#wLater").onclick=()=>{try{sessionStorage.setItem("koszi:later","1")}catch(e){};close()};
+  const wi=$("#wInstall");if(wi)wi.onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{const r=await installEvt.userChoice;if(r.outcome==="accepted"){store.set("welcomed",true);close()}}catch(e){}};
+}
+
 /* ---- útválasztás ---- */
 function route(){
   stopTimer();
@@ -241,5 +275,6 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{const i=e.target.dataset?.i;if(i!==undefined){shop[+i].done=e.target.checked;store.set("shop",shop);e.target.closest("li").classList.toggle("done",e.target.checked);badge()}});
 window.addEventListener("hashchange",route);
 route();
+welcome(new URLSearchParams(location.search).has("udv"));
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 })();

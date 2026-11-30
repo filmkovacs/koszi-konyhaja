@@ -1,6 +1,7 @@
 // Receptek. Hozzávaló: [élelmiszer-kulcs a FOODS-ból, gramm, megjelenített szöveg].
 // A makrókat az app számolja a FOODS táblából. "(X perc)" a lépésben = indítható időzítő.
-// w: heti új recept sorszáma (1 = 2026-12-14 hétfő, 2 = 12-21 ...). Ha nincs w, rögtön elérhető.
+// w: heti új recept sorszáma (1 = 2026-12-21 hétfő, 2 = 12-28 ...).
+// fsz: az ajándék fűszerek, amik illenek hozzá (gulyas, fokhagymas, steak, nagymama, chili). Ha nincs w, rögtön elérhető.
 (function(){
 const R=[];const r=(o)=>R.push(o);
 const F="fűszer";
@@ -11,16 +12,16 @@ i:[["csirkemell",400,"400 g csirkemell"],["rizs",140,"140 g rizs (szárazon)"],[
 p:["Tedd fel a rizst főni a csomagoláson írt módon (12 perc).","Vágd kockára a csirkét, a brokkolit szedd rózsáira.","Keverd össze a szójaszószt, a mézet, a reszelt fokhagymát, a gyömbért és a keményítőt 3 ek vízzel.","Hevítsd az olajat, és süsd a csirkét nagy lángon aranybarnára (6 perc).","Dobd mellé a brokkolit és 2 ek vizet, fedd le (3 perc).","Öntsd rá a szószt, és kevergesd, amíg besűrűsödik (1 perc). Szórd meg szezámmal, tálald a rizzsel."],
 tip:"A keményítő a titok: ettől lesz fényes és ragacsos a szósz, mint a kínai büfében."});
 
-r({id:"citromos-tepsis-csirke",fam:1,c:"csirke",t:"Citromos tepsis csirke",s:"Egy tepsi, nulla mosogatás. A sütő edz helyetted.",m:40,n:2,
+r({id:"citromos-tepsis-csirke",fam:1,fsz:["fokhagymas","nagymama"],c:"csirke",t:"Citromos tepsis csirke",s:"Egy tepsi, nulla mosogatás. A sütő edz helyetted.",m:40,n:2,
 i:[["csirkecomb",500,"500 g filézett csirkecomb"],["krumpli",500,"500 g krumpli"],["citrom",60,"1 citrom"],["fokhagyma",12,"4 gerezd fokhagyma"],["olívaolaj",15,"1 ek olívaolaj"],[F,0,"oregánó, só, bors, pirospaprika"],["görögjoghurt0",100,"100 g görög joghurt a tálaláshoz"]],
 p:["Melegítsd elő a sütőt 220 fokra.","Vágd a krumplit cikkekre, a csirkét nagyobb darabokra.","Forgasd össze egy tepsiben az olajjal, a citrom levével és reszelt héjával, a zúzott fokhagymával és a fűszerekkel.","Süsd, amíg a krumpli puha és a csirke ropogós (30 perc). Félidőben forgasd át.","Tálald egy kanál görög joghurttal."],
 tip:"A citromhéjat a sütés előtt reszeld le, utána már nehéz."});
 
-r({id:"csirkes-fajitas-tal",c:"csirke",t:"Csirkés fajitas tál",s:"Mexikói fiesta tortilla nélkül, több hellyel a fehérjének.",m:25,n:2,
+r({id:"csirkes-fajitas-tal",fsz:["chili"],c:"csirke",t:"Csirkés fajitas tál",s:"Mexikói fiesta tortilla nélkül, több hellyel a fehérjének.",m:25,n:2,
 i:[["csirkemell",400,"400 g csirkemell"],["paprika",300,"2 kaliforniai paprika"],["lilahagyma",100,"1 lilahagyma"],["rizs",120,"120 g rizs (szárazon)"],["vörösbabkonzerv",120,"1/2 doboz vörösbab"],["olívaolaj",10,"1 ek olaj"],[F,0,"1 ek fajitas fűszer (kömény, paprika, chili)"],["lime",30,"1/2 lime"],["görögjoghurt0",80,"80 g görög joghurt"],["salsa",60,"4 ek salsa"]],
 p:["Tedd fel a rizst főni (12 perc).","Vágd csíkokra a csirkét, a paprikát és a hagymát.","Forgasd össze a csirkét a fűszerrel, és süsd meg forró olajon (6 perc).","Add hozzá a zöldségeket, és süsd tovább, amíg kicsit megpirulnak (4 perc).","Melegítsd át a lecsepegtetett babot.","Rakd tálba: rizs, bab, csirke, zöldség, joghurt, salsa, lime."]});
 
-r({id:"buffalo-csirkesalata",c:"csirke",t:"Buffalo csirkesaláta",s:"Csípős, ropogós, és még salátának is számít.",m:20,n:2,
+r({id:"buffalo-csirkesalata",fsz:["fokhagymas"],c:"csirke",t:"Buffalo csirkesaláta",s:"Csípős, ropogós, és még salátának is számít.",m:20,n:2,
 i:[["csirkemell",400,"400 g csirkemell"],["csípősszósz",40,"3 ek csípős szósz (pl. Frank's)"],["vaj",10,"10 g vaj"],["saláta",150,"1 fej római saláta"],["koktélparadicsom",150,"150 g koktélparadicsom"],["uborka",150,"1/2 uborka"],["répa",80,"1 sárgarépa"],["görögjoghurt0",120,"120 g görög joghurt"],["citrom",15,"1/4 citrom"],[F,0,"fokhagymapor, só, bors, snidling"]],
 p:["Süsd meg a sózott, borsozott csirkemellet serpenyőben, oldalanként 5-6 percig (12 perc).","Olvaszd fel a vajat, keverd el a csípős szósszal, és forgasd bele a felszeletelt csirkét.","Keverd ki az öntetet: joghurt, citromlé, fokhagymapor, só, snidling.","Vágd fel a zöldségeket, tedd tálba, rá a csirke, a tetejére az öntet."]});
 
@@ -28,20 +29,20 @@ r({id:"teriyaki-csirke-wok",fam:1,c:"csirke",t:"Teriyaki csirke wok",s:"Gyorsabb
 i:[["csirkemell",400,"400 g csirkemell"],["rizs",140,"140 g rizs (szárazon)"],["teriyaki",80,"80 ml teriyaki szósz"],["paprika",150,"1 paprika"],["répa",100,"1 sárgarépa"],["edamame",100,"100 g edamame (fagyasztott)"],["olívaolaj",10,"1 ek olaj"],["szezám",5,"1 tk szezám"]],
 p:["Tedd fel a rizst (12 perc).","Vágd csíkokra a csirkét és a zöldségeket.","Forró wokban vagy serpenyőben süsd a csirkét nagy lángon (5 perc).","Add hozzá a zöldségeket és az edamamét (4 perc).","Öntsd rá a teriyakit, forgasd össze (1 perc), szórd meg szezámmal."]});
 
-r({id:"parmezanos-csirkemell",fam:1,c:"csirke",t:"Parmezános csirkemell airfryerben",s:"Ropogós bunda, olajfürdő nélkül.",m:25,n:2,
+r({id:"parmezanos-csirkemell",fam:1,fsz:["nagymama"],c:"csirke",t:"Parmezános csirkemell airfryerben",s:"Ropogós bunda, olajfürdő nélkül.",m:25,n:2,
 i:[["csirkemell",400,"2 csirkemell (400 g)"],["parmezán",30,"30 g reszelt parmezán"],["pankó",30,"30 g pankó morzsa"],["tojás",50,"1 tojás"],["passata",150,"150 g passata"],["mozzarellalight",60,"60 g light mozzarella"],["krumpli",400,"400 g krumpli"],[F,0,"oregánó, fokhagymapor, só"]],
 p:["Vágd a krumplit hasábokra, fűszerezd, és süsd airfryerben 200 fokon (15 perc).","Vágd ketté vízszintesen a csirkemelleket, hogy vékonyak legyenek.","Mártsd a felvert tojásba, majd a parmezános pankóba.","Süsd airfryerben 200 fokon (10 perc).","Tegyél rá passatát és mozzarellát, és süsd még, amíg a sajt megolvad (3 perc)."],
 tip:"Nincs airfryer? Sütőben 220 fokon 18 perc."});
 
-r({id:"kung-pao-csirke",c:"csirke",t:"Kung pao csirke",s:"Csípős, mogyorós, és a pálcikázás is edzés.",m:25,n:2,
+r({id:"kung-pao-csirke",fsz:["chili"],c:"csirke",t:"Kung pao csirke",s:"Csípős, mogyorós, és a pálcikázás is edzés.",m:25,n:2,
 i:[["csirkecomb",400,"400 g filézett csirkecomb"],["rizs",140,"140 g rizs (szárazon)"],["mogyoró",30,"30 g pörkölt földimogyoró"],["paprika",150,"1 piros paprika"],["szójaszósz",30,"2 ek szójaszósz"],["rizsecet",15,"1 ek rizsecet"],["méz",10,"2 tk méz"],["kukoricakeményítő",8,"1 tk keményítő"],["fokhagyma",6,"2 gerezd fokhagyma"],["szezámolaj",5,"1 tk szezámolaj"],[F,0,"szárított chili, újhagyma"]],
 p:["Tedd fel a rizst (12 perc).","Vágd kockára a csirkét és a paprikát. Keverd össze a szójaszószt, ecetet, mézet, keményítőt és 3 ek vizet.","Hevítsd a szezámolajat, pirítsd meg benne a chilit és a fokhagymát (30 mp).","Süsd a csirkét nagy lángon (6 perc), add hozzá a paprikát (2 perc).","Öntsd rá a szószt, forgasd bele a mogyorót, szórd meg újhagymával."]});
 
-r({id:"csirkes-burrito-bowl",fam:1,c:"csirke",t:"Csirkés burrito bowl",s:"Minden, ami a burritóban jó, csak tányéron.",m:25,n:2,
+r({id:"csirkes-burrito-bowl",fam:1,fsz:["chili"],c:"csirke",t:"Csirkés burrito bowl",s:"Minden, ami a burritóban jó, csak tányéron.",m:25,n:2,
 i:[["csirkemell",400,"400 g csirkemell"],["rizs",120,"120 g rizs (szárazon)"],["vörösbabkonzerv",150,"150 g vörösbab"],["kukoricakonzerv",100,"100 g kukorica"],["avokádó",80,"1/2 avokádó"],["salsa",80,"80 g salsa"],["cheddar",30,"30 g cheddar"],["lime",30,"1/2 lime"],["olívaolaj",10,"1 ek olaj"],[F,0,"kömény, füstölt paprika, chili, só"]],
 p:["Főzd meg a rizst, a végén keverj bele lime-levet (12 perc).","Fűszerezd a csirkét, és süsd meg serpenyőben, oldalanként 5 percig (10 perc). Szeleteld fel.","Melegítsd át a babot és a kukoricát.","Rakd össze a tálat: rizs, bab, kukorica, csirke, salsa, avokádó, reszelt cheddar."]});
 
-r({id:"csirke-souvlaki",fam:1,c:"csirke",t:"Csirke souvlaki nyárs",s:"Görög nyaralás a sütőben, repülőjegy nélkül.",m:35,n:2,
+r({id:"csirke-souvlaki",fam:1,fsz:["nagymama"],c:"csirke",t:"Csirke souvlaki nyárs",s:"Görög nyaralás a sütőben, repülőjegy nélkül.",m:35,n:2,
 i:[["csirkemell",400,"400 g csirkemell"],["görögjoghurt0",150,"150 g görög joghurt"],["citrom",30,"1/2 citrom"],["fokhagyma",9,"3 gerezd fokhagyma"],["olívaolaj",10,"1 ek olívaolaj"],["pita",120,"2 pita"],["paradicsom",150,"1 paradicsom"],["uborka",100,"1/3 uborka"],["lilahagyma",50,"1/2 lilahagyma"],[F,0,"oregánó, só, bors, nyársak"]],
 p:["Pácold a kockára vágott csirkét 50 g joghurtban, citromlében, olajban, 2 gerezd fokhagymában és oregánóban (10 perc).","Húzd nyársra, és süsd sütőben 220 fokon, félidőben megfordítva (18 perc).","Közben keverd ki a tzatzikit: 100 g joghurt, reszelt uborka, 1 gerezd fokhagyma, só.","Tálald melegített pitával, paradicsommal, hagymával és tzatzikivel."]});
 
@@ -49,7 +50,7 @@ r({id:"csirkes-quesadilla",fam:1,c:"csirke",t:"Csirkés quesadilla",s:"Két tort
 i:[["csirkemell",300,"300 g csirkemell"],["teljeskiörlésűtortilla",160,"4 teljes kiőrlésű tortilla"],["mozzarellalight",100,"100 g light mozzarella"],["vörösbabkonzerv",100,"100 g vörösbab"],["paprika",100,"1/2 paprika"],["salsa",60,"salsa a mártogatáshoz"],["görögjoghurt0",60,"60 g görög joghurt"],[F,0,"taco fűszer, só"]],
 p:["Vágd apróra a csirkét, fűszerezd, és süsd meg (7 perc).","Törd össze villával a babot, vágd apróra a paprikát.","Egy tortillára tegyél babot, csirkét, paprikát, sajtot, rá a másik tortillát.","Süsd száraz serpenyőben oldalanként, amíg a sajt megolvad (3 perc).","Vágd cikkekre, tálald salsával és joghurttal."]});
 
-r({id:"paprikas-csirke",fam:1,c:"csirke",t:"Paprikás csirke, könnyítve",s:"Nagyi receptje, csak edzőteremben járt.",m:40,n:2,
+r({id:"paprikas-csirke",fam:1,fsz:["gulyas"],c:"csirke",t:"Paprikás csirke, könnyítve",s:"Nagyi receptje, csak edzőteremben járt.",m:40,n:2,
 i:[["csirkecomb",500,"500 g filézett csirkecomb"],["hagyma",120,"1 nagy hagyma"],["paprika",100,"1 paprika"],["paradicsom",100,"1 paradicsom"],["görögjoghurt2",150,"150 g görög joghurt"],["liszt",10,"1 ek liszt"],["olívaolaj",10,"1 ek olaj"],["penne",120,"120 g tészta vagy nokedli (szárazon)"],[F,0,"2 ek pirospaprika, só, bors"]],
 p:["Pirítsd üvegesre az apróra vágott hagymát az olajon (5 perc).","Húzd le a tűzről, keverd bele a pirospaprikát, majd add hozzá a csirkét és egy kevés vizet.","Tedd bele a felvágott paprikát és paradicsomot, sózd, fedd le, és párold (25 perc).","Közben főzd ki a tésztát.","Keverd simára a joghurtot a liszttel és egy kis szafttal, majd keverd a csirkéhez. Már ne forrald, csak melegítsd át (2 perc)."],
 tip:"A pirospaprika megég, ha forró olajba kerül, ezért kell levenni a tűzről."});
@@ -59,11 +60,11 @@ i:[["csirkemell",400,"400 g csirkemell"],["cukkini",300,"1 nagy cukkini"],["kokt
 p:["Főzd ki az orzót (10 perc).","Vágd kockára a csirkét, és süsd meg az olajon (6 perc).","Add hozzá a félholdakra vágott cukkinit és a félbevágott paradicsomot (4 perc).","Keverd bele a pesztót és az orzót, szórd meg parmezánnal."]});
 
 /* ───────── TÉSZTA ÉS GNOCCHI ───────── */
-r({id:"kremes-paradicsomos-gnocchi",fam:1,c:"teszta",t:"Krémes paradicsomos gnocchi csirkével",s:"Puha párnácskák, krémes szósz. Comfort food bicepszhez.",m:25,n:2,
+r({id:"kremes-paradicsomos-gnocchi",fam:1,fsz:["chili"],c:"teszta",t:"Krémes paradicsomos gnocchi csirkével",s:"Puha párnácskák, krémes szósz. Comfort food bicepszhez.",m:25,n:2,
 i:[["gnocchi",500,"500 g gnocchi"],["csirkemell",300,"300 g csirkemell"],["passata",300,"300 g passata"],["főzőtejszín",100,"100 ml főzőtejszín"],["spenót",80,"2 marék spenót"],["fokhagyma",6,"2 gerezd fokhagyma"],["parmezán",20,"20 g parmezán"],["olívaolaj",10,"1 ek olaj"],[F,0,"bazsalikom, chilipehely, só"]],
 p:["Süsd meg a kockára vágott csirkét az olajon (6 perc), majd vedd ki.","Ugyanott pirítsd meg a fokhagymát, majd öntsd fel a passatával és a tejszínnel (3 perc).","Közben főzd ki a gnocchit, amíg feljön a víz tetejére (2 perc).","Tedd a szószba a gnocchit, a csirkét és a spenótot, keverd, amíg a spenót összeesik (2 perc).","Szórd meg parmezánnal és bazsalikommal."]});
 
-r({id:"serpenyos-gnocchi",c:"teszta",t:"Serpenyős gnocchi pulykakolbásszal",s:"Ropogósra sütött gnocchi. Ha egyszer kipróbálod, nincs visszaút.",m:20,n:2,
+r({id:"serpenyos-gnocchi",fsz:["chili"],c:"teszta",t:"Serpenyős gnocchi pulykakolbásszal",s:"Ropogósra sütött gnocchi. Ha egyszer kipróbálod, nincs visszaút.",m:20,n:2,
 i:[["gnocchi",500,"500 g gnocchi"],["pulykakolbasz",200,"200 g pulykakolbász"],["spenót",100,"100 g spenót"],["koktélparadicsom",150,"150 g koktélparadicsom"],["mozzarellalight",60,"60 g light mozzarella"],["olívaolaj",10,"1 ek olaj"],[F,0,"fokhagyma, chilipehely"]],
 p:["Hevítsd az olajat, és süsd a nyers gnocchit forgatva, amíg aranybarna (8 perc). Nem kell előfőzni!","Add hozzá a karikára vágott kolbászt (3 perc).","Dobd bele a paradicsomot és a spenótot (2 perc).","Szórd meg tépett mozzarellával, és fedd le, amíg olvad (1 perc)."]});
 
@@ -89,7 +90,7 @@ i:[["marhadarált5",500,"500 g sovány darált marha"],["lasagnelap",200,"200 g 
 p:["Süsd morzsásra a húst a hagymával és a fokhagymával (8 perc), add hozzá a paradicsomot, fűszerezd, és főzd (15 perc).","Keverd össze a túrót a tojással, a parmezánnal, sóval és borssal.","Rétegezd egy tepsibe: ragu, lap, túró, ragu, lap, túró, ragu, a tetejére mozzarella.","Süsd 190 fokon fólia alatt (25 perc), majd fólia nélkül, amíg megpirul (10 perc).","Pihentesd 10 percig, mielőtt vágod. Másnapra még jobb!"],
 tip:"Négy adag: kettő ma, kettő holnap ebédre. Meal prep bajnok."});
 
-r({id:"arrabbiata-tonhallal",c:"teszta",t:"Arrabbiata tonhallal",s:"A kamra mentőöve: konzervből 15 perc alatt.",m:15,n:2,
+r({id:"arrabbiata-tonhallal",fsz:["chili"],c:"teszta",t:"Arrabbiata tonhallal",s:"A kamra mentőöve: konzervből 15 perc alatt.",m:15,n:2,
 i:[["penne",160,"160 g penne"],["tonhalkonzerv",240,"2 doboz tonhal (saját lében)"],["hámozottparadicsom",400,"1 doboz hámozott paradicsom"],["fokhagyma",9,"3 gerezd fokhagyma"],["olívaolaj",10,"1 ek olívaolaj"],["parmezán",15,"15 g parmezán"],[F,0,"chilipehely, petrezselyem, só"]],
 p:["Főzd ki a tésztát (11 perc).","Közben pirítsd meg a fokhagymát és a chilit az olajon (1 perc).","Add hozzá a paradicsomot, és főzd sűrűre (8 perc).","Keverd bele a lecsöpögtetett tonhalat és a tésztát, szórd meg parmezánnal és petrezselyemmel."]});
 
@@ -97,20 +98,20 @@ r({id:"mac-and-cheese",fam:1,c:"teszta",t:"Fehérjebomba mac and cheese",s:"Gyer
 i:[["makaróni",160,"160 g makaróni"],["cottage",200,"200 g cottage cheese"],["cheddar",60,"60 g cheddar"],["tej15",100,"100 ml tej"],["pulykasonka",100,"100 g pulykasonka"],["brokkoli",200,"200 g brokkoli"],[F,0,"mustár, füstölt paprika, só"]],
 p:["Főzd ki a tésztát, az utolsó 4 percben dobd mellé a brokkolit (11 perc).","Botmixerrel turmixold simára a cottage cheese-t a tejjel és egy tk mustárral.","Melegítsd fel egy lábasban, keverd bele a reszelt cheddart, amíg megolvad (2 perc).","Keverd bele a leszűrt tésztát, brokkolit és a felkockázott sonkát. Szórd meg füstölt paprikával."]});
 
-r({id:"garnelas-linguine",c:"teszta",t:"Garnélás-fokhagymás linguine",s:"Tengerparti hangulat, kedden este is.",m:20,n:2,
+r({id:"garnelas-linguine",fsz:["fokhagymas","chili"],c:"teszta",t:"Garnélás-fokhagymás linguine",s:"Tengerparti hangulat, kedden este is.",m:20,n:2,
 i:[["linguine",160,"160 g linguine"],["garnéla",300,"300 g garnéla (tisztított)"],["fokhagyma",12,"4 gerezd fokhagyma"],["koktélparadicsom",200,"200 g koktélparadicsom"],["olívaolaj",15,"1 ek olívaolaj"],["citrom",30,"1/2 citrom"],["vaj",10,"10 g vaj"],[F,0,"chilipehely, petrezselyem, só"]],
 p:["Főzd ki a tésztát (10 perc), tegyél félre egy bögre főzővizet.","Hevítsd az olajat, pirítsd meg a szeletelt fokhagymát és a chilit (1 perc).","Add hozzá a garnélát, és süsd, amíg rózsaszín (3 perc).","Dobd bele a félbevágott paradicsomot (2 perc), majd a tésztát, a vajat, a citromlevet és egy kis főzővizet.","Forgasd össze, szórd meg petrezselyemmel."]});
 
 /* ───────── GYROS ÉS WRAP ───────── */
-r({id:"csirkegyros-tal",fam:1,c:"gyros",t:"Csirkegyros tál házi tzatzikivel",s:"A gyrosos teljes élménye, csak nem csöpög a pólódra.",m:30,n:2,
+r({id:"csirkegyros-tal",fam:1,fsz:["fokhagymas"],c:"gyros",t:"Csirkegyros tál házi tzatzikivel",s:"A gyrosos teljes élménye, csak nem csöpög a pólódra.",m:30,n:2,
 i:[["csirkecomb",400,"400 g filézett csirkecomb"],["rizs",120,"120 g rizs (szárazon)"],["görögjoghurt0",200,"200 g görög joghurt"],["uborka",150,"1/2 uborka"],["paradicsom",150,"1 paradicsom"],["lilahagyma",60,"1/2 lilahagyma"],["feta",40,"40 g feta"],["fokhagyma",9,"3 gerezd fokhagyma"],["olívaolaj",10,"1 ek olaj"],[F,0,"gyros fűszer (oregánó, kömény, paprika, fahéj csipet), só"]],
 p:["Főzd meg a rizst (12 perc).","Vágd vékony csíkokra a csirkét, forgasd össze a gyros fűszerrel, 2 gerezd fokhagymával és az olajjal.","Süsd forró serpenyőben nagy lángon, amíg a széle pirul (8 perc).","Tzatziki: reszeld le az uborkát, nyomd ki a levét, keverd össze a joghurttal, 1 gerezd fokhagymával és sóval.","Tálald: rizs, gyros, paradicsom, hagyma, morzsolt feta, tzatziki."]});
 
-r({id:"gyros-pita",fam:1,c:"gyros",t:"Gyros pita airfryeres hasábbal",s:"Az éjféli gyrosos klasszikus, csak józanul.",m:30,n:2,
+r({id:"gyros-pita",fam:1,fsz:["fokhagymas"],c:"gyros",t:"Gyros pita airfryeres hasábbal",s:"Az éjféli gyrosos klasszikus, csak józanul.",m:30,n:2,
 i:[["csirkemell",350,"350 g csirkemell"],["pita",160,"2 nagy pita"],["krumpli",300,"300 g krumpli"],["görögjoghurt0",150,"150 g görög joghurt"],["uborka",80,"1/4 uborka"],["paradicsom",100,"1 paradicsom"],["lilahagyma",40,"1/4 lilahagyma"],["saláta",40,"pár levél saláta"],["olívaolaj",10,"1 ek olaj"],[F,0,"gyros fűszer, fokhagyma, só"]],
 p:["Vágd hasábokra a krumplit, forgasd össze fél ek olajjal, sóval, és süsd airfryerben 200 fokon, rázogatva (18 perc).","Közben vágd csíkokra és fűszerezd a csirkét, és süsd meg a maradék olajon (8 perc).","Keverj tzatzikit a joghurtból, a reszelt uborkából, fokhagymából és sóból.","Melegítsd meg a pitát, töltsd meg: csirke, zöldség, pár hasáb krumpli, tzatziki. A maradék krumpli mellé."]});
 
-r({id:"gyros-salata",c:"gyros",t:"Gyros saláta",s:"Ha nyáron is gyros kell, de a strand is.",m:20,n:2,
+r({id:"gyros-salata",fsz:["fokhagymas"],c:"gyros",t:"Gyros saláta",s:"Ha nyáron is gyros kell, de a strand is.",m:20,n:2,
 i:[["csirkemell",400,"400 g csirkemell"],["saláta",150,"1 fej saláta"],["paradicsom",200,"2 paradicsom"],["uborka",150,"1/2 uborka"],["lilahagyma",60,"1/2 lilahagyma"],["feta",50,"50 g feta"],["görögjoghurt0",150,"150 g görög joghurt"],["pita",60,"1 pita (krutonnak)"],["olívaolaj",10,"1 ek olaj"],[F,0,"gyros fűszer, fokhagyma, só"]],
 p:["Fűszerezd és süsd meg a csíkokra vágott csirkét (8 perc).","Vágd kockára a pitát, és pirítsd ropogósra száraz serpenyőben vagy airfryerben (4 perc).","Keverj tzatzikit a joghurtból, fokhagymából, sóból.","Rakd össze: saláta, zöldségek, csirke, feta, pitakrutonok, tzatziki."]});
 
@@ -118,12 +119,12 @@ r({id:"gyros-tortillapizza",fam:1,c:"gyros",t:"Gyros tortillapizza",s:"Pizza vag
 i:[["teljeskiörlésűtortilla",120,"2 nagy tortilla"],["csirkemell",250,"250 g csirkemell"],["passata",80,"80 g passata"],["mozzarellalight",100,"100 g light mozzarella"],["lilahagyma",40,"1/4 lilahagyma"],["paradicsom",80,"1 kis paradicsom"],["görögjoghurt0",100,"100 g görög joghurt"],[F,0,"gyros fűszer, oregánó, só"]],
 p:["Melegítsd elő a sütőt 220 fokra.","Fűszerezd és süsd meg a vékony csíkokra vágott csirkét (7 perc).","Kend meg a tortillákat passatával, szórd rá a mozzarellát, a csirkét és a hagymát.","Süsd sütőpapíron, amíg a széle ropogós (8 perc).","Tegyél rá friss paradicsomot és joghurtos öntetet."]});
 
-r({id:"kebab-bowl",c:"gyros",t:"Kebab bowl bulgurral",s:"Fűszeres húsgolyók, mint egy isztambuli utcán.",m:30,n:2,
+r({id:"kebab-bowl",fsz:["steak","chili"],c:"gyros",t:"Kebab bowl bulgurral",s:"Fűszeres húsgolyók, mint egy isztambuli utcán.",m:30,n:2,
 i:[["marhadarált5",350,"350 g sovány darált marha"],["bulgur",120,"120 g bulgur"],["hagyma",50,"1/2 hagyma"],["görögjoghurt0",150,"150 g görög joghurt"],["uborka",100,"1/3 uborka"],["paradicsom",150,"1 paradicsom"],["lilahagyma",40,"1/4 lilahagyma"],["citrom",15,"1/4 citrom"],[F,0,"kömény, fahéj csipet, chili, petrezselyem, menta, só"]],
 p:["Öntsd le a bulgurt dupla mennyiségű forró vízzel, fedd le, és hagyd állni (15 perc).","Keverd össze a darált húst a reszelt hagymával, a fűszerekkel és sóval, formázz belőle hosszúkás köftéket.","Süsd serpenyőben forgatva, amíg átsül (10 perc).","Keverd ki a joghurtot mentával, citromlével és sóval.","Rakd tálba: bulgur, köfte, zöldségek, joghurtos szósz."]});
 
 /* ───────── INDIAI ───────── */
-r({id:"butter-chicken",fam:1,c:"indiai",t:"Butter chicken, gyúrós kiadás",s:"Krémes, illatos, és a vaj nagy része gondolatban van benne.",m:35,n:2,
+r({id:"butter-chicken",fam:1,fsz:["chili"],c:"indiai",t:"Butter chicken, gyúrós kiadás",s:"Krémes, illatos, és a vaj nagy része gondolatban van benne.",m:35,n:2,
 i:[["csirkemell",450,"450 g csirkemell"],["basmati",140,"140 g basmati rizs"],["görögjoghurt0",150,"150 g görög joghurt"],["passata",250,"250 g passata"],["főzőtejszín",80,"80 ml főzőtejszín"],["vaj",15,"15 g vaj"],["hagyma",80,"1 kis hagyma"],["fokhagyma",9,"3 gerezd fokhagyma"],["gyömbér",10,"2 cm gyömbér"],[F,0,"2 tk garam masala, 1 tk kurkuma, 1 tk kömény, chili, só, koriander"]],
 p:["Pácold a kockára vágott csirkét 100 g joghurtban, 1 tk garam masalában és sóban (5 perc).","Tedd fel a rizst (12 perc).","Pirítsd meg a csirkét forró serpenyőben, ne piszkáld, hagyd barnulni (6 perc). Vedd ki.","Olvaszd fel a vajat, pirítsd meg a hagymát, a fokhagymát és a gyömbért (4 perc), majd a fűszereket (30 mp).","Öntsd fel a passatával, főzd (5 perc), keverd bele a tejszínt és a maradék joghurtot, tedd vissza a csirkét (3 perc).","Szórd meg korianderrel, tálald a rizzsel."]});
 
@@ -131,7 +132,7 @@ r({id:"tikka-masala",c:"indiai",t:"Csirke tikka masala",s:"Anglia nemzeti étele
 i:[["csirkemell",450,"450 g csirkemell"],["basmati",140,"140 g basmati rizs"],["görögjoghurt0",120,"120 g görög joghurt"],["hámozottparadicsom",400,"1 doboz hámozott paradicsom"],["hagyma",100,"1 hagyma"],["paprika",100,"1 paprika"],["kókusztejlight",100,"100 ml light kókusztej"],["fokhagyma",9,"3 gerezd fokhagyma"],["gyömbér",10,"2 cm gyömbér"],["olívaolaj",10,"1 ek olaj"],[F,0,"tikka masala fűszer (2 ek), só, koriander"]],
 p:["Pácold a csirkét a joghurtban és 1 ek fűszerben (5 perc).","Tedd fel a rizst (12 perc).","Süsd meg a csirkét forró serpenyőben, vagy airfryerben 200 fokon (10 perc).","Közben pirítsd meg a hagymát, a paprikát, a fokhagymát és a gyömbért az olajon (5 perc), add hozzá a maradék fűszert.","Öntsd fel a paradicsommal és a kókusztejjel, főzd (8 perc), tedd bele a csirkét."]});
 
-r({id:"tandoori-csirke",c:"indiai",t:"Tandoori csirke sütőben",s:"Tandoor kemence nincs? A sütő is beéri ennyivel.",m:40,n:2,
+r({id:"tandoori-csirke",fsz:["steak"],c:"indiai",t:"Tandoori csirke sütőben",s:"Tandoor kemence nincs? A sütő is beéri ennyivel.",m:40,n:2,
 i:[["csirkecomb",500,"500 g filézett csirkecomb"],["görögjoghurt0",200,"200 g görög joghurt"],["tandoorifűszer",15,"2 ek tandoori fűszer"],["citrom",30,"1/2 citrom"],["fokhagyma",6,"2 gerezd fokhagyma"],["basmati",120,"120 g basmati rizs"],["uborka",100,"1/3 uborka"],["lilahagyma",50,"1/2 lilahagyma"],[F,0,"menta, só"]],
 p:["Keverd össze 120 g joghurtot a fűszerrel, a citromlével és a fokhagymával, forgasd bele a csirkét (10 perc, de egy éjszaka a hűtőben a legjobb).","Süsd rácson 230 fokon, amíg a széle megpirul (25 perc).","Közben főzd meg a rizst (12 perc).","Raita: a maradék joghurt, reszelt uborka, menta, só.","Tálald lilahagymával, rizzsel és raitával."]});
 
@@ -139,7 +140,7 @@ r({id:"csicseriborsos-curry",c:"indiai",t:"Csicseriborsós csirkecurry",s:"Kétf
 i:[["csirkemell",350,"350 g csirkemell"],["csicseriborsókonzerv",240,"1 doboz csicseriborsó"],["hámozottparadicsom",400,"1 doboz hámozott paradicsom"],["spenót",100,"100 g spenót"],["hagyma",100,"1 hagyma"],["currypaszta",40,"2 ek currypaszta"],["kókusztejlight",100,"100 ml light kókusztej"],["olívaolaj",10,"1 ek olaj"],["basmati",100,"100 g basmati rizs"]],
 p:["Tedd fel a rizst (12 perc).","Pirítsd meg a hagymát (5 perc), add hozzá a currypasztát (1 perc).","Tedd bele a kockára vágott csirkét, kevergetve süsd (5 perc).","Öntsd fel a paradicsommal és a kókusztejjel, add hozzá a lecsöpögtetett csicseriborsót, főzd (10 perc).","Keverd bele a spenótot, amíg összeesik."]});
 
-r({id:"keema",c:"indiai",t:"Keema: darált marha curry borsóval",s:"Indiai bolognai. Gyors, olcsó, durva jó.",m:30,n:2,
+r({id:"keema",fsz:["gulyas","chili"],c:"indiai",t:"Keema: darált marha curry borsóval",s:"Indiai bolognai. Gyors, olcsó, durva jó.",m:30,n:2,
 i:[["marhadarált5",400,"400 g sovány darált marha"],["zöldborsó",150,"150 g zöldborsó (fagyasztott)"],["hagyma",100,"1 hagyma"],["hámozottparadicsom",200,"1/2 doboz paradicsom"],["fokhagyma",9,"3 gerezd fokhagyma"],["gyömbér",10,"2 cm gyömbér"],["olívaolaj",5,"1 tk olaj"],["basmati",120,"120 g basmati rizs"],["görögjoghurt0",80,"80 g görög joghurt"],[F,0,"garam masala, kömény, kurkuma, chili, só"]],
 p:["Tedd fel a rizst (12 perc).","Pirítsd meg a hagymát, a fokhagymát és a gyömbért (5 perc).","Add hozzá a húst, süsd morzsásra (6 perc), szórd rá a fűszereket (30 mp).","Öntsd hozzá a paradicsomot és a borsót, főzd (8 perc).","Tálald rizzsel és egy kanál joghurttal."]});
 
@@ -152,7 +153,7 @@ i:[["csirkecomb",450,"450 g filézett csirkecomb"],["basmati",200,"200 g basmati
 p:["Mosd át a rizst többször, amíg a víz tiszta lesz.","Pácold a csirkét a joghurtban és 1 ek fűszerben (5 perc).","Pirítsd aranybarnára a vékonyra szeletelt hagymát (8 perc), tegyél félre belőle egy keveset a tetejére.","Add hozzá a csirkét (5 perc), majd a rizst, a borsót, a maradék fűszert és az alaplevet.","Forrald fel, fedd le, és kis lángon főzd (15 perc). Ne nyitogasd!","Pihentesd lefedve (5 perc), szórd meg pirított hagymával, kesudióval és korianderrel."]});
 
 /* ───────── TENGER GYÜMÖLCSEI ───────── */
-r({id:"fokhagymas-garnela",c:"tenger",t:"Fokhagymás-vajas garnéla rizzsel",s:"10 perc, és úgy érzed magad, mint egy portugál halász.",m:20,n:2,
+r({id:"fokhagymas-garnela",fsz:["fokhagymas","chili"],c:"tenger",t:"Fokhagymás-vajas garnéla rizzsel",s:"10 perc, és úgy érzed magad, mint egy portugál halász.",m:20,n:2,
 i:[["garnéla",400,"400 g garnéla"],["rizs",140,"140 g rizs (szárazon)"],["vaj",20,"20 g vaj"],["fokhagyma",15,"5 gerezd fokhagyma"],["citrom",30,"1/2 citrom"],["brokkoli",200,"200 g brokkoli"],[F,0,"chilipehely, petrezselyem, só"]],
 p:["Tedd fel a rizst (12 perc), a brokkolit párold meg mellette (5 perc).","Olvaszd fel a vajat, pirítsd meg benne a fokhagymát és a chilit (1 perc).","Tedd bele a garnélát, süsd oldalanként, amíg rózsaszín (3 perc).","Facsard rá a citromot, szórd meg petrezselyemmel. Tálald rizzsel és brokkolival."]});
 
@@ -172,7 +173,7 @@ r({id:"garnelas-tacos",c:"tenger",t:"Garnélás tacos",s:"Taco kedd. Akkor is, h
 i:[["garnéla",300,"300 g garnéla"],["tortilla",120,"6 kis tortilla"],["saláta",80,"lila káposzta vagy saláta"],["avokádó",80,"1/2 avokádó"],["görögjoghurt0",80,"80 g görög joghurt"],["sriracha",10,"2 tk sriracha"],["lime",30,"1/2 lime"],["olívaolaj",5,"1 tk olaj"],[F,0,"füstölt paprika, kömény, fokhagymapor, koriander"]],
 p:["Forgasd össze a garnélát a fűszerekkel.","Süsd forró olajon, amíg rózsaszín (3 perc).","Keverd össze a joghurtot a srirachával és egy kis lime-mal.","Melegítsd meg a tortillákat száraz serpenyőben (1 perc).","Töltsd meg: káposzta, garnéla, avokádó, szósz, koriander, lime."]});
 
-r({id:"fish-and-chips",fam:1,c:"tenger",t:"Airfryeres fish and chips",s:"London ködös utcái, olajszag nélkül.",m:30,n:2,
+r({id:"fish-and-chips",fam:1,fsz:["nagymama"],c:"tenger",t:"Airfryeres fish and chips",s:"London ködös utcái, olajszag nélkül.",m:30,n:2,
 i:[["tőkehal",400,"400 g tőkehal filé"],["krumpli",500,"500 g krumpli"],["pankó",40,"40 g pankó"],["tojás",50,"1 tojás"],["liszt",15,"1 ek liszt"],["zöldborsó",150,"150 g zöldborsó"],["görögjoghurt0",80,"80 g görög joghurt"],["olívaolaj",10,"1 ek olaj"],["citrom",30,"citrom a tálaláshoz"],[F,0,"kapor, só, bors"]],
 p:["Vágd hasábokra a krumplit, forgasd össze az olajjal és sóval, és süsd airfryerben 200 fokon (20 perc).","Forgasd a halat lisztbe, tojásba, majd pankóba.","Süsd airfryerben 200 fokon, a krumpli után vagy mellette (10 perc).","Főzd meg a borsót, törd össze villával, sózd.","Tartármártás light: joghurt, kapor, apróra vágott uborka, citrom."]});
 
@@ -221,11 +222,11 @@ tip:"Gofrisütő nélkül serpenyőben amerikai palacsintának is tökéletes."}
 
 
 /* ───────── CSALÁDI (4 fő: 2 felnőtt + 2 gyerek) ───────── */
-r({id:"rejtett-zoldseges-bolognai",c:"csalad",t:"Rejtett zöldséges bolognai",s:"A gyerekek nem tudják, hogy répát és cukkinit esznek. Ne áruld el!",m:35,n:4,
+r({id:"rejtett-zoldseges-bolognai",fsz:["chili"],c:"csalad",t:"Rejtett zöldséges bolognai",s:"A gyerekek nem tudják, hogy répát és cukkinit esznek. Ne áruld el!",m:35,n:4,
 i:[["marhadarált5",500,"500 g sovány darált marha"],["spagetti",320,"320 g spagetti"],["passata",700,"700 g passata"],["répa",150,"2 sárgarépa"],["cukkini",200,"1 cukkini"],["hagyma",100,"1 hagyma"],["olívaolaj",10,"1 ek olaj"],["parmezán",30,"30 g parmezán"],[F,0,"bazsalikom, oregánó, só"]],
 p:["Reszeld le finomra a répát, a cukkinit és a hagymát. Minél finomabb, annál láthatatlanabb.","Pirítsd meg a zöldségeket az olajon, amíg összeesnek (6 perc).","Add hozzá a húst, és süsd morzsásra (6 perc).","Öntsd fel a passatával, fűszerezd, és főzd kis lángon (15 perc).","Közben főzd ki a tésztát, és tálald parmezánnal."],
 tip:"A felnőtt adagba utólag mehet chilipehely, így a gyerekeké enyhe marad."});
-r({id:"sutos-csirkefalatok",c:"csalad",t:"Sütős csirkefalatok édesburgonyával",s:"Házi nuggets, amire a gyerekek is ráharapnak. Szó szerint.",m:35,n:4,
+r({id:"sutos-csirkefalatok",fsz:["nagymama"],c:"csalad",t:"Sütős csirkefalatok édesburgonyával",s:"Házi nuggets, amire a gyerekek is ráharapnak. Szó szerint.",m:35,n:4,
 i:[["csirkemell",600,"600 g csirkemell"],["zabpehely",80,"80 g zabpehely (darálva)"],["parmezán",30,"30 g parmezán"],["tojás",100,"2 tojás"],["édesburgonya",700,"700 g édesburgonya"],["olívaolaj",15,"1 ek olaj"],["görögjoghurt0",150,"150 g görög joghurt"],["kecsap",40,"kecsap a gyerekeknek"],[F,0,"fokhagymapor, édes paprika, só"]],
 p:["Melegítsd elő a sütőt 210 fokra. Vágd hasábokra az édesburgonyát, forgasd össze az olajjal és sóval, és tedd be sütni (30 perc).","Vágd falatnyi darabokra a csirkét.","Keverd össze a darált zabot, a parmezánt és a fűszereket. A gyerekek itt segíthetnek!","Forgasd a csirkét a felvert tojásba, majd a zabos keverékbe, és tedd sütőpapíros tepsire.","Süsd a krumpli mellett, félidőben megfordítva (18 perc).","Mártogatós: joghurt egy kis fokhagymával és sóval, a gyerekeknek kecsap."]});
 r({id:"sonkas-rakott-teszta",c:"csalad",t:"Sajtos-sonkás rakott tészta",s:"A menzás kedvenc, csak sokkal jobb.",m:40,n:4,
@@ -237,48 +238,64 @@ p:["Gyúrd össze a húst a tojással, a parmezánnal, a morzsával és a sóval
 r({id:"csaladi-quesadilla",c:"csalad",t:"Csirkés-kukoricás quesadilla háromszögek",s:"Kézzel ehető, morzsálódik, mindenki szereti.",m:25,n:4,
 i:[["csirkemell",500,"500 g csirkemell"],["tortilla",320,"8 tortilla"],["kukoricakonzerv",200,"1 doboz kukorica"],["cheddar",100,"100 g cheddar"],["mozzarellalight",100,"100 g light mozzarella"],["görögjoghurt0",150,"150 g görög joghurt"],["avokádó",120,"1 avokádó"],[F,0,"enyhe fűszer: kömény, édes paprika, só"]],
 p:["Vágd apróra a csirkét, fűszerezd enyhén, és süsd meg (8 perc).","Keverd össze a kukoricával és a reszelt sajtokkal.","Tegyél a keverékből 4 tortillára, fedd be a többivel.","Süsd száraz serpenyőben oldalanként, amíg a sajt megolvad (2-3 perc), és vágd háromszögekre.","Tálald joghurttal és avokádóval. A felnőtteknek mehet mellé salsa."]});
-r({id:"tepsis-csirkecomb-csalad",c:"csalad",t:"Tepsis csirkecomb krumplival és répával",s:"Vasárnapi ebéd, amit a sütő főz meg helyetted.",m:55,n:4,
+r({id:"tepsis-csirkecomb-csalad",fsz:["nagymama"],c:"csalad",t:"Tepsis csirkecomb krumplival és répával",s:"Vasárnapi ebéd, amit a sütő főz meg helyetted.",m:55,n:4,
 i:[["csirkecomb",900,"4 egész csirkecomb (bőr nélkül kb. 900 g hús)"],["krumpli",800,"800 g krumpli"],["répa",300,"4 sárgarépa"],["hagyma",100,"1 hagyma"],["olívaolaj",20,"1,5 ek olaj"],["görögjoghurt0",150,"150 g görög joghurt"],[F,0,"édes paprika, fokhagyma, rozmaring, só"]],
 p:["Melegítsd elő a sütőt 200 fokra.","Vágd fel a krumplit, a répát és a hagymát, forgasd össze az olaj felével és a sóval egy nagy tepsiben.","Dörzsöld be a combokat a maradék olajjal és a fűszerekkel, és tedd a zöldségek tetejére.","Süsd, amíg a hús átsül és a krumpli ropogós (45 perc). Félidőben locsold meg a kisült lével.","Tálald joghurttal."]});
 r({id:"hazi-halrudacska",c:"csalad",t:"Házi halrudacska krumplipürével",s:"Ugyanaz, mint a boltiban, csak ez valódi hal.",m:35,n:4,
 i:[["tőkehal",600,"600 g tőkehal filé"],["pankó",80,"80 g pankó"],["tojás",100,"2 tojás"],["liszt",30,"2 ek liszt"],["krumpli",800,"800 g krumpli"],["tej15",150,"150 ml tej"],["vaj",15,"15 g vaj"],["zöldborsó",300,"300 g zöldborsó"],["olívaolaj",10,"1 ek olaj"],[F,0,"citrom, só"]],
 p:["Főzd puhára a krumplit sós vízben (18 perc).","Közben vágd a halat ujjnyi rudakra, sózd, és forgasd lisztbe, tojásba, majd pankóba.","Süsd airfryerben 200 fokon (10 perc), vagy sütőben, olajjal meglocsolva, 220 fokon (14 perc).","Főzd meg a borsót (4 perc).","Törd össze a krumplit a meleg tejjel és a vajjal. Tálald citromkarikával."]});
-r({id:"enyhe-csirke-korma",c:"csalad",t:"Enyhe csirke korma",s:"Indiai curry gyerekszájra hangolva: krémes, kesudiós, nem csíp.",m:35,n:4,
+r({id:"enyhe-csirke-korma",fsz:["chili"],c:"csalad",t:"Enyhe csirke korma",s:"Indiai curry gyerekszájra hangolva: krémes, kesudiós, nem csíp.",m:35,n:4,
 i:[["csirkemell",700,"700 g csirkemell"],["basmati",280,"280 g basmati rizs"],["kókusztejlight",400,"400 ml light kókusztej"],["görögjoghurt0",200,"200 g görög joghurt"],["kesudió",40,"40 g kesudió"],["hagyma",150,"1 nagy hagyma"],["fokhagyma",9,"3 gerezd fokhagyma"],["olívaolaj",10,"1 ek olaj"],[F,0,"enyhe currypor, kurkuma, garam masala csipet, só"]],
 p:["Tedd fel a rizst (12 perc).","Pirítsd meg a hagymát és a fokhagymát az olajon (6 perc), szórd rá a fűszereket (30 mp).","Add hozzá a kockára vágott csirkét, és kevergetve süsd (6 perc).","Öntsd fel a kókusztejjel, és főzd kis lángon (10 perc).","Botmixerrel aprítsd össze a kesudiót egy kis szafttal, és keverd vissza a joghurttal együtt. Melegítsd át, de ne forrald."],
 tip:"A felnőtt adagba utólag keverj chilit vagy egy kanál currypasztát."});
 r({id:"tortillapizza-est",c:"csalad",t:"Pizza-est tortillán",s:"Mindenki maga rakja meg a sajátját. Péntek esti hagyomány lehet belőle.",m:20,n:4,
 i:[["teljeskiörlésűtortilla",240,"4 nagy tortilla"],["passata",200,"200 g passata"],["mozzarellalight",250,"250 g light mozzarella"],["pulykasonka",200,"200 g pulykasonka"],["csirkemell",200,"200 g csirkemell (sütve)"],["kukoricakonzerv",100,"100 g kukorica"],["paprika",100,"1 paprika"],["gomba",100,"100 g gomba"],[F,0,"oregánó"]],
 p:["Melegítsd elő a sütőt 220 fokra. Süsd meg és szeleteld fel a csirkét (10 perc).","Tedd ki a feltéteket tálkákba, és mindenki rakja meg a saját tortilláját: passata, sajt, feltétek.","Süsd sütőpapíron, amíg a széle ropogós (8 perc)."]});
-r({id:"konnyitett-rakott-krumpli",c:"csalad",t:"Könnyített rakott krumpli",s:"A magyar klasszikus, fehérjével megpakolva.",m:60,n:4,
+r({id:"konnyitett-rakott-krumpli",fsz:["gulyas"],c:"csalad",t:"Könnyített rakott krumpli",s:"A magyar klasszikus, fehérjével megpakolva.",m:60,n:4,
 i:[["krumpli",1000,"1 kg krumpli"],["tojás",300,"6 tojás"],["pulykakolbasz",250,"250 g pulykakolbász"],["tejföl12",200,"200 g tejföl (12%)"],["görögjoghurt0",200,"200 g görög joghurt"],["mozzarellalight",80,"80 g light mozzarella"],[F,0,"só, bors, pirospaprika"]],
 p:["Főzd meg a krumplit héjában (25 perc) és a tojásokat keményre (10 perc). Hűtsd le, hámozd meg, és karikázd fel.","Keverd össze a tejfölt a joghurttal és sóval.","Rétegezd egy kivajazott tálba: krumpli, tojás, kolbász, tejfölös keverék, és ismételd. A tetejére krumpli és krém.","Szórd meg sajttal és paprikával, és süsd 200 fokon aranybarnára (25 perc)."]});
 
+/* ───────── A FŰSZERCSOMAG RECEPTJEI ───────── */
+r({id:"feherjes-marhagulyas",c:"csalad",fam:1,fsz:["gulyas"],t:"Fehérjés marhagulyás",s:"A Gulyás Cuvée ezért született. Nagyi is büszke lenne.",m:90,n:4,
+i:[["marhahátszín",700,"700 g marhalábszár vagy -lapocka (kockázva)"],["krumpli",500,"500 g krumpli"],["répa",200,"2 sárgarépa"],["hagyma",200,"2 hagyma"],["paprika",100,"1 paprika"],["paradicsom",100,"1 paradicsom"],["olívaolaj",15,"1 ek olaj"],["kenyér",160,"4 szelet kenyér"],[F,0,"2 ek Gulyás Cuvée Mesterkeverék, só"]],
+p:["Pirítsd üvegesre az apróra vágott hagymát az olajon (6 perc).","Húzd le a tűzről, és keverd bele a Gulyás Cuvée fűszert, hogy ne égjen meg.","Add hozzá a húst, és pirítsd körbe (5 perc). Öntsd fel 1,5 liter vízzel, sózd, és főzd fedő alatt kis lángon (50 perc).","Tedd bele a felkockázott krumplit, répát, paprikát és paradicsomot, és főzd, amíg minden puha (25 perc).","Tálald friss kenyérrel. Másnap még jobb!"],
+tip:"Gyerekeknek a csípős paprikát a saját tányérjukon kihagyhatod, a Cuvée önmagában nem csíp erősen."});
+r({id:"fokhagymas-csirkesteak",c:"csirke",fam:1,fsz:["fokhagymas"],t:"Extra fokhagymás csirkesteak",s:"Vámpírmentes övezet. A kollégák holnap tudni fogják, mit ettél.",m:25,n:2,
+i:[["csirkemell",450,"2 nagy csirkemell"],["olívaolaj",10,"1 ek olaj"],["krumpli",500,"500 g újkrumpli"],["görögjoghurt0",150,"150 g görög joghurt"],["brokkoli",200,"200 g brokkoli"],[F,0,"1 ek Ínyenc extra fokhagymás fűszerkeverék, só, citrom"]],
+p:["Főzd meg a félbevágott krumplit sós vízben (15 perc), a végén mellé a brokkolit (4 perc).","Klopfold egyenletesre a csirkét (itt a klopfolóvívás ideje!), és dörzsöld be a fokhagymás keverékkel és az olaj felével.","Süsd forró serpenyőben oldalanként, ne mozgasd (5 perc oldalanként). Pihentesd (3 perc).","Keverj a joghurtba egy csipet fokhagymás fűszert és citromlevet: kész a mártás.","Forgasd a krumplit a maradék olajba és egy kis fűszerbe."]});
+r({id:"pecsenye-steak",c:"gyros",fsz:["steak"],t:"Serpenyős steak édesburgonyával",s:"Vasárnap este, Koszi grillez. Akkor is, ha esik.",m:30,n:2,
+i:[["marhahátszín",400,"2 szelet marhahátszín (400 g)"],["édesburgonya",500,"500 g édesburgonya"],["olívaolaj",15,"1 ek olaj"],["vaj",10,"10 g vaj"],["paprika",150,"1 paprika"],["görögjoghurt0",100,"100 g görög joghurt"],[F,0,"Pecsenye-grill-steak fűszerkeverék, rozmaring, fokhagyma"]],
+p:["Vágd hasábokra az édesburgonyát, forgasd össze az olaj felével és egy kis steak fűszerrel, és süsd 210 fokon vagy airfryerben (25 perc).","Vedd ki a húst a hűtőből 20 perccel sütés előtt, és dörzsöld be bőven a steak fűszerrel.","Nagyon forró serpenyőben süsd oldalanként (2-3 perc) a medium-hoz.","Az utolsó percben dobd mellé a vajat, a fokhagymát és a rozmaringot, és locsold vele a húst.","Pihentesd 5 percig, mielőtt felvágod! Mellé grillezett paprika és joghurt."],
+tip:"Pihentetés nélkül kifolyik a leve. Ez a nap legnehezebb 5 perce."});
+r({id:"nagymama-grillcsirke",c:"csalad",fam:1,fsz:["nagymama"],t:"Nagymama grillcsirkéje tepsiben",s:"Ropogós, illatos, és az egész lakás vasárnapszagú lesz.",m:60,n:4,
+i:[["csirkecomb",1000,"1 kg csirkecomb és -szárny (bőr nélkül kb. 1 kg hús)"],["krumpli",800,"800 g krumpli"],["hagyma",150,"2 lilahagyma"],["paprika",150,"1 paprika"],["olívaolaj",20,"1,5 ek olaj"],["görögjoghurt0",150,"150 g görög joghurt"],[F,0,"2 ek Nagymama Grill fűszerkeverék, só"]],
+p:["Melegítsd elő a sütőt 200 fokra.","Forgasd össze a csirkét az olaj felével és a Nagymama Grill fűszerrel. Ha van időd, hagyd állni 30 percig.","Vágd cikkekre a krumplit, a hagymát és a paprikát, forgasd össze a maradék olajjal, sóval és egy kevés fűszerrel.","Tedd a zöldségeket tepsibe, rájuk a csirkét, és süsd aranybarnára (45 perc). Félidőben fordítsd meg.","Tálald joghurttal."]});
+
 /* ───────── HETI ÚJ RECEPTEK (2026-12-14-től hétfőnként 3) ───────── */
-r({w:1,id:"karacsonyi-pulykatekercs",fam:1,c:"csirke",t:"Ünnepi pulykatekercs spenóttal",s:"Karácsonyi fogás, ami nem dönt romba egy bulkot sem. Vagy de.",m:45,n:3,
+r({w:1,id:"karacsonyi-pulykatekercs",fam:1,fsz:["nagymama"],c:"csirke",t:"Ünnepi pulykatekercs spenóttal",s:"Karácsonyi fogás, ami nem dönt romba egy bulkot sem. Vagy de.",m:45,n:3,
 i:[["pulykamell",600,"600 g pulykamell egyben"],["spenót",100,"100 g spenót"],["feta",60,"60 g feta"],["fokhagyma",6,"2 gerezd fokhagyma"],["édesburgonya",500,"500 g édesburgonya"],["olívaolaj",15,"1 ek olaj"],[F,0,"kakukkfű, rozmaring, só, bors, konyhai zsineg"]],
 p:["Melegítsd elő a sütőt 200 fokra.","Vágd fel a pulykát pillangó módra, és klopfold egyenletes vastagságúra. Itt jön a klopfolóvívás!","Szórd meg spenóttal, morzsolt fetával és fokhagymával, tekerd fel, és kösd át zsineggel.","Kend be olajjal és fűszerekkel, tedd tepsibe a cikkekre vágott édesburgonyával.","Süsd, amíg a hús átsül (35 perc). Pihentesd (5 perc), és szeleteld fel."]});
 r({w:1,id:"mezeskalacs-zabkasa",c:"edes",t:"Mézeskalácsos fehérjezabkása",s:"Advent egy tálban.",m:10,n:1,
 i:[["zabpehely",50,"50 g zabpehely"],["tej15",200,"200 ml tej"],["fehérjepor",25,"25 g vaníliás fehérjepor"],["méz",10,"2 tk méz"],["görögjoghurt0",60,"60 g görög joghurt"],[F,0,"mézeskalács fűszer (fahéj, gyömbér, szegfűszeg)"]],
 p:["Főzd a zabot a tejjel és a fűszerrel, kevergetve (5 perc).","Húzd le a tűzről, keverd bele a fehérjeport (ha forrón keverd, csomós lesz).","Tálald joghurttal és mézzel."]});
-r({w:1,id:"garnelas-rizsteszta",c:"tenger",t:"Garnélás pad thai",s:"Thai utcai kaja. A wok a súlyzód.",m:25,n:2,
+r({w:1,id:"garnelas-rizsteszta",fsz:["chili"],c:"tenger",t:"Garnélás pad thai",s:"Thai utcai kaja. A wok a súlyzód.",m:25,n:2,
 i:[["garnéla",250,"250 g garnéla"],["tojás",100,"2 tojás"],["rizs",140,"140 g rizstészta"],["mogyoró",20,"20 g földimogyoró"],["szójaszósz",30,"2 ek szójaszósz"],["lime",30,"1/2 lime"],["méz",10,"2 tk méz"],["olívaolaj",10,"1 ek olaj"],[F,0,"újhagyma, chili, csíra"]],
 p:["Áztasd be a rizstésztát forró vízbe (8 perc), majd szűrd le.","Keverd ki a szószt: szójaszósz, lime, méz.","Süsd meg a garnélát forró olajon (3 perc), told félre, és süsd meg mellette a felvert tojást rántottának.","Add hozzá a tésztát és a szószt, forgasd össze (2 perc).","Szórd meg mogyoróval, újhagymával, csírával."]});
 
-r({w:2,id:"csirkes-ramen",c:"csirke",t:"15 perces csirkés ramen",s:"Kollégiumi kaja, felnőtt kiadás.",m:15,n:2,
+r({w:2,id:"csirkes-ramen",fsz:["chili"],c:"csirke",t:"15 perces csirkés ramen",s:"Kollégiumi kaja, felnőtt kiadás.",m:15,n:2,
 i:[["csirkemell",300,"300 g csirkemell"],["spagetti",120,"120 g ramen tészta"],["tojás",100,"2 tojás"],["alaplé",800,"800 ml csirkealaplé"],["szójaszósz",30,"2 ek szójaszósz"],["spenót",60,"1 marék spenót"],["gomba",100,"100 g gomba"],["gyömbér",5,"gyömbér"],[F,0,"újhagyma, chili, szezám"]],
 p:["Főzd a tojásokat lágyra (6 perc), majd hideg vízbe velük.","Forrald fel az alaplevet a szójaszósszal és a gyömbérrel, főzd benne a vékonyra szelt csirkét és a gombát (6 perc).","Add hozzá a tésztát (3 perc), a végén a spenótot.","Tálald félbevágott tojással, újhagymával."]});
-r({w:2,id:"airfryer-chicken-wings",c:"csirke",t:"Mézes-chilis csirkeszárny",s:"Meccsnézős kaja. Gól!",m:30,n:2,
+r({w:2,id:"airfryer-chicken-wings",fsz:["steak","chili"],c:"csirke",t:"Mézes-chilis csirkeszárny",s:"Meccsnézős kaja. Gól!",m:30,n:2,
 i:[["csirkecomb",600,"600 g csirkeszárny vagy alsócomb"],["méz",20,"1 ek méz"],["sriracha",20,"1 ek sriracha"],["szójaszósz",15,"1 ek szójaszósz"],["görögjoghurt0",100,"100 g görög joghurt"],[F,0,"fokhagymapor, füstölt paprika, só"]],
 p:["Fűszerezd be a csirkét sóval, fokhagymaporral és paprikával.","Süsd airfryerben 200 fokon, félidőben megforgatva (22 perc).","Keverd össze a mézet, a srirachát és a szójaszószt, forgasd bele a forró csirkét.","Mártogatós: joghurt, fokhagyma, snidling."]});
 r({w:2,id:"tiramisu-pohar",c:"edes",t:"Fehérjés tiramisu pohárban",s:"Olasz desszert, ami nem tesz tönkre egy hetet.",m:10,n:2,
 i:[["skyr",250,"250 g skyr"],["krémsajtlight",80,"80 g light krémsajt"],["fehérjepor",20,"20 g vaníliás fehérjepor"],["zabkeksz",40,"4 db keksz vagy babapiskóta"],["kakaópor",5,"kakaó a tetejére"],["méz",10,"2 tk méz"],[F,0,"1 csésze erős kávé"]],
 p:["Keverd simára a skyrt, a krémsajtot, a fehérjeport és a mézet.","Mártsd a kekszet gyorsan a kávéba, és tedd a poharak aljára.","Rétegezd: krém, keksz, krém. Szórd meg kakaóval, hűtsd (30 perc)."]});
 
-r({w:3,id:"chili-con-carne",c:"gyros",t:"Chili con carne",s:"Egy lábas, három napra elég, mindennap jobb.",m:45,n:4,
+r({w:3,id:"chili-con-carne",fsz:["gulyas","chili"],c:"gyros",t:"Chili con carne",s:"Egy lábas, három napra elég, mindennap jobb.",m:45,n:4,
 i:[["marhadarált5",500,"500 g sovány darált marha"],["vörösbabkonzerv",400,"2 doboz vörösbab"],["hámozottparadicsom",400,"1 doboz paradicsom"],["kukoricakonzerv",150,"1 kis doboz kukorica"],["hagyma",150,"1 nagy hagyma"],["paprika",150,"1 paprika"],["étcsoki",10,"10 g étcsoki (titkos összetevő)"],["rizs",200,"200 g rizs (szárazon)"],[F,0,"kömény, chili, füstölt paprika, oregánó, só"]],
 p:["Pirítsd meg a hagymát és a paprikát (5 perc).","Add hozzá a húst, és süsd morzsásra (6 perc), szórd rá a fűszereket.","Öntsd hozzá a paradicsomot, a babot, a kukoricát és a csokit, főzd kis lángon (25 perc).","Tálald rizzsel és egy kanál joghurttal."]});
-r({w:3,id:"tonhalas-tojasrantotta-wrap",c:"tenger",t:"Reggeli tonhalas wrap",s:"Reggeli, ami 40 g fehérjével indít.",m:10,n:1,
+r({w:3,id:"tonhalas-tojasrantotta-wrap",fsz:["chili"],c:"tenger",t:"Reggeli tonhalas wrap",s:"Reggeli, ami 40 g fehérjével indít.",m:10,n:1,
 i:[["teljeskiörlésűtortilla",60,"1 nagy tortilla"],["tojás",100,"2 tojás"],["tonhalkonzerv",80,"1/2 doboz tonhal"],["spenót",30,"1 marék spenót"],["cottage",50,"50 g cottage cheese"],[F,0,"só, bors, chili"]],
 p:["Süsd meg a tojásokat rántottának a spenóttal (3 perc).","Keverd hozzá a tonhalat és a cottage cheese-t.","Tekerd tortillába, és pirítsd meg száraz serpenyőben (1 perc)."]});
 r({w:3,id:"palak-csirke",c:"indiai",t:"Spenótos csirke curry (palak)",s:"Popeye indiai nyaralása.",m:30,n:2,
@@ -288,14 +305,14 @@ p:["Tedd fel a rizst (12 perc).","Párold meg a spenótot, majd turmixold püré
 r({w:4,id:"lazacos-teszta",fam:1,c:"teszta",t:"Krémes lazacos tészta",s:"Pénteki randi magaddal.",m:20,n:2,
 i:[["penne",160,"160 g tészta"],["lazac",250,"250 g lazac"],["főzőtejszín",100,"100 ml főzőtejszín"],["spenót",80,"2 marék spenót"],["citrom",20,"citromhéj és -lé"],["parmezán",15,"15 g parmezán"],[F,0,"kapor, bors, só"]],
 p:["Főzd ki a tésztát (11 perc).","Süsd meg a kockára vágott lazacot (4 perc).","Öntsd rá a tejszínt, add hozzá a spenótot és a citromot (2 perc).","Keverd bele a tésztát, szórd meg parmezánnal és kaporral."]});
-r({w:4,id:"bbq-pulled-chicken",fam:1,c:"csirke",t:"BBQ tépett csirke burger",s:"Texasi grillparti, serpenyőben.",m:30,n:2,
+r({w:4,id:"bbq-pulled-chicken",fam:1,fsz:["steak"],c:"csirke",t:"BBQ tépett csirke burger",s:"Texasi grillparti, serpenyőben.",m:30,n:2,
 i:[["csirkecomb",400,"400 g filézett csirkecomb"],["kecsap",40,"3 ek kecsap"],["méz",10,"2 tk méz"],["kenyér",140,"2 teljes kiőrlésű zsemle"],["saláta",80,"káposztasaláta: káposzta, répa"],["görögjoghurt0",60,"60 g görög joghurt"],[F,0,"füstölt paprika, fokhagymapor, mustár, ecet, só"]],
 p:["Fűszerezd a csirkét, és párold kevés vízzel fedő alatt (20 perc).","Tépd szét két villával, keverd bele a kecsapot, a mézet, a mustárt és egy csepp ecetet (3 perc).","Coleslaw: a káposzta és répa joghurttal, sóval.","Töltsd a zsemlébe."]});
 r({w:4,id:"banana-bread",fam:1,c:"edes",t:"Fehérjés banánkenyér",s:"A legjobb dolog, ami túlérett banánnal történhet.",m:50,n:8,
 i:[["banán",360,"3 túlérett banán"],["zabliszt",150,"150 g zabliszt"],["fehérjepor",60,"60 g vaníliás fehérjepor"],["tojás",100,"2 tojás"],["görögjoghurt0",150,"150 g görög joghurt"],["sütőpor",8,"2 tk sütőpor"],["mogyoró",30,"30 g dió vagy mogyoró"],[F,0,"fahéj, csipet só"]],
 p:["Melegítsd elő a sütőt 175 fokra, béleld ki a formát.","Törd össze a banánt, keverd hozzá a tojást és a joghurtot.","Add hozzá a száraz hozzávalókat, keverd össze, öntsd a formába, szórd meg dióval.","Süsd, amíg a beleszúrt tű tisztán jön ki (40 perc)."]});
 
-r({w:5,id:"shakshuka",c:"gyros",t:"Fetás shakshuka",s:"Reggeli, ebéd, vacsora. Bármikor jó.",m:25,n:2,
+r({w:5,id:"shakshuka",fsz:["gulyas","chili"],c:"gyros",t:"Fetás shakshuka",s:"Reggeli, ebéd, vacsora. Bármikor jó.",m:25,n:2,
 i:[["tojás",250,"5 tojás"],["hámozottparadicsom",400,"1 doboz paradicsom"],["paprika",150,"1 paprika"],["hagyma",80,"1 hagyma"],["feta",60,"60 g feta"],["kenyér",100,"2 szelet kenyér"],["olívaolaj",10,"1 ek olaj"],[F,0,"kömény, paprika, chili, petrezselyem"]],
 p:["Pirítsd meg a hagymát és a paprikát (5 perc), add hozzá a fűszereket.","Öntsd rá a paradicsomot, főzd sűrűre (8 perc).","Csinálj mélyedéseket, üsd beléjük a tojásokat, fedd le (6 perc).","Szórd meg fetával és petrezselyemmel, tálald kenyérrel."]});
 r({w:5,id:"csirkes-gnocchi-leves",fam:1,c:"teszta",t:"Krémes csirkés gnocchileves",s:"Hideg téli estékre. Ölelés kanállal.",m:30,n:3,
@@ -305,7 +322,7 @@ r({w:5,id:"tandoori-lazac",c:"indiai",t:"Tandoori lazac",s:"Indiai fűszer, ész
 i:[["lazac",300,"2 szelet lazac"],["görögjoghurt0",150,"150 g görög joghurt"],["tandoorifűszer",10,"1 ek tandoori fűszer"],["basmati",120,"120 g basmati"],["uborka",100,"1/3 uborka"],["citrom",20,"citrom"]],
 p:["Kend be a lazacot 50 g joghurt és a fűszer keverékével.","Süsd 220 fokon (12 perc). Közben főzd meg a rizst.","Raita: joghurt, reszelt uborka, só, menta."]});
 
-r({w:6,id:"marhas-burrito",c:"gyros",t:"Marhás burrito",s:"Egy kézzel is ehető, a másikkal edzhetsz.",m:25,n:2,
+r({w:6,id:"marhas-burrito",fsz:["steak"],c:"gyros",t:"Marhás burrito",s:"Egy kézzel is ehető, a másikkal edzhetsz.",m:25,n:2,
 i:[["marhadarált5",300,"300 g sovány darált marha"],["teljeskiörlésűtortilla",120,"2 nagy tortilla"],["rizs",80,"80 g rizs (szárazon)"],["vörösbabkonzerv",120,"120 g vörösbab"],["cheddar",30,"30 g cheddar"],["salsa",60,"salsa"],["görögjoghurt0",60,"60 g görög joghurt"],[F,0,"taco fűszer"]],
 p:["Főzd meg a rizst (12 perc).","Süsd meg a húst a fűszerrel (8 perc), add hozzá a babot.","Töltsd a tortillába: rizs, hús, sajt, salsa, joghurt. Tekerd fel szorosan.","Pirítsd meg a serpenyőben, a záró oldalával lefelé (2 perc)."]});
 r({w:6,id:"tonhalas-teszta-saláta",c:"tenger",t:"Tonhalas tésztasaláta",s:"Másnapi ebéd dobozban, irodai irigység garantálva.",m:15,n:2,
@@ -325,7 +342,7 @@ r({w:7,id:"garnelas-rizs",fam:1,c:"tenger",t:"Garnélás sült rizs",s:"A marad�
 i:[["garnéla",250,"250 g garnéla"],["rizs",140,"140 g rizs (előző napi, főtt állapotban kb. 400 g)"],["tojás",100,"2 tojás"],["zöldborsó",100,"100 g borsó"],["répa",80,"1 répa"],["szójaszósz",30,"2 ek szójaszósz"],["szezámolaj",10,"2 tk szezámolaj"]],
 p:["Hevítsd a szezámolajat, süsd meg a garnélát (3 perc), vedd ki.","Süsd meg a zöldségeket (3 perc), told félre, üsd mellé a tojásokat, és keverd rántottává.","Add hozzá a rizst és a szójaszószt, süsd nagy lángon (4 perc), tedd vissza a garnélát."]});
 
-r({w:8,id:"svedgolyo",fam:1,c:"teszta",t:"Svéd húsgolyó krumplipürével",s:"Bútorbolti klasszikus, csavarhúzó nélkül.",m:35,n:2,
+r({w:8,id:"svedgolyo",fam:1,fsz:["steak"],c:"teszta",t:"Svéd húsgolyó krumplipürével",s:"Bútorbolti klasszikus, csavarhúzó nélkül.",m:35,n:2,
 i:[["marhadarált5",350,"350 g sovány darált marha"],["tojás",50,"1 tojás"],["pankó",20,"20 g zsemlemorzsa"],["krumpli",500,"500 g krumpli"],["tej15",100,"100 ml tej"],["főzőtejszín",80,"80 ml főzőtejszín"],["alaplé",200,"200 ml alaplé"],["bogyós",40,"áfonyalekvár (opcionális)"],[F,0,"szerecsendió, szegfűbors, só"]],
 p:["Főzd puhára a krumplit (18 perc), törd össze a tejjel.","Gyúrd össze a húst a tojással, a morzsával és a fűszerekkel, formázz kis golyókat.","Süsd meg őket (8 perc), öntsd fel alaplével és tejszínnel, főzd sűrűre (5 perc).","Tálald pürével és egy kevés áfonyával."]});
 r({w:8,id:"csirke-saltimbocca",fam:1,c:"csirke",t:"Csirke saltimbocca",s:"Az olaszok szerint ez „beugrik a szádba”. Igazuk van.",m:20,n:2,

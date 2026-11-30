@@ -3,7 +3,7 @@
 window.FOODS = {
   csirkemell:[110,23,0,1.5], csirkecomb:[150,19,0,8], csirkedarált:[143,17.4,0,8],
   pulykamell:[105,24,0,1], pulykasonka:[105,18,2,3], pulykakolbasz:[165,16,2,10],
-  marhadarált5:[137,21,0,5], marhadarált10:[176,20,0,10], sertéskaraj:[143,21,0,6], bacon:[400,13,1,38],
+  marhadarált5:[137,21,0,5], marhadarált10:[176,20,0,10], sertéskaraj:[143,21,0,6], marhahátszín:[158,21,0,8], bacon:[400,13,1,38],
   lazac:[208,20,0,13], tonhalkonzerv:[116,26,0,1], tonhalsteak:[109,24,0,1], garnéla:[85,20,0,0.5],
   tőkehal:[82,18,0,0.7], tojás:[143,12.6,0.7,9.5], tojásfehérje:[52,11,0.7,0.2],
   skyr:[63,11,4,0.2], görögjoghurt0:[59,10,3.6,0.4], görögjoghurt2:[73,10,3.9,2], natúrjoghurt:[61,3.5,4.7,3.3],
