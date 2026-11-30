@@ -62,6 +62,7 @@ const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnoc
 const total=()=>Object.values(cooked).reduce((a,b)=>a+b,0);
 function rank(){const n=total();let cur=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){if(n>=RANKS[i][0]){cur=RANKS[i];next=RANKS[i+1]||null}}return {name:cur[1],next,n}}
 function greet(){const h=today().getHours();return h<5?"Éjféli nasi, Koszi?":h<10?"Jó reggelt, Koszi!":h<14?"Szia, Koszi!":h<18?"Jó délutánt, Koszi!":"Jó estét, Koszi!"}
+function dayIx(){const d=today();return d.getFullYear()*372+d.getMonth()*31+d.getDate()}
 function quote(){const d=today();return QUOTES[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%QUOTES.length]}
 
 /* ---- komponensek ---- */
@@ -94,7 +95,7 @@ function home(){
   <section><div class="sh"><h2>Fehérjebombák</h2><a href="#/receptek/bomba">Mind →</a></div>
    <div class="row">${live().filter(r=>r.bomb&&r.c!=="edes").sort((a,b)=>b.mac[1]-a.mac[1]).slice(0,6).map(r=>card(r)).join("")}</div></section>
   <section><div class="sh"><h2>Családi vacsorák</h2><a href="#/receptek/csalad">Mind →</a></div><p class="small" style="margin:-6px 0 10px">4 főre: 2 felnőtt, 2 gyerek. Nem csíp, mindenki szereti.</p>
-   <div class="row">${live().filter(r=>r.c==="csalad").slice(0,6).map(r=>card(r)).join("")}</div></section>
+   <div class="row">${live().filter(r=>r.c==="csalad").slice(0,3).concat(live().filter(r=>r.fam&&r.c!=="edes").sort(()=>0).filter((r,i)=>i%5===dayIx()%5).slice(0,3)).map(r=>card(r)).join("")}</div></section>
   ${favList.length?`<section><div class="sh"><h2>Kedvenceid</h2><a href="#/kedvencek">Mind →</a></div><div class="row">${favList.slice(0,6).map(r=>card(r)).join("")}</div></section>`:""}
   <p class="quote">„${esc(quote())}”</p>
   <p class="foot">Koszi konyhája · ${ALL.length} recept, szeretettel a kollégáidtól</p></div>`;
@@ -110,7 +111,7 @@ function list(cat){
 function filterList(cat){
   const q=($("#q")?.value||"").trim().toLowerCase();store.set("q",q);
   let rs=ALL.slice();
-  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat)rs=rs.filter(r=>r.c===cat);
+  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat)rs=rs.filter(r=>r.c===cat);
   if(q)rs=rs.filter(r=>unlocked(r)&&(r.t+" "+r.s+" "+r.i.map(x=>x[2]).join(" ")).toLowerCase().includes(q));
   rs.sort((a,b)=>(unlocked(b)-unlocked(a))||((a.w||0)-(b.w||0)));
   $("#results").innerHTML=rs.length?rs.map(r=>card(r)).join(""):`<div class="empty" style="grid-column:1/-1">${ART.fence}<h2>Nincs ilyen recept</h2><p>Próbálj mást, például „csirke” vagy „curry”.</p></div>`;
@@ -123,7 +124,7 @@ function recipe(id){
   return `<div class="hero c-${r.c}"><a class="back" href="#/receptek" aria-label="Vissza">←</a>
    <button class="heart${favs.has(r.id)?" on":""}" data-fav="${r.id}" aria-label="Kedvenc">${heartSvg}</button>
    <div class="pic">${ART[r.c]}</div><span class="brandsm">Koszi konyhája</span></div>
-  <div class="pad"><div class="rtitle"><span class="tag">${esc(CATNAME[r.c])}</span> ${r.bomb?'<span class="tag new">Fehérjebomba</span>':""}
+  <div class="pad"><div class="rtitle"><span class="tag">${esc(CATNAME[r.c])}</span> ${r.bomb?'<span class="tag new">Fehérjebomba</span>':""} ${r.fam?'<span class="tag fam">Családbarát</span>':""}
    <h1>${esc(r.t)}</h1><p>${esc(r.s)}</p></div>
    <div class="meta" style="margin-top:10px"><span>${r.m} perc</span><span>${r.n} adag</span><span>${r.p.length} lépés</span>${cooked[id]?`<span>Megfőzted: ${cooked[id]}×</span>`:""}</div>
    <div class="macros"><div><strong>${r.mac[0]}</strong>kcal</div><div class="p"><strong>${r.mac[1]} g</strong>fehérje</div><div><strong>${r.mac[2]} g</strong>szénhidrát</div><div><strong>${r.mac[3]} g</strong>zsír</div></div>
@@ -131,6 +132,7 @@ function recipe(id){
    <div class="btns"><a class="btn dark" href="#/f/${r.id}">Főzés indítása: ${r.p.length} szett</a></div>
    <section><div class="serv"><h2 style="font-size:22px;font-weight:800">Hozzávalók</h2>
     <div class="step"><button data-sv="-1" aria-label="Kevesebb adag">−</button><output>${n} adag</output><button data-sv="1" aria-label="Több adag">+</button></div></div>
+    ${r.fam&&n!==4?`<button class="btn ghost famBtn" data-set="4">Családi adag: 4 főre (2 felnőtt, 2 gyerek)</button>`:""}
     ${k!==1?`<p class="scale">Átszámolva ${n} adagra (az eredeti recept ${r.n} adagos).</p>`:""}
     ${r.c==="csalad"?`<p class="small">Családi recept: 4 adag = 2 felnőtt + 2 gyerek. A makrók egy átlagos adagra szólnak, egy nagyobb felnőtt adag kb. 1,3-szorosa.</p>`:""}
     <ul class="ing">${r.i.map(x=>`<li><span>${esc(scaleTxt(x[2],k))}</span></li>`).join("")}</ul>
@@ -223,6 +225,7 @@ function wireRecipe(r){
     for(const x of r.i){shop.push({id:r.id,txt:scaleTxt(x[2],k),from:r.t+(k!==1?` (${n} adag)`:""),done:false})}
     store.set("shop",shop);badge();toast(`${r.i.length} tétel a listán. Irány a bolt!`);
   };
+  document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{servings[r.id]=+b.dataset.set;store.set("servings",servings);const y=scrollY;route();scrollTo(0,y);toast("Átszámolva 4 főre")});
   const pr=$("#print");if(pr)pr.onclick=()=>{try{window.print()}catch(e){}};
   const qd=$("#qr");if(qd&&window.qrcode){try{const q=qrcode(0,"M");q.addData(location.href.split("#")[0].split("?")[0]+"#/r/"+r.id);q.make();qd.innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){}}
   const sh=$("#share");if(sh)sh.onclick=async()=>{const url=location.href.split("#")[0]+"#/r/"+r.id;try{if(navigator.share){await navigator.share({title:r.t,text:r.s,url});return}await navigator.clipboard.writeText(url);toast("Link másolva")}catch(e){}};

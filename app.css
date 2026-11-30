@@ -160,3 +160,7 @@ section{margin-top:24px}
 .hero{position:relative}
 .brandsm{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:#111;color:#fff;border-radius:999px;padding:4px 12px;font:900 13px Rubik,sans-serif;white-space:nowrap}
 @media print{.brand{-webkit-print-color-adjust:exact;print-color-adjust:exact}.brandsm{display:inline-block;position:static;transform:none;margin-top:4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.tag.fam{background:#7ccf5a;color:#111}
+.famBtn{margin-top:10px;min-height:44px;font-size:15px}
+@media print{.famBtn{display:none!important}}
