@@ -270,7 +270,7 @@ function welcome(force){
   const el=document.createElement("div");el.className="welcome";el.setAttribute("role","dialog");el.setAttribute("aria-label","Üdvözlés");
   el.innerHTML=`<div class="wbox">${BRAND}<div class="wart">${ART.squat}</div>
   <h2>Szia, Koszi! Ez a te konyhád.</h2><p>Tedd ki a telefonod kezdőképernyőjére, így igazi appként nyílik meg, és internet nélkül is működik.</p>
-  ${ios?`<ol class="wsteps"><li><span class="n">1</span><span>Koppints a Safari <b>Megosztás</b> gombjára ${share}. Ha nem látod, előbb a <b>⋯</b> gombra.</span></li>
+  ${ios?`<ol class="wsteps"><li><span class="n">1</span><span>${/CriOS/.test(navigator.userAgent)?`Koppints a címsor jobb oldalán a <b>Megosztás</b> ${share} ikonra.`:`Koppints a Safari <b>Megosztás</b> gombjára ${share}. Ha nem látod, előbb a <b>⋯</b> gombra.`}</span></li>
   <li><span class="n">2</span><span>Görgess le, és válaszd: <b>Főképernyőhöz adás</b> ${plus}</span></li>
   <li><span class="n">3</span><span>Jobb fent: <b>Hozzáadás</b>. Kész!</span></li></ol>`:`<button class="btn" id="wInstall" ${installEvt?"":"hidden"}>Telepítés a kezdőképernyőre</button><p class="small">Ha nem látod a gombot: a böngésző menüjében válaszd a „Hozzáadás a kezdőképernyőhöz” lehetőséget.</p>`}
   <div class="btns2"><button class="btn ghost" id="wLater">Később</button><button class="btn" id="wDone">Megvan!</button></div></div>
