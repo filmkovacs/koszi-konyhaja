@@ -65,6 +65,7 @@ function greet(){const h=today().getHours();return h<5?"Éjféli nasi, Koszi?":h
 function quote(){const d=today();return QUOTES[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%QUOTES.length]}
 
 /* ---- komponensek ---- */
+const BRAND=`<a class="brand" href="#/" aria-label="Koszi konyhája, kezdőlap"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20 H30 Q30 32 18 32 Q6 32 6 20 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M30 22 H37" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M13 14 q3 -4 0 -8 M20 14 q3 -4 0 -8" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg>Koszi konyhája</a>`;
 const heartSvg='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 function card(r,opt={}){
   if(!unlocked(r))return `<div class="rc locked"><div class="pic">${ART.lock}</div><span class="tag">${fmtDate(unlockDate(r.w))}</span><h3>Titkos recept</h3><div class="meta">${esc(SHORT[r.c])} · hamarosan</div></div>`;
@@ -80,7 +81,7 @@ function badge(){const n=shop.filter(x=>!x.done).length;const b=$("#listBadge");
 function home(){
   const wk=weeklyNew(),nd=nextDrop(),rk=rank();
   const favList=[...favs].map(id=>byId[id]).filter(Boolean).filter(unlocked);
-  return `<header class="top"><div class="hello"><div><h1>${greet()}</h1><p>Ma mit edzünk a konyhában?</p>
+  return `<header class="top">${BRAND}<div class="hello"><div><h1>${greet()}</h1><p>Ma mit edzünk a konyhában?</p>
    <div class="rank">Rang: <b>${esc(rk.name)}</b>${rk.next?` <i>· még ${rk.next[0]-rk.n} főzés a szintlépésig</i>`:""}</div></div>
    <div class="art">${ART.squat}</div></div></header>
   <div class="pad">
@@ -101,7 +102,7 @@ function home(){
 function list(cat){
   const q=(store.get("q","")||"");
   const chips=[["","Mind"],["bomba","Fehérjebomba"],["gyors","20 perc alatt"],...CATS.map(([k])=>[k,SHORT[k]])];
-  return `<header class="top"><h1>Receptek</h1><p>${live().length} recept feloldva, ${ALL.length-live().length} még titkos.</p></header>
+  return `<header class="top">${BRAND}<h1>Receptek</h1><p>${live().length} recept feloldva, ${ALL.length-live().length} még titkos.</p></header>
   <div class="pad"><input class="search" id="q" type="search" placeholder="Keresés: csirke, gnocchi, curry…" value="${esc(q)}" autocomplete="off">
   <div class="chips">${chips.map(([k,n])=>`<a class="chip${(cat||"")===k?" on":""}" href="#/receptek${k?"/"+k:""}">${esc(n)}</a>`).join("")}</div>
   <div class="grid" id="results"></div></div>`;
@@ -121,7 +122,7 @@ function recipe(id){
   const yname=`Koszi: ${r.t}`;
   return `<div class="hero c-${r.c}"><a class="back" href="#/receptek" aria-label="Vissza">←</a>
    <button class="heart${favs.has(r.id)?" on":""}" data-fav="${r.id}" aria-label="Kedvenc">${heartSvg}</button>
-   <div class="pic">${ART[r.c]}</div></div>
+   <div class="pic">${ART[r.c]}</div><span class="brandsm">Koszi konyhája</span></div>
   <div class="pad"><div class="rtitle"><span class="tag">${esc(CATNAME[r.c])}</span> ${r.bomb?'<span class="tag new">Fehérjebomba</span>':""}
    <h1>${esc(r.t)}</h1><p>${esc(r.s)}</p></div>
    <div class="meta" style="margin-top:10px"><span>${r.m} perc</span><span>${r.n} adag</span><span>${r.p.length} lépés</span>${cooked[id]?`<span>Megfőzted: ${cooked[id]}×</span>`:""}</div>
@@ -144,15 +145,15 @@ function recipe(id){
    <p class="foot">A makrók tápanyagtáblázatok alapján becsült értékek.</p></div>`;
 }
 function shopView(){
-  if(!shop.length)return `<header class="top"><h1>Bevásárlólista</h1><p>Mit kell venni a következő edzéshez?</p></header><div class="pad empty">${ART.bench}<h2>Üres a lista</h2><p>Egy recept oldalán a „Bevásárlólistára” gomb ide pakolja a hozzávalókat.</p><a class="btn" href="#/receptek">Receptek böngészése</a></div>`;
+  if(!shop.length)return `<header class="top">${BRAND}<h1>Bevásárlólista</h1><p>Mit kell venni a következő edzéshez?</p></header><div class="pad empty">${ART.bench}<h2>Üres a lista</h2><p>Egy recept oldalán a „Bevásárlólistára” gomb ide pakolja a hozzávalókat.</p><a class="btn" href="#/receptek">Receptek böngészése</a></div>`;
   const left=shop.filter(x=>!x.done).length;
-  return `<header class="top"><h1>Bevásárlólista</h1><p>${left} tétel van még hátra.</p></header><div class="pad">
+  return `<header class="top">${BRAND}<h1>Bevásárlólista</h1><p>${left} tétel van még hátra.</p></header><div class="pad">
   <ul class="shop">${shop.map((x,i)=>`<li class="${x.done?"done":""}"><input type="checkbox" id="s${i}" data-i="${i}" ${x.done?"checked":""}><label for="s${i}"><span>${esc(x.txt)}</span><span class="from">${esc(x.from)}</span></label></li>`).join("")}</ul>
   <div class="btns2"><button class="btn ghost" id="clrDone">Kipipáltak törlése</button><button class="btn ghost" id="clrAll">Teljes lista törlése</button></div></div>`;
 }
 function favView(){
   const l=[...favs].map(id=>byId[id]).filter(Boolean);
-  return `<header class="top"><h1>Kedvencek</h1><p>${l.length?l.length+" recept, amit újra megcsinálnál.":"A szívvel jelölt receptek ide kerülnek."}</p></header><div class="pad">
+  return `<header class="top">${BRAND}<h1>Kedvencek</h1><p>${l.length?l.length+" recept, amit újra megcsinálnál.":"A szívvel jelölt receptek ide kerülnek."}</p></header><div class="pad">
   ${l.length?`<div class="grid" style="margin-top:16px">${l.map(r=>card(r)).join("")}</div>`:`<div class="empty">${ART.fence}<h2>Még nincs kedvenc</h2><p>Koppints a szívre egy recepten. A csirkecomb is szereti, ha kedvelik.</p><a class="btn" href="#/receptek">Receptek böngészése</a></div>`}</div>`;
 }
 
