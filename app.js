@@ -1,9 +1,9 @@
 (function(){
 "use strict";
 const FOODS=window.FOODS, ALL=window.RECIPES, ART=window.ART;
-const CATS=[["csirke","Csirke"],["teszta","Tészta és gnocchi"],["gyros","Gyros és street food"],["indiai","Indiai"],["tenger","Tenger gyümölcsei"],["edes","Édes, de fehérjés"]];
+const CATS=[["csirke","Csirke"],["teszta","Tészta és gnocchi"],["gyros","Gyros és street food"],["indiai","Indiai"],["tenger","Tenger gyümölcsei"],["edes","Édes, de fehérjés"],["csalad","Családi"]];
 const CATNAME=Object.fromEntries(CATS);
-const SHORT={csirke:"Csirke",teszta:"Tészta",gyros:"Gyros",indiai:"Indiai",tenger:"Tenger",edes:"Édes"};
+const SHORT={csirke:"Csirke",teszta:"Tészta",gyros:"Gyros",indiai:"Indiai",tenger:"Tenger",edes:"Édes",csalad:"Családi"};
 const WEEK1=new Date(2026,11,14); // 2026. december 14., hétfő: az első heti új adag
 const DAY=864e5;
 const $=s=>document.querySelector(s);
@@ -41,6 +41,21 @@ function weeklyNew(){
 }
 function nextDrop(){const w=Math.max(weekNo()+1,1);const left=ALL.filter(r=>r.w&&r.w>=w);return left.length?{date:unlockDate(w),count:ALL.filter(r=>r.w===w).length,left:left.length}:null}
 
+/* ---- mennyiségek átszámolása ---- */
+function fmtNum(v,unit){
+  if(/^(g|ml|dkg|kg|l)\b/.test(unit))return String(v>=50?Math.round(v/5)*5:Math.round(v));
+  const h=Math.round(v*2)/2;if(h<=0)return "1/4";
+  if(h===0.5)return "1/2";
+  return String(h).replace(".",",");
+}
+function scaleTxt(t,k){
+  if(k===1)return t;
+  const m=t.match(/^(\d+(?:,\d+)?)(?:\/(\d+))?(\s*)(.*)$/);
+  if(!m)return t;
+  let v=parseFloat(m[1].replace(",","."));if(m[2])v=v/+m[2];
+  return fmtNum(v*k,m[4])+m[3]+m[4];
+}
+
 /* ---- humor ---- */
 const RANKS=[[0,"Konyhai kezdő"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanál-bajnok"],[16,"Séf-gyakornok"],[25,"Sous-chef"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
 const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül csak egy kardio vagy.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nem csak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt."];
@@ -53,7 +68,7 @@ function quote(){const d=today();return QUOTES[(d.getFullYear()*372+d.getMonth()
 const heartSvg='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 function card(r,opt={}){
   if(!unlocked(r))return `<div class="rc locked"><div class="pic">${ART.lock}</div><span class="tag">${fmtDate(unlockDate(r.w))}</span><h3>Titkos recept</h3><div class="meta">${esc(SHORT[r.c])} · hamarosan</div></div>`;
-  return `<a class="rc" href="#/r/${r.id}"><div class="pic">${ART[r.c]}</div>
+  return `<a class="rc c-${r.c}" href="#/r/${r.id}"><div class="pic">${ART[r.c]}</div>
   <button class="heart${favs.has(r.id)?" on":""}" data-fav="${r.id}" aria-label="Kedvenc">${heartSvg}</button>
   ${opt.isNew?'<span class="tag new">ÚJ</span> ':""}${r.bomb?'<span class="tag">Fehérjebomba</span>':""}
   <h3>${esc(r.t)}</h3><div class="meta"><span>${r.m} perc</span><span>${r.mac[0]} kcal</span><span><b>${r.mac[1]} g</b> fehérje</span></div></a>`;
@@ -74,9 +89,11 @@ function home(){
    <div class="row">${wk.list.map(r=>card(r,{isNew:wk.isNew})).join("")}</div></section>
   ${nd?`<section><div class="tip"><b>Következő adag: ${fmtDate(nd.date)}, hétfő.</b> ${nd.count} új recept érkezik, összesen még ${nd.left} vár feloldásra.</div></section>`:""}
   <section><div class="sh"><h2>Kategóriák</h2><a href="#/receptek">Mind a ${live().length} →</a></div>
-   <div class="cats">${CATS.map(([k,n])=>`<a class="cat" href="#/receptek/${k}">${ART[k]}${esc(SHORT[k])}</a>`).join("")}</div></section>
+   <div class="cats">${CATS.map(([k,n])=>`<a class="cat c-${k}" href="#/receptek/${k}">${ART[k]}${esc(SHORT[k])}</a>`).join("")}</div></section>
   <section><div class="sh"><h2>Fehérjebombák</h2><a href="#/receptek/bomba">Mind →</a></div>
    <div class="row">${live().filter(r=>r.bomb&&r.c!=="edes").sort((a,b)=>b.mac[1]-a.mac[1]).slice(0,6).map(r=>card(r)).join("")}</div></section>
+  <section><div class="sh"><h2>Családi vacsorák</h2><a href="#/receptek/csalad">Mind →</a></div><p class="small" style="margin:-6px 0 10px">4 főre: 2 felnőtt, 2 gyerek. Nem csíp, mindenki szereti.</p>
+   <div class="row">${live().filter(r=>r.c==="csalad").slice(0,6).map(r=>card(r)).join("")}</div></section>
   ${favList.length?`<section><div class="sh"><h2>Kedvenceid</h2><a href="#/kedvencek">Mind →</a></div><div class="row">${favList.slice(0,6).map(r=>card(r)).join("")}</div></section>`:""}
   <p class="quote">„${esc(quote())}”</p>
   <p class="foot">Koszi konyhája · ${ALL.length} recept, szeretettel a kollégáidtól</p></div>`;
@@ -102,7 +119,7 @@ function recipe(id){
   if(!r||!unlocked(r))return `<div class="pad empty" style="padding-top:60px">${ART.fence}<h2>Ez a recept még titok</h2><p>Várj a hétfőig!</p><a class="btn" href="#/">Vissza a kezdőre</a></div>`;
   const n=servings[id]||r.n,k=n/r.n;
   const yname=`Koszi: ${r.t}`;
-  return `<div class="hero"><a class="back" href="#/receptek" aria-label="Vissza">←</a>
+  return `<div class="hero c-${r.c}"><a class="back" href="#/receptek" aria-label="Vissza">←</a>
    <button class="heart${favs.has(r.id)?" on":""}" data-fav="${r.id}" aria-label="Kedvenc">${heartSvg}</button>
    <div class="pic">${ART[r.c]}</div></div>
   <div class="pad"><div class="rtitle"><span class="tag">${esc(CATNAME[r.c])}</span> ${r.bomb?'<span class="tag new">Fehérjebomba</span>':""}
@@ -113,15 +130,17 @@ function recipe(id){
    <div class="btns"><a class="btn dark" href="#/f/${r.id}">Főzés indítása: ${r.p.length} szett</a></div>
    <section><div class="serv"><h2 style="font-size:22px;font-weight:800">Hozzávalók</h2>
     <div class="step"><button data-sv="-1" aria-label="Kevesebb adag">−</button><output>${n} adag</output><button data-sv="1" aria-label="Több adag">+</button></div></div>
-    ${k!==1?`<p class="scale">Mennyiségek ×${String(+k.toFixed(2)).replace(".",",")} (${r.n} adagról ${n} adagra számolva)</p>`:""}
-    <ul class="ing">${r.i.map(x=>`<li><span>${esc(x[2])}</span></li>`).join("")}</ul>
-    <div class="btns2"><button class="btn ghost" id="toShop">Bevásárlólistára</button><button class="btn ghost" id="share">Megosztás</button></div></section>
+    ${k!==1?`<p class="scale">Átszámolva ${n} adagra (az eredeti recept ${r.n} adagos).</p>`:""}
+    ${r.c==="csalad"?`<p class="small">Családi recept: 4 adag = 2 felnőtt + 2 gyerek. A makrók egy átlagos adagra szólnak, egy nagyobb felnőtt adag kb. 1,3-szorosa.</p>`:""}
+    <ul class="ing">${r.i.map(x=>`<li><span>${esc(scaleTxt(x[2],k))}</span></li>`).join("")}</ul>
+    <div class="btns2"><button class="btn ghost" id="toShop">Bevásárlólistára</button><button class="btn ghost" id="print">Nyomtatás</button></div><button class="btn ghost" id="share" style="margin-top:10px">Megosztás</button></section>
    <section><h2 style="font-size:22px;font-weight:800">Elkészítés</h2><ol class="steps">${r.p.map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></section>
    ${r.tip?`<section><div class="tip"><b>Séftipp:</b> ${esc(r.tip)}</div></section>`:""}
    <div class="yazio"><h2>Yazio-kártya</h2><p class="small" style="margin:4px 0 0">Egyszer vidd fel saját receptként, utána egy koppintással naplózhatod.</p>
     <div class="name"><span>${esc(yname)}</span><button data-copy="${esc(yname)}">Másolás</button></div>
     <div class="macros"><div><strong>${r.mac[0]}</strong>kcal</div><div class="p"><strong>${r.mac[1]} g</strong>fehérje</div><div><strong>${r.mac[2]} g</strong>szénh.</div><div><strong>${r.mac[3]} g</strong>zsír</div></div>
     <ol><li>Yazio Napló: koppints a + gombra az étkezésnél.</li><li>Jobb felül a három pont: válaszd az étel létrehozását.</li><li>Név: másold be fentről. Adag: 1 adag. Írd be a 4 számot.</li><li>Legközelebb a keresőben a „Saját” szűrővel egy koppintás.</li></ol></div>
+   <div class="printonly"><div id="qr"></div><p><b>Koszi konyhája</b><br>Szkenneld be, és megnyílik ez a recept a telefonodon.</p></div>
    <p class="foot">A makrók tápanyagtáblázatok alapján becsült értékek.</p></div>`;
 }
 function shopView(){
@@ -200,9 +219,11 @@ function wireRecipe(r){
   document.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{const n=Math.min(8,Math.max(1,(servings[r.id]||r.n)+(+b.dataset.sv)));servings[r.id]=n;store.set("servings",servings);const y=scrollY;route();scrollTo(0,y)});
   const ts=$("#toShop");if(ts)ts.onclick=()=>{
     const n=servings[r.id]||r.n,k=n/r.n;
-    for(const x of r.i){shop.push({id:r.id,txt:x[2]+(k!==1?` (×${String(+k.toFixed(2)).replace(".",",")})`:""),from:r.t,done:false})}
+    for(const x of r.i){shop.push({id:r.id,txt:scaleTxt(x[2],k),from:r.t+(k!==1?` (${n} adag)`:""),done:false})}
     store.set("shop",shop);badge();toast(`${r.i.length} tétel a listán. Irány a bolt!`);
   };
+  const pr=$("#print");if(pr)pr.onclick=()=>{try{window.print()}catch(e){}};
+  const qd=$("#qr");if(qd&&window.qrcode){try{const q=qrcode(0,"M");q.addData(location.href.split("#")[0].split("?")[0]+"#/r/"+r.id);q.make();qd.innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){}}
   const sh=$("#share");if(sh)sh.onclick=async()=>{const url=location.href.split("#")[0]+"#/r/"+r.id;try{if(navigator.share){await navigator.share({title:r.t,text:r.s,url});return}await navigator.clipboard.writeText(url);toast("Link másolva")}catch(e){}};
   document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(b.dataset.copy);toast("Név másolva, mehet a Yazióba")}catch(err){toast("Nem sikerült másolni, írd be kézzel")}});
 }

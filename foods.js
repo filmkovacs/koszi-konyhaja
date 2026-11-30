@@ -29,5 +29,5 @@ window.FOODS = {
   currypaszta:[120,2,12,7], tandoorifűszer:[250,10,45,8], fűszer:[0,0,0,0], alaplé:[5,0.5,0.5,0.2],
   szezám:[573,17.7,23,49.7], mogyoró:[567,25.8,16,49], sütőpor:[0,0,0,0], tojássárgája:[322,16,3.6,27],
   zabliszt:[404,14.7,65.7,9.1], rizsecet:[18,0,0.04,0], szezámolaj:[884,0,0,100], kókuszreszelék:[660,6.9,24,64],
-  krémsajtlight:[170,8,6,13], zabkeksz:[440,7,65,17], pankó:[395,13,77,4], kecsap:[100,1.2,24,0.1]
+  krémsajtlight:[170,8,6,13], tejföl12:[133,2.9,4,12], zabkeksz:[440,7,65,17], pankó:[395,13,77,4], kecsap:[100,1.2,24,0.1]
 };
