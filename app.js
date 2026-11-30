@@ -116,22 +116,80 @@ function home(){
   <p class="quote">„${esc(quote())}”</p>
   <p class="foot">Koszi konyhája · ${ALL.length} recept, szeretettel a kollégáidtól</p></div>`;
 }
+const FDEF={q:"",kmax:0,pmin:0,tmax:0,inc:"",exc:"",cats:[],fam:false,bomb:false,fav:false,own:false,sort:""};
+let FL=Object.assign({},FDEF,store.get("filters",{}));
+function activeCount(){let n=0;for(const k of ["kmax","pmin","tmax"])if(FL[k])n++;if(FL.inc)n++;if(FL.exc)n++;n+=FL.cats.length;for(const k of ["fam","bomb","fav","own"])if(FL[k])n++;return n}
 function list(cat){
-  const q=(store.get("q","")||"");
   const chips=[["","Mind"],["sajat","Saját"],["bomba","Fehérjebomba"],["gyors","20 perc alatt"],...CATS.map(([k])=>[k,SHORT[k]])];
   const sp=(cat||"").startsWith("f-")?SPICES.find(x=>x[0]===cat.slice(2)):null;
+  const n=activeCount();
+  const tog=(k,l)=>`<label class="tg"><input type="checkbox" data-f="${k}" ${FL[k]?"checked":""}><span>${l}</span></label>`;
   return `<header class="top">${BRAND}<h1>${sp?esc(sp[1]):"Receptek"}</h1><p>${sp?esc(sp[2]):`${live().length} recept feloldva, ${ALL.length-live().length} még titkos.`}</p></header>
-  <div class="pad"><a class="btn dark addBtn" href="#/uj">+ Saját recept hozzáadása</a><input class="search" id="q" type="search" placeholder="Keresés: csirke, gnocchi, curry…" value="${esc(q)}" autocomplete="off">
-  <div class="chips">${chips.map(([k,n])=>`<a class="chip${(cat||"")===k?" on":""}" href="#/receptek${k?"/"+k:""}">${esc(n)}</a>`).join("")}</div>
+  <div class="pad"><a class="btn dark addBtn" href="#/uj">+ Saját recept hozzáadása</a>
+  <input class="search" id="q" type="search" placeholder="Keresés névre vagy alapanyagra…" value="${esc(FL.q)}" autocomplete="off">
+  <div class="chips">${chips.map(([k,nm])=>`<a class="chip${(cat||"")===k?" on":""}" href="#/receptek${k?"/"+k:""}">${esc(nm)}</a>`).join("")}</div>
+  <details class="filters" id="fbox" ${store.get("fopen",false)?"open":""}><summary><span>Szűrők${n?` <b class="fn">${n}</b>`:""}</span><span class="small">kalória, fehérje, alapanyag, idő…</span></summary>
+   <div class="fgrid">
+    <label class="rng">Még ennyi kcal fér bele (1 adag)<output id="okmax">${FL.kmax?FL.kmax+" kcal":"bármennyi"}</output><input type="range" id="fkmax" min="0" max="1000" step="50" value="${FL.kmax}"></label>
+    <label class="rng">Legalább ennyi fehérje<output id="opmin">${FL.pmin?FL.pmin+" g":"bármennyi"}</output><input type="range" id="fpmin" min="0" max="70" step="5" value="${FL.pmin}"></label>
+    <label class="rng">Legfeljebb ennyi idő<output id="otmax">${FL.tmax?FL.tmax+" perc":"bármennyi"}</output><input type="range" id="ftmax" min="0" max="60" step="5" value="${FL.tmax}"></label>
+    <label class="txt">Legyen benne<input id="finc" value="${esc(FL.inc)}" placeholder="pl. csirke, rizs"></label>
+    <label class="txt">Ne legyen benne<input id="fexc" value="${esc(FL.exc)}" placeholder="pl. gomba, garnéla"></label>
+   </div>
+   <div class="fsub">Kategóriák</div>
+   <div class="tgs">${CATS.map(([k])=>`<label class="tg"><input type="checkbox" data-cat="${k}" ${FL.cats.includes(k)?"checked":""}><span>${esc(SHORT[k])}</span></label>`).join("")}</div>
+   <div class="fsub">Csak ezek</div>
+   <div class="tgs">${tog("bomba","Fehérjebomba")}${tog("fam","Családbarát")}${tog("fav","Kedvencek")}${tog("own","Saját")}</div>
+   <div class="fsub">Sorrend</div>
+   <select id="fsort" class="fsel"><option value="">Alapértelmezett</option><option value="p"${FL.sort==="p"?" selected":""}>Legtöbb fehérje</option><option value="k"${FL.sort==="k"?" selected":""}>Legkevesebb kcal</option><option value="pk"${FL.sort==="pk"?" selected":""}>Legjobb fehérje/kalória arány</option><option value="t"${FL.sort==="t"?" selected":""}>Leggyorsabb</option></select>
+   <button class="btn ghost" id="freset" type="button" style="margin-top:12px">Szűrők törlése</button>
+  </details>
+  <p class="count" id="count"></p>
   <div class="grid" id="results"></div></div>`;
 }
+const terms=s=>s.toLowerCase().split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
 function filterList(cat){
-  const q=($("#q")?.value||"").trim().toLowerCase();store.set("q",q);
+  store.set("filters",FL);
   let rs=ALL.slice();
   if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat)rs=rs.filter(r=>r.c===cat);
-  if(q)rs=rs.filter(r=>unlocked(r)&&(r.t+" "+r.s+" "+r.i.map(x=>x[2]).join(" ")).toLowerCase().includes(q));
-  rs.sort((a,b)=>(unlocked(b)-unlocked(a))||((a.w||0)-(b.w||0)));
-  $("#results").innerHTML=rs.length?rs.map(r=>card(r)).join(""):`<div class="empty" style="grid-column:1/-1">${ART.fence}<h2>Nincs ilyen recept</h2><p>Próbálj mást, például „csirke” vagy „curry”.</p></div>`;
+  const any=activeCount()||FL.q;
+  if(any)rs=rs.filter(unlocked);
+  const q=FL.q.trim().toLowerCase();
+  const txt=r=>(r.t+" "+r.s+" "+r.i.map(x=>x[2]).join(" ")).toLowerCase();
+  const ing=r=>r.i.map(x=>x[2]).join(" ").toLowerCase();
+  if(q)rs=rs.filter(r=>txt(r).includes(q));
+  if(FL.kmax)rs=rs.filter(r=>r.mac&&+r.mac[0]<=FL.kmax);
+  if(FL.pmin)rs=rs.filter(r=>r.mac&&+r.mac[1]>=FL.pmin);
+  if(FL.tmax)rs=rs.filter(r=>r.m<=FL.tmax);
+  const inc=terms(FL.inc),exc=terms(FL.exc);
+  if(inc.length)rs=rs.filter(r=>inc.every(t=>ing(r).includes(t)||r.t.toLowerCase().includes(t)));
+  if(exc.length)rs=rs.filter(r=>!exc.some(t=>ing(r).includes(t)||r.t.toLowerCase().includes(t)));
+  if(FL.cats.length)rs=rs.filter(r=>FL.cats.includes(r.c)||(FL.cats.includes("csalad")&&r.fam));
+  if(FL.bomb)rs=rs.filter(r=>r.bomb);
+  if(FL.fam)rs=rs.filter(r=>r.fam||r.c==="csalad");
+  if(FL.fav)rs=rs.filter(r=>favs.has(r.id));
+  if(FL.own)rs=rs.filter(r=>r.own);
+  const P=r=>r.mac?+r.mac[1]||0:0,K=r=>r.mac?+r.mac[0]||9999:9999;
+  const S={p:(a,b)=>P(b)-P(a),k:(a,b)=>K(a)-K(b),pk:(a,b)=>P(b)/K(b)-P(a)/K(a),t:(a,b)=>a.m-b.m};
+  rs.sort((a,b)=>(unlocked(b)-unlocked(a))||(S[FL.sort]?S[FL.sort](a,b):((a.w||0)-(b.w||0))));
+  const nl=rs.filter(unlocked).length;
+  $("#count").textContent=any?`${nl} találat`+(FL.kmax?` · legfeljebb ${FL.kmax} kcal`:"")+(FL.pmin?` · legalább ${FL.pmin} g fehérje`:""):"";
+  $("#results").innerHTML=rs.length?rs.map(r=>card(r)).join(""):`<div class="empty" style="grid-column:1/-1">${ART.fence}<h2>Nincs ilyen recept</h2><p>Lazíts egy kicsit a szűrőkön, például engedj több kalóriát vagy kevesebb fehérjét.</p></div>`;
+}
+function wireFilters(cat){
+  const run=()=>filterList(cat);
+  const badge=()=>{const s=$("#fbox summary span");const n=activeCount();s.innerHTML="Szűrők"+(n?` <b class="fn">${n}</b>`:"")};
+  $("#q").oninput=e=>{FL.q=e.target.value;run()};
+  const rng=(id,key,unit)=>{const el=$("#f"+id);el.oninput=()=>{FL[key]=+el.value;$("#o"+id).textContent=FL[key]?FL[key]+unit:"bármennyi";badge();run()}};
+  rng("kmax","kmax"," kcal");rng("pmin","pmin"," g");rng("tmax","tmax"," perc");
+  $("#finc").oninput=e=>{FL.inc=e.target.value;badge();run()};
+  $("#fexc").oninput=e=>{FL.exc=e.target.value;badge();run()};
+  document.querySelectorAll("[data-cat]").forEach(c=>c.onchange=()=>{const k=c.dataset.cat;FL.cats=c.checked?[...new Set([...FL.cats,k])]:FL.cats.filter(x=>x!==k);badge();run()});
+  document.querySelectorAll("[data-f]").forEach(c=>c.onchange=()=>{FL[c.dataset.f]=c.checked;badge();run()});
+  $("#fsort").onchange=e=>{FL.sort=e.target.value;run()};
+  $("#freset").onclick=()=>{FL=Object.assign({},FDEF,{cats:[]});store.set("filters",FL);route()};
+  $("#fbox").ontoggle=()=>store.set("fopen",$("#fbox").open);
+  run();
 }
 function recipe(id){
   const r=byId[id];
@@ -296,7 +354,7 @@ function route(){
   else html=home();
   v.innerHTML=html;
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===tab));
-  if(h[0]==="receptek"){filterList(h[1]||"");$("#q").oninput=()=>filterList(h[1]||"")}
+  if(h[0]==="receptek")wireFilters(h[1]||"");
   if(h[0]==="f"&&cookState)renderCook();
   if(h[0]==="r"&&byId[h[1]])wireRecipe(byId[h[1]]);
   if(h[0]==="uj"||h[0]==="szerk")wireForm(h[1]);

@@ -204,3 +204,25 @@ section{margin-top:24px}
 .own .four label{font-size:12px;margin-top:6px}
 .own .four input{padding:10px 6px;text-align:center}
 .own button.btn{margin-top:20px}
+
+.filters{background:var(--card);border-radius:16px;margin-top:12px;padding:0 14px}
+.filters summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;font:800 17px Rubik,sans-serif}
+.filters summary::-webkit-details-marker{display:none}
+.filters summary::after{content:"▾";font-size:16px}
+.filters[open] summary::after{content:"▴"}
+.filters summary .small{font:500 13px Inter,sans-serif;margin-left:auto}
+.fn{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--or);color:#111;font:800 12px Inter,sans-serif;padding:0 6px}
+.fgrid{display:grid;gap:12px;padding-bottom:4px}
+.rng,.txt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;font-weight:600;font-size:14px}
+.rng output{font:800 15px Rubik,sans-serif;color:var(--orink);white-space:nowrap}
+.rng input{grid-column:1/-1;width:100%;accent-color:var(--or);height:28px}
+.txt input{grid-column:1/-1;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.fsub{font:800 14px Rubik,sans-serif;margin:14px 0 6px}
+.tgs{display:flex;flex-wrap:wrap;gap:6px}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg span{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.tg input:checked+span{background:var(--ink);color:var(--bg)}
+.tg input:focus-visible+span{outline:3px solid var(--or)}
+.fsel{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.filters .btn{margin-bottom:14px}
+.count{font-weight:700;margin:12px 0 8px;min-height:1px}
