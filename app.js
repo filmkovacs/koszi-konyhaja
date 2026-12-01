@@ -2,10 +2,10 @@
 "use strict";
 const FOODS=window.FOODS, BASE=window.RECIPES, ART=window.ART;
 let ALL=BASE.slice(), byId={};
-const CATS=[["csirke","Csirke"],["teszta","Tészta és gnocchi"],["gyros","Gyros és street food"],["indiai","Indiai"],["tenger","Tenger gyümölcsei"],["edes","Édes, de fehérjés"],["csalad","Családi"]];
+const CATS=[["csirke","Csirke"],["teszta","Tészta és gnocchi"],["gyros","Gyros és utcai kaják"],["indiai","Indiai"],["tenger","Tenger gyümölcsei"],["edes","Édes, de fehérjés"],["csalad","Családi"]];
 const CATNAME=Object.fromEntries(CATS);
 // Az ajándék fűszerek (Fűszerbár)
-const SPICES=[["gulyas","Gulyás Cuvée","Mesterkeverék gulyáshoz, pörkölthöz, paprikás ételekhez"],["fokhagymas","Extra fokhagymás","Ínyenc fokhagymás keverék csirkéhez, garnélához, gyroshoz"],["steak","Pecsenye-grill-steak","Steakhez, darált húshoz, grillhez"],["nagymama","Nagymama Grill","Tepsis csirkéhez, krumplihoz, sütős fogásokhoz"],["chili","Chili pehely maggal","Csípősség a felnőtt adagba: tésztához, curryhez, wokhoz"]];
+const SPICES=[["gulyas","Gulyás Cuvée","Mesterkeverék gulyáshoz, pörkölthöz, paprikás ételekhez"],["fokhagymas","Extra fokhagymás","Ínyenc fokhagymás keverék csirkéhez, garnélához, gyroshoz"],["steak","Pecsenye-grill-steak","Steakhez, darált húshoz, grillhez"],["nagymama","Nagymama Grill","Tepsis csirkéhez, krumplihoz, sütős fogásokhoz"],["chili","Chilipehely maggal","Csípősség a felnőttek adagjába: tésztához, curryhez, wokhoz"]];
 const SPNAME=Object.fromEntries(SPICES.map(x=>[x[0],x[1]]));
 const jar=c=>`<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="9" y="4" width="22" height="8" rx="2" fill="#111"/><path d="M7 14 H33 V40 Q33 44 29 44 H11 Q7 44 7 40 Z" fill="${c}" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="22" width="16" height="12" rx="2" fill="#fff" stroke="#111" stroke-width="2"/></svg>`;
 const JARC={gulyas:"#e0442b",fokhagymas:"#f3e7c4",steak:"#8a5a3c",nagymama:"#ffb020",chili:"#d81e1e"};
@@ -48,7 +48,7 @@ function weeklyNew(){
   if(w<1)return {title:"A hét receptjei",sub:`Az első heti új adag ${onDate(WEEK1)} érkezik.`,list:["butter-chicken","kremes-paradicsomos-gnocchi","csirkegyros-tal"].map(id=>byId[id])};
   const max=Math.max(...ALL.filter(r=>r.w&&r.w<=w).map(r=>r.w));
   const list=ALL.filter(r=>r.w===max);
-  return {title:max===w?"Friss a hétre":"Legutóbbi újak",sub:max===w?"Hétfőn érkezett 3 új recept.":"Ennyi volt a csomagban. Mostantól minden a tiéd!",list,isNew:max===w};
+  return {title:max===w?"A hét újdonságai":"A legutóbbi újdonságok",sub:max===w?"Hétfőn érkezett 3 új recept.":"Ennyi volt a csomagban. Mostantól minden a tiéd!",list,isNew:max===w};
 }
 function nextDrop(){const w=Math.max(weekNo()+1,1);const left=ALL.filter(r=>r.w&&r.w>=w);return left.length?{date:unlockDate(w),count:ALL.filter(r=>r.w===w).length,left:left.length}:null}
 
@@ -68,8 +68,8 @@ function scaleTxt(t,k){
 }
 
 /* ---- humor ---- */
-const RANKS=[[0,"Konyhai kezdő"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanál-bajnok"],[16,"Séf-gyakornok"],[25,"Sous-chef"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
-const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül csak egy kardio vagy.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nem csak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt."];
+const RANKS=[[0,"Konyhai kezdő"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanálbajnok"],[16,"Séfgyakornok"],[25,"Séfhelyettes"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
+const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","Szenvedés nélkül nincs gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt."];
 const total=()=>Object.values(cooked).reduce((a,b)=>a+b,0);
 function rank(){const n=total();let cur=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){if(n>=RANKS[i][0]){cur=RANKS[i];next=RANKS[i+1]||null}}return {name:cur[1],next,n}}
 function greet(){const h=today().getHours();return h<5?"Éjféli nasi, Koszi?":h<10?"Jó reggelt, Koszi!":h<14?"Szia, Koszi!":h<18?"Jó délutánt, Koszi!":"Jó estét, Koszi!"}
@@ -193,7 +193,7 @@ function wireFilters(cat){
 }
 function recipe(id){
   const r=byId[id];
-  if(!r||!unlocked(r))return `<div class="pad empty" style="padding-top:60px">${ART.fence}<h2>Ez a recept még titok</h2><p>Várj a hétfőig!</p><a class="btn" href="#/">Vissza a kezdőre</a></div>`;
+  if(!r||!unlocked(r))return `<div class="pad empty" style="padding-top:60px">${ART.fence}<h2>Ez a recept még titok</h2><p>Várj hétfőig!</p><a class="btn" href="#/">Vissza a kezdőre</a></div>`;
   const n=servings[id]||r.n,k=n/r.n;
   const yname=`Koszi: ${r.t}`;
   return `<div class="hero c-${r.c}"><a class="back" href="#/receptek" aria-label="Vissza">←</a>
@@ -215,12 +215,12 @@ function recipe(id){
     <div class="btns2"><button class="btn ghost" id="toShop">Bevásárlólistára</button><button class="btn ghost" id="print">Nyomtatás</button></div><button class="btn ghost" id="share" style="margin-top:10px">Megosztás</button></section>
    <section><h2 style="font-size:22px;font-weight:800">Elkészítés</h2><ol class="steps">${r.p.map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></section>
    ${r.tip?`<section><div class="tip"><b>Séftipp:</b> ${esc(r.tip)}</div></section>`:""}
-   ${(r.fsz||[]).length?`<section><div class="spicetip">${jar(JARC[r.fsz[0]])}<div><b>A fűszerpolcodról:</b> ${r.fsz.map(k=>esc(SPNAME[k])).join(", ")}. ${r.fsz.includes("chili")&&r.fsz.length===1?"Szórd a felnőtt adagra a végén, ízlés szerint.":"Bátran használd a receptben szereplő fűszerek helyett vagy mellett."}</div></div></section>`:""}
+   ${(r.fsz||[]).length?`<section><div class="spicetip">${jar(JARC[r.fsz[0]])}<div><b>A fűszerpolcodról:</b> ${r.fsz.map(k=>esc(SPNAME[k])).join(", ")}. ${r.fsz.includes("chili")&&r.fsz.length===1?"Szórd a felnőttek adagjára a végén, ízlés szerint.":"Bátran használd a receptben szereplő fűszerek helyett vagy mellett."}</div></div></section>`:""}
    ${r.mac?`<div class="yazio"><h2>Yazio-kártya</h2><p class="small" style="margin:4px 0 0">Egyszer vidd fel saját receptként, utána egy koppintással naplózhatod.</p>
     <div class="name"><span>${esc(yname)}</span><button data-copy="${esc(yname)}">Másolás</button></div>
     <div class="macros"><div><strong>${r.mac[0]}</strong>kcal</div><div class="p"><strong>${r.mac[1]} g</strong>fehérje</div><div><strong>${r.mac[2]} g</strong>szénh.</div><div><strong>${r.mac[3]} g</strong>zsír</div></div>
-    <ol><li>Yazio Napló: koppints a + gombra az étkezésnél.</li><li>Jobb felül a három pont: válaszd az étel létrehozását.</li><li>Név: másold be fentről. Adag: 1 adag. Írd be a 4 számot.</li><li>Legközelebb a keresőben a „Saját” szűrővel egy koppintás.</li></ol></div>`:""}
-   <div class="printonly"><div id="qr"></div><p><b>Koszi konyhája</b><br>Szkenneld be, és megnyílik ez a recept a telefonodon.</p></div>
+    <ol><li>Yazio Napló: koppints a + gombra az étkezésnél.</li><li>Jobb felül a három pont: válaszd az étel létrehozását.</li><li>Név: másold be fentről. Adag: 1 adag. Írd be a 4 számot.</li><li>Legközelebb a keresőben, a „Saját” fülön egy koppintással megtalálod.</li></ol></div>`:""}
+   <div class="printonly"><div id="qr"></div><p><b>Koszi konyhája</b><br>Olvasd be a telefonoddal, és megnyílik ez a recept.</p></div>
    <p class="foot">A makrók tápanyagtáblázatok alapján becsült értékek.</p></div>`;
 }
 function shopView(){
@@ -251,7 +251,7 @@ function formView(id){
    <label>Idő (perc)<input id="fM" type="number" inputmode="numeric" min="1" max="600" value="${v.m}"></label></div>
    <label>Hány adag?<input id="fN" type="number" inputmode="numeric" min="1" max="20" value="${v.n}"></label>
    <label>Hozzávalók * <small>soronként egy, pl. „400 g csirkemell”</small><textarea id="fI" rows="7" required placeholder="400 g csirkemell&#10;2 tojás&#10;1 ek olaj">${esc(v.i.map(x=>x[2]).join("\n"))}</textarea></label>
-   <label>Elkészítés * <small>soronként egy lépés. Ha írsz bele „(10 perc)”-et, a főző mód időzítőt ad hozzá.</small><textarea id="fP" rows="7" required placeholder="Süsd meg a csirkét (8 perc).&#10;Tálald rizzsel.">${esc(v.p.join("\n"))}</textarea></label>
+   <label>Elkészítés * <small>soronként egy lépés. Ha egy lépésbe beírod, hogy „(10 perc)”, a főző mód időzítőt ad hozzá.</small><textarea id="fP" rows="7" required placeholder="Süsd meg a csirkét (8 perc).&#10;Tálald rizzsel.">${esc(v.p.join("\n"))}</textarea></label>
    <fieldset><legend>Makrók 1 adagra <small>(nem kötelező, a Yazióból is kinézheted)</small></legend>
     <div class="four">${["kcal","fehérje g","szénhidrát g","zsír g"].map((l,j)=>`<label>${l}<input id="fK${j}" type="number" inputmode="decimal" min="0" max="5000" value="${esc(mk[j]??"")}"></label>`).join("")}</div></fieldset>
    <label>Saját tipp<input id="fTip" maxlength="200" value="${esc(v.tip||"")}" placeholder="pl. Több fokhagymával még jobb"></label>
@@ -266,7 +266,7 @@ function wireForm(id){
     e.preventDefault();
     const lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);
     const t=$("#fT").value.trim(),ing=lines($("#fI").value),st=lines($("#fP").value);
-    if(!t||!ing.length||!st.length){toast("Név, hozzávalók és lépések kellenek");return}
+    if(!t||!ing.length||!st.length){toast("Add meg a nevet, a hozzávalókat és a lépéseket");return}
     const rec={id:id||("sajat-"+Date.now().toString(36)),c:$("#fC").value,t,s:$("#fS").value.trim(),
       m:Math.max(1,+$("#fM").value||30),n:Math.max(1,Math.min(20,+$("#fN").value||2)),
       i:ing.map(x=>[null,0,x]),p:st,tip:$("#fTip").value.trim(),mk:[0,1,2,3].map(j=>$("#fK"+j).value===""?"":+$("#fK"+j).value)};
@@ -328,7 +328,7 @@ function welcome(force){
   const el=document.createElement("div");el.className="welcome";el.setAttribute("role","dialog");el.setAttribute("aria-label","Üdvözlés");
   el.innerHTML=`<div class="wbox">${BRAND}<div class="wart">${ART.squat}</div>
   <h2>Szia, Koszi! Ez a te konyhád.</h2><p>Tedd ki a telefonod kezdőképernyőjére, így igazi appként nyílik meg, és internet nélkül is működik.</p>
-  ${ios?`<ol class="wsteps"><li><span class="n">1</span><span>${/CriOS/.test(navigator.userAgent)?`Koppints a címsor jobb oldalán a <b>Megosztás</b> ${share} ikonra.`:`Koppints a Safari <b>Megosztás</b> gombjára ${share}. Ha nem látod, előbb a <b>⋯</b> gombra.`}</span></li>
+  ${ios?`<ol class="wsteps"><li><span class="n">1</span><span>${/CriOS/.test(navigator.userAgent)?`Koppints a címsor jobb oldalán a <b>Megosztás</b> ${share} ikonra.`:`Koppints a Safari <b>Megosztás</b> gombjára ${share}. Ha nem látod, előbb koppints a <b>⋯</b> gombra.`}</span></li>
   <li><span class="n">2</span><span>Görgess le, és válaszd: <b>Főképernyőhöz adás</b> ${plus}</span></li>
   <li><span class="n">3</span><span>Jobb fent: <b>Hozzáadás</b>. Kész!</span></li></ol>`:`<button class="btn" id="wInstall" ${installEvt?"":"hidden"}>Telepítés a kezdőképernyőre</button><p class="small">Ha nem látod a gombot: a böngésző menüjében válaszd a „Hozzáadás a kezdőképernyőhöz” lehetőséget.</p>`}
   <div class="btns2"><button class="btn ghost" id="wLater">Később</button><button class="btn" id="wDone">Megvan!</button></div></div>
