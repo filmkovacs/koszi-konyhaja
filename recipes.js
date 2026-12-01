@@ -225,6 +225,47 @@ i:[["zabliszt",40,"40 g zabliszt"],["fehérjepor",30,"30 g vaníliás fehérjepo
 p:["Keverd össze a zablisztet, a fehérjeport és a sütőport.","Add hozzá a tojást, 50 g joghurtot és a tejet, keverd csomómentesre.","Süsd gofrisütőben, amíg aranybarna (4 perc).","Tálald a maradék joghurttal, gyümölccsel és juharsziruppal."],
 tip:"Ha nincs gofrisütőd, serpenyőben amerikai palacsintának is tökéletes."});
 
+/* Gyerekbarát édességek (fam:1) */
+r({id:"turos-palacsinta",fam:1,rg:1,c:"edes",t:"Palacsinta túrós töltelékkel",s:"Nagyi palacsintája, egy kis extra fehérjével. A gyerekek a lekvárosat is imádják.",m:35,n:4,
+i:[["liszt",150,"150 g liszt"],["tej15",350,"350 ml tej"],["tojás",100,"2 tojás"],["olívaolaj",10,"1 ek olaj (+ a sütéshez)"],["túró",250,"250 g túró"],["görögjoghurt0",100,"100 g görög joghurt"],["méz",30,"2 ek méz"],["citrom",5,"citromhéj"],[F,0,"csipet só, vaníliás cukor ízlés szerint, lekvár a gyerekeknek"]],
+p:["Keverd csomómentesre a lisztet a tej felével, majd add hozzá a tojásokat, a maradék tejet, az olajat és egy csipet sót. Pihentesd (10 perc).","Közben keverd ki a tölteléket: túró, joghurt, méz, citromhéj.","Forró, kiolajozott serpenyőben süss vékony palacsintákat, oldalanként kb. 1 percig (15 perc).","Töltsd meg túróval vagy lekvárral, és tekerd fel. A kicsik a töltést is csinálhatják."],
+tip:"Kb. 12 palacsinta lesz belőle. Az első mindig a szakácsé, az a szabály."});
+
+r({id:"bananos-zabkeksz",fam:1,c:"edes",t:"Banános-zabos keksz csokidarabokkal",s:"Három hozzávaló, nulla hozzáadott cukor, és a gyerekek is gyúrhatják.",m:20,n:4,
+i:[["banán",240,"2 érett banán"],["zabpehely",120,"120 g zabpehely"],["mogyoróvaj",30,"2 ek mogyoróvaj"],["étcsoki",30,"30 g étcsoki"],[F,0,"fahéj"]],
+p:["Melegítsd elő a sütőt 180 fokra, és bélelj ki egy tepsit sütőpapírral.","Törd pépesre a banánt villával (ez a gyerekek feladata!), majd keverd bele a zabot, a mogyoróvajat, a fahéjat és az apróra vágott csokit.","Vizes kanállal rakj belőle 12 kupacot a tepsire, és lapítsd el őket.","Süsd aranybarnára (14 perc). Hagyd kihűlni, akkor lesz tartásuk."]});
+
+r({id:"zoldseges-csokis-muffin",fam:1,c:"edes",t:"Titkos csokis muffin",s:"Csokis, puha, és van benne egy cukkini. Erről a gyerekeknek nem kell tudniuk.",m:35,n:6,
+i:[["zabliszt",150,"150 g zabliszt"],["cukkini",150,"1 kis cukkini (reszelve)"],["tojás",100,"2 tojás"],["görögjoghurt0",150,"150 g görög joghurt"],["kakaópor",20,"2 ek kakaó"],["méz",60,"4 ek méz"],["sütőpor",8,"2 tk sütőpor"],["étcsoki",40,"40 g étcsoki"]],
+p:["Melegítsd elő a sütőt 180 fokra, és tegyél papírkapszlit a muffinformába.","Reszeld le finomra a cukkinit, és nyomd ki a levét.","Keverd össze a tojást, a joghurtot és a mézet, majd a cukkinit.","Add hozzá a zablisztet, a kakaót és a sütőport, végül a csokidarabokat.","Oszd el 12 formában, és süsd, amíg a beleszúrt tű tisztán jön ki (20 perc)."],
+tip:"12 muffin lesz belőle, adagonként kettő. Fagyasztva egy hónapig eláll."});
+
+r({id:"turogomboc",fam:1,c:"edes",t:"Túrógombóc fahéjas morzsában",s:"A menza legjobb emléke, csak most otthon és frissen.",m:35,n:4,
+i:[["túró",500,"500 g túró"],["tojás",100,"2 tojás"],["zabliszt",80,"80 g zabliszt vagy búzadara"],["zabkeksz",60,"60 g keksz vagy zsemlemorzsa"],["vaj",15,"15 g vaj"],["görögjoghurt0",150,"150 g görög joghurt a tetejére"],["méz",20,"1 ek méz"],[F,0,"fahéj, csipet só, citromhéj"]],
+p:["Keverd össze a túrót a tojással, a zabliszttel, egy csipet sóval és citromhéjjal. Tedd a hűtőbe (15 perc).","Közben pirítsd meg a morzsát a vajon fahéjjal, amíg illatos (3 perc).","Vizes kézzel formázz 12 gombócot. A gyerekek itt nagy segítség!","Főzd lobogó, enyhén sós vízben, amíg feljönnek a víz tetejére, utána még 2 percig (8 perc).","Forgasd meg a morzsában, és tálald mézes joghurttal."]});
+
+r({id:"bananos-amerikai-palacsinta",fam:1,rg:1,c:"edes",t:"Banános amerikai palacsinta mosolygós arccal",s:"Három hozzávaló, és a tányéron mindenki maga rajzol arcot gyümölcsből.",m:15,n:4,
+i:[["banán",240,"2 érett banán"],["tojás",200,"4 tojás"],["zabliszt",120,"120 g zabliszt"],["sütőpor",4,"1 tk sütőpor"],["bogyós",200,"200 g bogyós gyümölcs"],["görögjoghurt0",200,"200 g görög joghurt"],["juharszirup",20,"juharszirup vagy méz"]],
+p:["Turmixold össze a banánt, a tojásokat, a zablisztet és a sütőport (1 perc).","Tapadásmentes serpenyőben süss belőle kis palacsintákat, oldalanként kb. 1-2 percig (10 perc).","Tálald joghurttal, és rakjatok rá gyümölcsből szemet, orrot és mosolyt."]});
+
+r({id:"csaladi-gofri",fam:1,rg:1,c:"edes",t:"Családi gofri",s:"Vasárnap reggeli program: mindenki maga díszíti a sajátját.",m:25,n:4,
+i:[["liszt",150,"150 g liszt"],["zabliszt",50,"50 g zabliszt"],["tojás",100,"2 tojás"],["tej15",300,"300 ml tej"],["vaj",30,"30 g olvasztott vaj"],["méz",20,"1 ek méz"],["sütőpor",8,"2 tk sütőpor"],["görögjoghurt0",200,"200 g görög joghurt"],["bogyós",200,"200 g gyümölcs a díszítéshez"]],
+p:["Keverd össze a lisztet, a zablisztet és a sütőport.","Add hozzá a tojást, a tejet, az olvasztott vajat és a mézet, és keverd simára.","Süsd gofrisütőben aranybarnára, adagonként kb. 4 percig (16 perc).","Tegyétek ki középre a joghurtot és a gyümölcsöt, és mindenki díszítse a sajátját."]});
+
+r({id:"joghurtos-jegkrem",fam:1,c:"edes",t:"Gyümölcsös joghurtos jégkrém",s:"Nyáron sztár, télen is népszerű. 5 perc munka, a többit a fagyasztó végzi.",m:5,n:6,
+i:[["görögjoghurt0",400,"400 g görög joghurt"],["bogyós",250,"250 g bogyós gyümölcs (fagyasztott is jó)"],["méz",40,"2 ek méz"],["banán",120,"1 banán"]],
+p:["Turmixold össze a gyümölcs felét a banánnal és a mézzel.","Keverd hozzá a joghurtot és a maradék egész gyümölcsöt.","Töltsd jégkrémformákba (vagy kis poharakba, és szúrj bele egy kanalat), majd fagyaszd le (legalább 4 óra)."],
+tip:"A gyerekek választhatják ki a gyümölcsöt. Ettől sokkal jobban ízlik."});
+
+r({id:"zabszelet-sutes-nelkul",fam:1,c:"edes",t:"Csokis-mogyoróvajas zabszelet sütés nélkül",s:"Kirándulásra, uzsonnára, edzés után. Sütő sem kell hozzá.",m:15,n:8,
+i:[["zabpehely",200,"200 g zabpehely"],["mogyoróvaj",120,"120 g mogyoróvaj"],["méz",80,"4 ek méz"],["fehérjepor",30,"30 g vaníliás fehérjepor"],["étcsoki",60,"60 g étcsoki"]],
+p:["Melegítsd langyosra a mogyoróvajat a mézzel, hogy könnyen keverhető legyen (1 perc).","Keverd bele a zabot és a fehérjeport, majd nyomkodd egy sütőpapírral bélelt kis tepsibe.","Olvaszd meg a csokit, és csorgasd a tetejére.","Hűtsd, amíg megszilárdul (30 perc), majd vágd 8 szeletre."]});
+
+r({id:"csokifondu",fam:1,c:"edes",t:"Csokifondü gyümölcsökkel",s:"Közös családi mártogatás. Garantált csokis mosolyok.",m:10,n:4,
+i:[["étcsoki",100,"100 g étcsoki"],["tej15",80,"80 ml tej"],["görögjoghurt0",150,"150 g görög joghurt"],["banán",240,"2 banán"],["bogyós",250,"250 g eper vagy más gyümölcs"],["zabkeksz",40,"pár keksz"]],
+p:["Olvaszd fel a csokit a tejjel kis lángon vagy mikróban, kevergetve (3 perc).","Keverd bele a joghurtot, hogy krémes és kevésbé tömény legyen.","Vágd falatnyira a gyümölcsöt, és mindenki villával vagy nyárssal mártogasson."],
+tip:"Kisgyerekeknél a csoki legyen langyos, ne forró."});
+
 
 /* ───────── REGGELI ───────── */
 r({id:"feherjes-rantotta",fam:1,fsz:["fokhagymas"],c:"reggeli",t:"Krémes fehérjés rántotta pirítóssal",s:"A reggeli alapgyakorlat. Lassú tűz, sok fehérje, nulla stressz.",m:10,n:1,

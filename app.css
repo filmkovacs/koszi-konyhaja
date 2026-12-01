@@ -280,3 +280,6 @@ svg [class^="a-"]{transform-box:view-box}
 .fan p{margin:2px 0 0;font-size:14px;color:var(--soft)}
 .fan .btn{flex:none;width:auto;padding:10px 14px;margin:0}
 .fan .sw{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(90deg,#6b2fa3 50%,#fff 50%);border:2px solid var(--ink)}
+.fan.top1{margin-top:16px;padding:10px 12px}
+.fan.top1 b{font-size:15px}.fan.top1 p{font-size:13px}
+.fan.top1 .sw{width:28px;height:28px}

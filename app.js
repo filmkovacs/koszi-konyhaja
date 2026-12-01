@@ -102,6 +102,7 @@ function home(){
    <div class="rank">Rang: <b>${esc(rk.name)}</b>${rk.next?` <i>· még ${rk.next[0]-rk.n} főzés a szintlépésig</i>`:""}</div></div>
    <div class="art">${ART.squat}</div></div></header>
   <div class="pad">
+  <div class="fan top1"><span class="sw" aria-hidden="true"></span><div style="flex:1;min-width:0"><b>${LILA()?"Hajrá, Lilák!":"Szurkolói mód"}</b><p>${LILA()?"Lila-fehérben főz a konyha. Újpestről szeretettel.":"Kapcsold lila-fehérre az egész appot."}</p></div><button class="btn ghost" id="accent">${LILA()?"Narancs":"Lila-fehér"}</button></div>
   <form class="hsearch" id="hsearch" role="search"><input type="search" id="hq" placeholder="Keresés: csirke, gnocchi…" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Keresés">${SRCH}</button></form>
   <a class="hadv" href="#/receptek" id="hadv">Szűrés kalóriára, fehérjére, alapanyagra →</a>
   <section><button class="dice" id="dice">${ART.dice}<div><strong>Mit egyek ma?</strong><span>Dobj egyet, a kocka választ helyetted.</span></div></button></section>
@@ -118,12 +119,13 @@ function home(){
    <div class="spices">${SPICES.map(([k,n])=>`<a class="spice" href="#/receptek/f-${k}">${jar(JARC[k])}<span>${esc(n)}</span><small>${ALL.filter(r=>unlocked(r)&&(r.fsz||[]).includes(k)).length} recept</small></a>`).join("")}</div></section>
   <section><div class="sh"><h2>Családi vacsorák</h2><a href="#/receptek/csalad">Mind →</a></div><p class="small" style="margin:-6px 0 10px">4 főre: 2 felnőtt, 2 gyerek. Nem csíp, mindenki szereti.</p>
    <div class="row">${live().filter(r=>r.c==="csalad").slice(0,3).concat(live().filter(r=>r.fam&&r.c!=="edes").sort(()=>0).filter((r,i)=>i%5===dayIx()%5).slice(0,3)).map(r=>card(r)).join("")}</div></section>
+  <section><div class="sh"><h2>Édes a gyerekekkel</h2><a href="#/receptek/gyerek">Mind →</a></div><p class="small" style="margin:-6px 0 10px">Sütik, palacsinták, gofri, muffin. A kicsik keverhetnek, díszíthetnek.</p>
+   <div class="row">${(()=>{const l=live().filter(r=>r.c==="edes"&&r.fam);const s=(dayIx()*3)%Math.max(1,l.length);return l.concat(l).slice(s,s+3)})().map(r=>card(r)).join("")}</div></section>
   ${favList.length?`<section><div class="sh"><h2>Kedvenceid</h2><a href="#/kedvencek">Mind →</a></div><div class="row">${favList.slice(0,6).map(r=>card(r)).join("")}</div></section>`:""}
   <section><div class="sh"><h2>Saját receptjeid</h2>${own.length?`<a href="#/receptek/sajat">Mind →</a>`:""}</div>
    ${own.length?`<div class="row">${ALL.filter(r=>r.own).slice(-6).reverse().map(r=>card(r)).join("")}</div>`:`<div class="tip">Van egy bevált kajád? Írd be, és itt lesz a többi mellett, főző móddal és bevásárlólistával együtt.</div>`}
    <a class="btn dark addBtn" href="#/uj">+ Saját recept hozzáadása</a></section>
   <p class="quote">„${esc(quote())}”</p>
-  <section><div class="fan"><span class="sw" aria-hidden="true"></span><div style="flex:1;min-width:0"><b>${LILA()?"Hajrá, Lilák!":"Szurkolói mód"}</b><p>${LILA()?"Lila-fehérben főz a konyha. Újpestről szeretettel.":"Kapcsold lila-fehérre az egész appot."}</p></div><button class="btn ghost" id="accent">${LILA()?"Narancs":"Lila-fehér"}</button></div></section>
   <p class="foot">Koszi konyhája · ${ALL.length} recept · Dunakeszin főzve, Újpestért drukkolva · szeretettel a kollégáidtól</p></div>`;
 }
 const MUG=[["paradicsom","Paradicsom",/paradicsom|passata|salsa|kecsap/],["gomba","Gomba",/gomba/],["hagyma","Hagyma",/(^|[^k])hagyma/],["hal","Hal és tenger gyümölcsei",/garnéla|lazac|tonhal|tőkehal/],["tojas","Tojás",/tojás/],["csipos","Csípős",/chili|sriracha|csípős|currypaszta/],["dio","Dió, mogyoró",/mogyoró|kesudió|dió/],["sajt","Sajt",/sajt|mozzarella|parmezán|cheddar|feta/],["tejfol","Tejszín, tejföl",/tejszín|tejföl/],["avokado","Avokádó",/avokádó/],["spenot","Spenót",/spenót/],["koriander","Koriander",/koriander/]];
@@ -132,7 +134,7 @@ let FL=Object.assign({},FDEF,store.get("filters",{}));
 function activeCount(){let n=0;for(const k of ["kmax","pmin","tmax"])if(FL[k])n++;if(FL.inc)n++;if(FL.exc)n++;n+=FL.cats.length;n+=(FL.mug||[]).length;for(const k of ["fam","bomb","fav","own"])if(FL[k])n++;return n}
 function list(cat){
   const chips=[["","Mind"],["sajat","Saját"],["bomba","Fehérjebomba"],["gyors","20 perc alatt"],["mugli","Muglibarát szűrő"],...CATS.map(([k])=>[k,SHORT[k]])];
-  const sp=(cat||"").startsWith("f-")?SPICES.find(x=>x[0]===cat.slice(2)):cat==="mugli"?["mugli","Muglibarát szűrő","Jelöld be, mi maradjon ki, és eltűnnek azok a receptek. Varázspálca nem kell hozzá."]:null;
+  const sp=(cat||"").startsWith("f-")?SPICES.find(x=>x[0]===cat.slice(2)):cat==="gyerek"?["gyerek","Édes a gyerekekkel","Gyerekbarát sütik és édességek. Könnyen elkészíthetők, a kicsik is segíthetnek."]:cat==="mugli"?["mugli","Muglibarát szűrő","Jelöld be, mi maradjon ki, és eltűnnek azok a receptek. Varázspálca nem kell hozzá."]:null;
   const n=activeCount();
   const tog=(k,l)=>`<label class="tg"><input type="checkbox" data-f="${k}" ${FL[k]?"checked":""}><span>${l}</span></label>`;
   return `<header class="top">${BRAND}<h1>${sp?esc(sp[1]):"Receptek"}</h1><p>${sp?esc(sp[2]):`${live().length} recept feloldva, ${ALL.length-live().length} még titkos.`}</p></header>
@@ -164,7 +166,7 @@ const terms=s=>s.toLowerCase().split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
 function filterList(cat){
   store.set("filters",FL);
   let rs=ALL.slice();
-  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat==="mugli"){}else if(cat==="reggeli")rs=rs.filter(r=>r.c==="reggeli"||r.rg);else if(cat)rs=rs.filter(r=>r.c===cat);
+  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat==="mugli"){}else if(cat==="gyerek")rs=rs.filter(r=>r.c==="edes"&&r.fam);else if(cat==="reggeli")rs=rs.filter(r=>r.c==="reggeli"||r.rg);else if(cat)rs=rs.filter(r=>r.c===cat);
   const any=activeCount()||FL.q;
   if(any)rs=rs.filter(unlocked);
   const q=FL.q.trim().toLowerCase();
