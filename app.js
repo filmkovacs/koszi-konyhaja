@@ -3,6 +3,9 @@
 const FOODS=window.FOODS, BASE=window.RECIPES, ART=window.ART;
 let ALL=BASE.slice(), byId={};
 const CATS=[["reggeli","Reggeli"],["csirke","Csirke"],["teszta","Tészta és gnocchi"],["gyros","Gyros és utcai kaják"],["indiai","Indiai"],["tenger","Tenger gyümölcsei"],["edes","Édes, de fehérjés"],["csalad","Családi"]];
+const SRCH=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+// Kevésbé ismert hozzávalók rövid magyarázata (a hozzávalólistában jelenik meg)
+const GLOSS=[[/skyr/i,"Izlandi sűrű joghurt, nagyon sok fehérjével. A tejespultnál, a joghurtok között találod."],[/cottage/i,"Szemcsés, enyhe friss sajt, sok fehérjével."],[/passata/i,"Áttört, sűrű paradicsomlé üvegben, a paradicsomkonzervek mellett."],[/pankó/i,"Japán zsemlemorzsa, nagyobb pelyhekkel, ropogósabb bundát ad."],[/edamame/i,"Zöld szójabab, a fagyasztott zöldségek között találod."],[/bulgur/i,"Előfőzött, tört búza. Csak le kell önteni forró vízzel."],[/orzo/i,"Rizsszem alakú tészta."],[/garam masala/i,"Indiai fűszerkeverék (kömény, koriander, fahéj, kardamom). Fűszerboltban vagy a nagyobb boltokban kapható."],[/sriracha/i,"Csípős thai chiliszósz, a világkonyhás polcon."],[/salsa/i,"Mexikói paradicsomos-chilis mártogatós, üvegben kapható."],[/currypaszta/i,"Fűszerpaszta curryhez, üvegben, az ázsiai polcon."],[/tandoori/i,"Indiai fűszerkeverék grillezett húsokhoz."],[/teriyaki/i,"Édeskés japán szójás szósz, üvegben kapható."],[/juharszirup/i,"Kanadai édesítőszirup, a mézek mellett."],[/zabliszt/i,"Ledarált zabpehely. Otthon aprítóban 1 perc alatt elkészül."],[/kókusztej/i,"Konzerv kókusztej, a light változat kevesebb zsírral."],[/lecsópaprika/i,"Sárga, vékony húsú magyar paprika."]];
 const CATNAME=Object.fromEntries(CATS);
 // Az ajándék fűszerek (Fűszerbár)
 const SPICES=[["gulyas","Gulyás Cuvée","Mesterkeverék gulyáshoz, pörkölthöz, paprikás ételekhez"],["fokhagymas","Extra fokhagymás","Ínyenc fokhagymás keverék csirkéhez, garnélához, gyroshoz"],["steak","Pecsenye-grill-steak","Steakhez, darált húshoz, grillhez"],["nagymama","Nagymama Grill","Tepsis csirkéhez, krumplihoz, sütős fogásokhoz"],["chili","Chilipehely maggal","Csípősség a felnőttek adagjába: tésztához, curryhez, wokhoz"]];
@@ -68,8 +71,8 @@ function scaleTxt(t,k){
 }
 
 /* ---- humor ---- */
-const RANKS=[[0,"Konyhai kezdő"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanálbajnok"],[16,"Séfgyakornok"],[25,"Sous-chef"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
-const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt.","Edzés utáni kaja: nem cheat meal, hanem flex.","Főzni chill. Mosogatni kevésbé."];
+const RANKS=[[0,"Konyhai mugli"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanálbajnok"],[16,"Séfgyakornok"],[25,"Sous-chef"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
+const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt.","Edzés utáni kaja: nem cheat meal, hanem flex.","Főzni chill. Mosogatni kevésbé.","Aki nem szereti a paradicsomot, az mugli. Neki ott a Muglibarát szűrő.","Ma még mugli, holnap konyhafőnök."];
 const total=()=>Object.values(cooked).reduce((a,b)=>a+b,0);
 function rank(){const n=total();let cur=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){if(n>=RANKS[i][0]){cur=RANKS[i];next=RANKS[i+1]||null}}return {name:cur[1],next,n}}
 function greet(){const h=today().getHours();return h<5?"Éjféli nasi, Koszi?":h<10?"Jó reggelt, Koszi!":h<14?"Szia, Koszi!":h<18?"Jó délutánt, Koszi!":"Jó estét, Koszi!"}
@@ -97,6 +100,8 @@ function home(){
    <div class="rank">Rang: <b>${esc(rk.name)}</b>${rk.next?` <i>· még ${rk.next[0]-rk.n} főzés a szintlépésig</i>`:""}</div></div>
    <div class="art">${ART.squat}</div></div></header>
   <div class="pad">
+  <form class="hsearch" id="hsearch" role="search"><input type="search" id="hq" placeholder="Keresés: csirke, gnocchi…" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Keresés">${SRCH}</button></form>
+  <a class="hadv" href="#/receptek" id="hadv">Szűrés kalóriára, fehérjére, alapanyagra →</a>
   <section><button class="dice" id="dice">${ART.dice}<div><strong>Mit egyek ma?</strong><span>Dobj egyet, a kocka választ helyetted.</span></div></button></section>
   <section><div class="sh"><h2>${wk.title}</h2></div><p class="small" style="margin:-6px 0 10px">${esc(wk.sub)}</p>
    <div class="row">${wk.list.map(r=>card(r,{isNew:wk.isNew})).join("")}</div></section>
@@ -122,13 +127,13 @@ const FDEF={q:"",kmax:0,pmin:0,tmax:0,inc:"",exc:"",cats:[],fam:false,bomb:false
 let FL=Object.assign({},FDEF,store.get("filters",{}));
 function activeCount(){let n=0;for(const k of ["kmax","pmin","tmax"])if(FL[k])n++;if(FL.inc)n++;if(FL.exc)n++;n+=FL.cats.length;for(const k of ["fam","bomb","fav","own"])if(FL[k])n++;return n}
 function list(cat){
-  const chips=[["","Mind"],["sajat","Saját"],["bomba","Fehérjebomba"],["gyors","20 perc alatt"],...CATS.map(([k])=>[k,SHORT[k]])];
-  const sp=(cat||"").startsWith("f-")?SPICES.find(x=>x[0]===cat.slice(2)):null;
+  const chips=[["","Mind"],["sajat","Saját"],["bomba","Fehérjebomba"],["gyors","20 perc alatt"],["mugli","Muglibarát"],...CATS.map(([k])=>[k,SHORT[k]])];
+  const sp=(cat||"").startsWith("f-")?SPICES.find(x=>x[0]===cat.slice(2)):cat==="mugli"?["mugli","Muglibarát receptek","Paradicsom nélkül. Annak, aki még a Roxfortba sem kapott levelet."]:null;
   const n=activeCount();
   const tog=(k,l)=>`<label class="tg"><input type="checkbox" data-f="${k}" ${FL[k]?"checked":""}><span>${l}</span></label>`;
   return `<header class="top">${BRAND}<h1>${sp?esc(sp[1]):"Receptek"}</h1><p>${sp?esc(sp[2]):`${live().length} recept feloldva, ${ALL.length-live().length} még titkos.`}</p></header>
   <div class="pad"><a class="btn dark addBtn" href="#/uj">+ Saját recept hozzáadása</a>
-  <input class="search" id="q" type="search" placeholder="Keresés névre vagy alapanyagra…" value="${esc(FL.q)}" autocomplete="off">
+  <input class="search" id="q" type="search" enterkeyhint="search" placeholder="Keresés névre vagy alapanyagra…" value="${esc(FL.q)}" autocomplete="off">
   <div class="chips">${chips.map(([k,nm])=>`<a class="chip${(cat||"")===k?" on":""}" href="#/receptek${k?"/"+k:""}">${esc(nm)}</a>`).join("")}</div>
   <details class="filters" id="fbox" ${store.get("fopen",false)?"open":""}><summary><span>Szűrők${n?` <b class="fn">${n}</b>`:""}</span><span class="small">kalória, fehérje, alapanyag, idő…</span></summary>
    <div class="fgrid">
@@ -149,11 +154,12 @@ function list(cat){
   <p class="count" id="count"></p>
   <div class="grid" id="results"></div></div>`;
 }
+const noTomato=r=>!r.i.some(x=>/paradicsom|passata|salsa|kecsap/.test(x[0]+" "+x[2]));
 const terms=s=>s.toLowerCase().split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
 function filterList(cat){
   store.set("filters",FL);
   let rs=ALL.slice();
-  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat==="reggeli")rs=rs.filter(r=>r.c==="reggeli"||r.rg);else if(cat)rs=rs.filter(r=>r.c===cat);
+  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat==="mugli")rs=rs.filter(noTomato);else if(cat==="reggeli")rs=rs.filter(r=>r.c==="reggeli"||r.rg);else if(cat)rs=rs.filter(r=>r.c===cat);
   const any=activeCount()||FL.q;
   if(any)rs=rs.filter(unlocked);
   const q=FL.q.trim().toLowerCase();
@@ -213,7 +219,7 @@ function recipe(id){
     ${r.fam&&n!==4?`<button class="btn ghost famBtn" data-set="4">Családi adag: 4 főre (2 felnőtt, 2 gyerek)</button>`:""}
     ${k!==1?`<p class="scale">Átszámolva ${n} adagra (az eredeti recept ${r.n} adagos).</p>`:""}
     ${r.c==="csalad"?`<p class="small">Családi recept: 4 adag = 2 felnőtt + 2 gyerek. A makrók egy átlagos adagra szólnak, egy nagyobb felnőtt adag kb. 1,3-szorosa.</p>`:""}
-    <ul class="ing">${r.i.map(x=>`<li><span>${esc(scaleTxt(x[2],k))}</span></li>`).join("")}</ul>
+    <ul class="ing">${(()=>{const seen=new Set();return r.i.map(x=>{const g=GLOSS.find(([re,w])=>!seen.has(w)&&re.test(x[2]));if(g)seen.add(g[1]);return `<li><span>${esc(scaleTxt(x[2],k))}${g?`<small class="gl">${esc(g[1])}</small>`:""}</span></li>`}).join("")})()}</ul>
     <div class="btns2"><button class="btn ghost" id="toShop">Bevásárlólistára</button><button class="btn ghost" id="print">Nyomtatás</button></div><button class="btn ghost" id="share" style="margin-top:10px">Megosztás</button></section>
    <section><h2 style="font-size:22px;font-weight:800">Elkészítés</h2><ol class="steps">${r.p.map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></section>
    ${r.tip?`<section><div class="tip"><b>Séftipp:</b> ${esc(r.tip)}</div></section>`:""}
@@ -357,6 +363,7 @@ function route(){
   v.innerHTML=html;
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===tab));
   if(h[0]==="receptek")wireFilters(h[1]||"");
+  const hs=$("#hsearch");if(hs){hs.onsubmit=e=>{e.preventDefault();FL.q=$("#hq").value.trim();store.set("filters",FL);location.hash="#/receptek"};$("#hadv").onclick=()=>store.set("fopen",true)}
   if(h[0]==="f"&&cookState)renderCook();
   if(h[0]==="r"&&byId[h[1]])wireRecipe(byId[h[1]]);
   if(h[0]==="uj"||h[0]==="szerk")wireForm(h[1]);
