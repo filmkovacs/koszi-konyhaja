@@ -68,8 +68,8 @@ function scaleTxt(t,k){
 }
 
 /* ---- humor ---- */
-const RANKS=[[0,"Konyhai kezdő"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanálbajnok"],[16,"Séfgyakornok"],[25,"Séfhelyettes"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
-const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","Szenvedés nélkül nincs gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt."];
+const RANKS=[[0,"Konyhai kezdő"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanálbajnok"],[16,"Séfgyakornok"],[25,"Sous-chef"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
+const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt.","Edzés utáni kaja: nem cheat meal, hanem flex.","Főzni chill. Mosogatni kevésbé."];
 const total=()=>Object.values(cooked).reduce((a,b)=>a+b,0);
 function rank(){const n=total();let cur=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){if(n>=RANKS[i][0]){cur=RANKS[i];next=RANKS[i+1]||null}}return {name:cur[1],next,n}}
 function greet(){const h=today().getHours();return h<5?"Éjféli nasi, Koszi?":h<10?"Jó reggelt, Koszi!":h<14?"Szia, Koszi!":h<18?"Jó délutánt, Koszi!":"Jó estét, Koszi!"}
