@@ -123,6 +123,11 @@ r({id:"kebab-bowl",fsz:["steak","chili"],c:"gyros",t:"Köfte bowl bulgurral",s:"
 i:[["marhadarált5",350,"350 g sovány darált marha"],["bulgur",120,"120 g bulgur"],["hagyma",50,"1/2 hagyma"],["görögjoghurt0",150,"150 g görög joghurt"],["uborka",100,"1/3 uborka"],["paradicsom",150,"1 paradicsom"],["lilahagyma",40,"1/4 lila hagyma"],["citrom",15,"1/4 citrom"],[F,0,"kömény, egy csipet fahéj, chili, petrezselyem, menta, só"]],
 p:["Öntsd le a bulgurt kétszeres mennyiségű forró vízzel, fedd le, és hagyd állni (15 perc).","Keverd össze a darált húst a reszelt hagymával, a fűszerekkel és sóval, formázz belőle kis hosszúkás rudakat (köftét).","Süsd serpenyőben forgatva, amíg átsül (10 perc).","Keverd ki a joghurtot mentával, citromlével és sóval.","Rakd tálba: bulgur, köfte, zöldségek, joghurtos mártás."]});
 
+r({id:"lila-feher-wrap",fsz:["fokhagymas"],c:"gyros",t:"Lila-fehér csirkés wrap",s:"Lila káposzta, fehér joghurtszósz: meccsnapi wrap az újpesti szívnek. Hajrá, Lilák!",m:20,n:2,
+i:[["csirkemell",400,"400 g csirkemell"],["teljeskiörlésűtortilla",120,"2 nagy tortilla"],["saláta",150,"150 g lila káposzta"],["lilahagyma",40,"1/2 lila hagyma"],["görögjoghurt0",150,"150 g görög joghurt"],["feta",40,"40 g feta"],["citrom",15,"1/4 citrom"],["olívaolaj",10,"1 ek olaj"],[F,0,"gyrosfűszer vagy Extra fokhagymás, só, bors"]],
+p:["Vágd csíkokra a csirkét, fűszerezd, és süsd meg forró olajon (8 perc).","Gyalulj vékonyra a lila káposztát, keverd össze a lila hagymával, egy kis citromlével és sóval.","Fehér szósz: keverd össze a joghurtot a morzsolt fetával és egy csipet fokhagymás fűszerrel.","Melegítsd meg a tortillákat, kend meg a szósszal, rakd rá a káposztát és a csirkét, és tekerd fel.","Vágd félbe ferdén, hogy látsszon a lila-fehér belseje."],
+tip:"Meccs előtt is elkészítheted: fóliába tekerve a hűtőben egy napig jó marad."});
+
 /* ───────── INDIAI ───────── */
 r({id:"butter-chicken",fam:1,fsz:["chili"],c:"indiai",t:"Butter chicken, gyúrós kiadás",s:"Krémes, illatos, és a vaj nagy része csak gondolatban van benne.",m:35,n:2,
 i:[["csirkemell",450,"450 g csirkemell"],["basmati",140,"140 g basmati rizs"],["görögjoghurt0",150,"150 g görög joghurt"],["passata",250,"250 g passata"],["főzőtejszín",80,"80 ml főzőtejszín"],["vaj",15,"15 g vaj"],["hagyma",80,"1 kis hagyma"],["fokhagyma",9,"3 gerezd fokhagyma"],["gyömbér",10,"2 cm gyömbér"],[F,0,"2 tk garam masala, 1 tk kurkuma, 1 tk kömény, chili, só, koriander"]],
@@ -340,7 +345,7 @@ p:["Áztasd be a rizstésztát forró vízbe (8 perc), majd szűrd le.","Keverd 
 r({w:2,id:"csirkes-ramen",fsz:["chili"],c:"csirke",t:"15 perces csirkés ramen",s:"Kollégiumi kaja, felnőtt kiadásban.",m:15,n:2,
 i:[["csirkemell",300,"300 g csirkemell"],["spagetti",120,"120 g ramentészta"],["tojás",100,"2 tojás"],["alaplé",800,"800 ml csirkealaplé"],["szójaszósz",30,"2 ek szójaszósz"],["spenót",60,"1 marék spenót"],["gomba",100,"100 g gomba"],["gyömbér",5,"gyömbér"],[F,0,"újhagyma, chili, szezám"]],
 p:["Főzd a tojásokat lágyra (6 perc), majd tedd őket hideg vízbe.","Forrald fel az alaplevet a szójaszósszal és a gyömbérrel, főzd benne a vékonyra szelt csirkét és a gombát (6 perc).","Add hozzá a tésztát (3 perc), a végén a spenótot.","Tálald félbevágott tojással, újhagymával."]});
-r({w:2,id:"airfryer-chicken-wings",fsz:["steak","chili"],c:"csirke",t:"Mézes-chilis csirkeszárny",s:"Meccsnézős kaja. Gól!",m:30,n:2,
+r({w:2,id:"airfryer-chicken-wings",fsz:["steak","chili"],c:"csirke",t:"Mézes-chilis csirkeszárny",s:"Meccsnézős kaja. Gól! Hajrá, Lilák!",m:30,n:2,
 i:[["csirkecomb",600,"600 g csirkeszárny vagy alsócomb"],["méz",20,"1 ek méz"],["sriracha",20,"1 ek sriracha"],["szójaszósz",15,"1 ek szójaszósz"],["görögjoghurt0",100,"100 g görög joghurt"],[F,0,"fokhagymapor, füstölt paprika, só"]],
 p:["Fűszerezd a csirkét sóval, fokhagymaporral és paprikával.","Süsd airfryerben 200 fokon, félidőben megforgatva (22 perc).","Keverd össze a mézet, a srirachát és a szójaszószt, forgasd bele a forró csirkét.","Mártogatós: joghurt, fokhagyma, snidling."]});
 r({w:2,id:"tiramisu-pohar",c:"edes",t:"Fehérjés tiramisu pohárban",s:"Olasz desszert, ami nem cheat meal. Na jó, csak egy kicsit.",m:10,n:2,

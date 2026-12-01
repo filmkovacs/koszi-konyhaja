@@ -155,7 +155,7 @@ section{margin-top:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .brand{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;text-decoration:none;border-radius:999px;padding:6px 14px 6px 8px;font:900 16px Rubik,sans-serif;letter-spacing:-.01em;margin-bottom:14px}
-.brand svg{width:26px;height:26px;background:#ff7a00;border-radius:50%;padding:2px}
+.brand svg{width:26px;height:26px;background:var(--or);border-radius:50%;padding:2px}
 .hero{position:relative}
 .brandsm{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:#111;color:#fff;border-radius:999px;padding:4px 12px;font:900 13px Rubik,sans-serif;white-space:nowrap}
 @media print{.brand{-webkit-print-color-adjust:exact;print-color-adjust:exact}.brandsm{display:inline-block;position:static;transform:none;margin-top:4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -174,7 +174,7 @@ section{margin-top:24px}
 @media(max-width:420px){.spices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .welcome{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 56px)}
-.wbox{background:var(--or);color:#111;border-radius:26px;padding:14px 16px;width:min(440px,100%);max-height:100%;overflow:auto;--ink:#111;--bg:#ff7a00;--paper:#fff}
+.wbox{background:var(--or);color:#111;border-radius:26px;padding:14px 16px;width:min(440px,100%);max-height:100%;overflow:auto;--ink:#111;--bg:var(--or);--paper:#fff}
 .wbox .brand{margin-bottom:6px}
 .wart{width:96px;margin:0 auto;color:#111;--or:#fff}
 .wart svg{width:100%;height:auto;display:block}
@@ -270,3 +270,13 @@ svg [class^="a-"]{transform-box:view-box}
 .hadv{display:inline-block;font:700 14px Rubik,sans-serif;color:var(--orink);text-decoration:none;margin:2px 0 4px}
 .ing .gl{display:block;font-size:13px;color:var(--soft);margin-top:2px;line-height:1.35}
 @media print{.ing .gl{display:none}}
+
+/* Lila-fehér (újpesti) mód */
+:root[data-accent=lila]{--or:#a46ad9;--orink:#6b2fa3}
+@media (prefers-color-scheme:dark){:root[data-accent=lila]:not([data-theme=light]){--orink:#c9a2f0}}
+:root[data-accent=lila][data-theme=dark]{--orink:#c9a2f0}
+.fan{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,#a46ad9 18%,var(--card));border-radius:20px;padding:14px 16px}
+.fan b{font:800 17px Rubik,sans-serif;display:block}
+.fan p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.fan .btn{flex:none;width:auto;padding:10px 14px;margin:0}
+.fan .sw{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(90deg,#6b2fa3 50%,#fff 50%);border:2px solid var(--ink)}

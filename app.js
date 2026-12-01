@@ -6,6 +6,8 @@ const CATS=[["reggeli","Reggeli"],["csirke","Csirke"],["teszta","Tészta és gno
 const SRCH=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 // Kevésbé ismert hozzávalók rövid magyarázata (a hozzávalólistában jelenik meg)
 const GLOSS=[[/skyr/i,"Izlandi sűrű joghurt, nagyon sok fehérjével. A tejespultnál, a joghurtok között találod."],[/cottage/i,"Szemcsés, enyhe friss sajt, sok fehérjével."],[/passata/i,"Áttört, sűrű paradicsomlé üvegben, a paradicsomkonzervek mellett."],[/pankó/i,"Japán zsemlemorzsa, nagyobb pelyhekkel, ropogósabb bundát ad."],[/edamame/i,"Zöld szójabab, a fagyasztott zöldségek között találod."],[/bulgur/i,"Előfőzött, tört búza. Csak le kell önteni forró vízzel."],[/orzo/i,"Rizsszem alakú tészta."],[/garam masala/i,"Indiai fűszerkeverék (kömény, koriander, fahéj, kardamom). Fűszerboltban vagy a nagyobb boltokban kapható."],[/sriracha/i,"Csípős thai chiliszósz, a világkonyhás polcon."],[/salsa/i,"Mexikói paradicsomos-chilis mártogatós, üvegben kapható."],[/currypaszta/i,"Fűszerpaszta curryhez, üvegben, az ázsiai polcon."],[/tandoori/i,"Indiai fűszerkeverék grillezett húsokhoz."],[/teriyaki/i,"Édeskés japán szójás szósz, üvegben kapható."],[/juharszirup/i,"Kanadai édesítőszirup, a mézek mellett."],[/zabliszt/i,"Ledarált zabpehely. Otthon aprítóban 1 perc alatt elkészül."],[/kókusztej/i,"Konzerv kókusztej, a light változat kevesebb zsírral."],[/lecsópaprika/i,"Sárga, vékony húsú magyar paprika."]];
+const LILA=()=>store.get("accent","")==="lila";
+function applyAccent(){const d=document.documentElement;if(LILA())d.dataset.accent="lila";else delete d.dataset.accent;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=LILA()?"#a46ad9":"#ff7a00"}
 const CATNAME=Object.fromEntries(CATS);
 // Az ajándék fűszerek (Fűszerbár)
 const SPICES=[["gulyas","Gulyás Cuvée","Mesterkeverék gulyáshoz, pörkölthöz, paprikás ételekhez"],["fokhagymas","Extra fokhagymás","Ínyenc fokhagymás keverék csirkéhez, garnélához, gyroshoz"],["steak","Pecsenye-grill-steak","Steakhez, darált húshoz, grillhez"],["nagymama","Nagymama Grill","Tepsis csirkéhez, krumplihoz, sütős fogásokhoz"],["chili","Chilipehely maggal","Csípősség a felnőttek adagjába: tésztához, curryhez, wokhoz"]];
@@ -71,8 +73,8 @@ function scaleTxt(t,k){
 }
 
 /* ---- humor ---- */
-const RANKS=[[0,"Konyhai mugli"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanálbajnok"],[16,"Séfgyakornok"],[25,"Sous-chef"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
-const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt.","Edzés utáni kaja: nem cheat meal, hanem flex.","Főzni chill. Mosogatni kevésbé.","Muglibarát szűrő: ami nem kell, eltűnik a tányérról. Varázspálca nélkül.","Ma még mugli, holnap konyhafőnök."];
+const RANKS=[[0,"Konyhai mugli"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanálbajnok"],[16,"Séfgyakornok"],[25,"Sous-chef"],[40,"Újpesti konyhafőnök"],[60,"Koszi, a legenda"]];
+const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt.","Edzés utáni kaja: nem cheat meal, hanem flex.","Főzni chill. Mosogatni kevésbé.","Muglibarát szűrő: ami nem kell, eltűnik a tányérról. Varázspálca nélkül.","Ma még mugli, holnap konyhafőnök.","Lila-fehér szív, narancssárga kötény.","Újpesttől Dunakesziig mindenhol jólesik egy jó vacsora.","Hajrá, Lilák! A serpenyő is drukkol."];
 const total=()=>Object.values(cooked).reduce((a,b)=>a+b,0);
 function rank(){const n=total();let cur=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){if(n>=RANKS[i][0]){cur=RANKS[i];next=RANKS[i+1]||null}}return {name:cur[1],next,n}}
 function greet(){const h=today().getHours();return h<5?"Éjféli nasi, Koszi?":h<10?"Jó reggelt, Koszi!":h<14?"Szia, Koszi!":h<18?"Jó délutánt, Koszi!":"Jó estét, Koszi!"}
@@ -121,7 +123,8 @@ function home(){
    ${own.length?`<div class="row">${ALL.filter(r=>r.own).slice(-6).reverse().map(r=>card(r)).join("")}</div>`:`<div class="tip">Van egy bevált kajád? Írd be, és itt lesz a többi mellett, főző móddal és bevásárlólistával együtt.</div>`}
    <a class="btn dark addBtn" href="#/uj">+ Saját recept hozzáadása</a></section>
   <p class="quote">„${esc(quote())}”</p>
-  <p class="foot">Koszi konyhája · ${ALL.length} recept, szeretettel a kollégáidtól</p></div>`;
+  <section><div class="fan"><span class="sw" aria-hidden="true"></span><div style="flex:1;min-width:0"><b>${LILA()?"Hajrá, Lilák!":"Szurkolói mód"}</b><p>${LILA()?"Lila-fehérben főz a konyha. Újpestről szeretettel.":"Kapcsold lila-fehérre az egész appot."}</p></div><button class="btn ghost" id="accent">${LILA()?"Narancs":"Lila-fehér"}</button></div></section>
+  <p class="foot">Koszi konyhája · ${ALL.length} recept · Dunakeszin főzve, Újpestért drukkolva · szeretettel a kollégáidtól</p></div>`;
 }
 const MUG=[["paradicsom","Paradicsom",/paradicsom|passata|salsa|kecsap/],["gomba","Gomba",/gomba/],["hagyma","Hagyma",/(^|[^k])hagyma/],["hal","Hal és tenger gyümölcsei",/garnéla|lazac|tonhal|tőkehal/],["tojas","Tojás",/tojás/],["csipos","Csípős",/chili|sriracha|csípős|currypaszta/],["dio","Dió, mogyoró",/mogyoró|kesudió|dió/],["sajt","Sajt",/sajt|mozzarella|parmezán|cheddar|feta/],["tejfol","Tejszín, tejföl",/tejszín|tejföl/],["avokado","Avokádó",/avokádó/],["spenot","Spenót",/spenót/],["koriander","Koriander",/koriander/]];
 const FDEF={mug:[],q:"",kmax:0,pmin:0,tmax:0,inc:"",exc:"",cats:[],fam:false,bomb:false,fav:false,own:false,sort:""};
@@ -367,6 +370,7 @@ function route(){
   v.innerHTML=html;
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===tab));
   if(h[0]==="receptek"){wireFilters(h[1]||"");if(h[1]==="mugli")setTimeout(()=>{const m=$("#mugsec");if(m)m.scrollIntoView({block:"center"})},60)}
+  const ac=$("#accent");if(ac)ac.onclick=()=>{store.set("accent",LILA()?"":"lila");applyAccent();route();toast(LILA()?"Hajrá, Lilák! 💜":"Vissza a narancshoz")};
   const hs=$("#hsearch");if(hs){hs.onsubmit=e=>{e.preventDefault();FL.q=$("#hq").value.trim();store.set("filters",FL);location.hash="#/receptek"};$("#hadv").onclick=()=>store.set("fopen",true)}
   if(h[0]==="f"&&cookState)renderCook();
   if(h[0]==="r"&&byId[h[1]])wireRecipe(byId[h[1]]);
@@ -397,7 +401,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{const i=e.target.dataset?.i;if(i!==undefined){shop[+i].done=e.target.checked;store.set("shop",shop);e.target.closest("li").classList.toggle("done",e.target.checked);badge()}});
 window.addEventListener("hashchange",route);
-route();
+applyAccent();route();
 welcome(new URLSearchParams(location.search).has("udv"));
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 })();
