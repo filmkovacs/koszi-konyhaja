@@ -182,15 +182,15 @@ i:[["tonhalsteak",300,"2 tonhalsteak (300 g)"],["szezám",20,"20 g szezámmag"],
 p:["Tedd fel a rizst (12 perc), a brokkolit párold (5 perc).","Forgasd a tonhalsteaket szezámmagba.","Nagyon forró serpenyőben süsd oldalanként (1 perc). Belül maradjon rózsaszín!","Keverd ki a szószt: szójaszósz, lime, szezámolaj, reszelt gyömbér.","Szeleteld fel a tonhalat, és tálald a rizzsel, brokkolival és szósszal."]});
 
 /* ───────── ÉDES, DE FEHÉRJÉS ───────── */
-r({id:"feherjes-palacsinta",fam:1,c:"edes",t:"Fehérjés palacsinta",s:"Vasárnap reggel, lelkiismeret-furdalás nélkül.",m:20,n:1,
+r({id:"feherjes-palacsinta",rg:1,fam:1,c:"edes",t:"Fehérjés palacsinta",s:"Vasárnap reggel, lelkiismeret-furdalás nélkül.",m:20,n:1,
 i:[["zabpehely",40,"40 g zabpehely"],["tojás",100,"2 tojás"],["fehérjepor",30,"30 g vaníliás fehérjepor"],["tej15",100,"100 ml tej"],["banán",60,"1/2 banán"],["görögjoghurt0",80,"80 g görög joghurt"],["bogyós",80,"80 g bogyós gyümölcs"]],
 p:["Turmixold össze a zabot, a tojásokat, a fehérjeport, a tejet és a banánt (1 perc).","Hagyd állni, hogy besűrűsödjön (3 perc).","Tapadásmentes serpenyőben süss belőle kis palacsintákat, oldalanként (2 perc).","Tálald joghurttal és gyümölccsel."]});
 
-r({id:"overnight-zab",c:"edes",t:"Csokis-mogyoróvajas overnight zab",s:"Este 3 perc munka, reggel jutalom.",m:5,n:1,
+r({id:"overnight-zab",rg:1,c:"edes",t:"Csokis-mogyoróvajas overnight zab",s:"Este 3 perc munka, reggel jutalom.",m:5,n:1,
 i:[["zabpehely",50,"50 g zabpehely"],["skyr",150,"150 g skyr"],["tej15",100,"100 ml tej"],["fehérjepor",20,"20 g csokis fehérjepor"],["kakaópor",5,"1 tk kakaó"],["mogyoróvaj",15,"1 ek mogyoróvaj"],["banán",60,"1/2 banán"]],
 p:["Keverd össze egy üvegben a zabot, a skyrt, a tejet, a fehérjeport és a kakaót.","Zárd le, és tedd a hűtőbe éjszakára (legalább 4 óra).","Reggel tegyél rá szeletelt banánt és mogyoróvajat."]});
 
-r({id:"turokrem-bogyos",c:"edes",t:"Túrókrém bogyós gyümölccsel",s:"A legegyszerűbb desszert. Ennyi, tényleg.",m:5,n:1,
+r({id:"turokrem-bogyos",rg:1,c:"edes",t:"Túrókrém bogyós gyümölccsel",s:"A legegyszerűbb desszert. Ennyi, tényleg.",m:5,n:1,
 i:[["túró",250,"250 g túró"],["görögjoghurt0",80,"80 g görög joghurt"],["bogyós",120,"120 g bogyós gyümölcs (fagyasztott is jó)"],["méz",10,"2 tk méz vagy édesítő"],["citrom",5,"citromhéj"]],
 p:["Keverd krémesre a túrót a joghurttal, a mézzel és a citromhéjjal (villával vagy botmixerrel).","Tedd pohárba, a tetejére a gyümölcs. Kész."]});
 
@@ -215,11 +215,66 @@ r({id:"feherjegolyo",fam:1,c:"edes",t:"Zabos-datolyás fehérjegolyó",s:"Zsebbe
 i:[["datolya",120,"120 g magozott datolya"],["zabpehely",80,"80 g zabpehely"],["fehérjepor",60,"60 g fehérjepor"],["mogyoróvaj",60,"60 g mogyoróvaj"],["kakaópor",10,"1 ek kakaó"],["kókuszreszelék",15,"kókuszreszelék a forgatáshoz"]],
 p:["Áztasd a datolyát forró vízben, hogy megpuhuljon (5 perc), majd csöpögtesd le.","Aprítógépben dolgozd össze az összes hozzávalót, amíg összeáll. Ha túl száraz, adj hozzá egy kanál vizet.","Formázz belőle 12 golyót, forgasd kókuszba. Hűtőben egy hétig eláll."]});
 
-r({id:"feherjes-gofri",fam:1,c:"edes",t:"Fehérjés gofri",s:"Ropogós kívül, puha belül, mint a jó edző.",m:15,n:1,
+r({id:"feherjes-gofri",rg:1,fam:1,c:"edes",t:"Fehérjés gofri",s:"Ropogós kívül, puha belül, mint a jó edző.",m:15,n:1,
 i:[["zabliszt",40,"40 g zabliszt"],["fehérjepor",30,"30 g vaníliás fehérjepor"],["tojás",50,"1 tojás"],["görögjoghurt0",100,"100 g görög joghurt"],["tej15",50,"50 ml tej"],["sütőpor",3,"1/2 tk sütőpor"],["bogyós",80,"80 g gyümölcs a tetejére"],["juharszirup",10,"2 tk juharszirup"]],
 p:["Keverd össze a zablisztet, a fehérjeport és a sütőport.","Add hozzá a tojást, 50 g joghurtot és a tejet, keverd csomómentesre.","Süsd gofrisütőben, amíg aranybarna (4 perc).","Tálald a maradék joghurttal, gyümölccsel és juharsziruppal."],
 tip:"Ha nincs gofrisütőd, serpenyőben amerikai palacsintának is tökéletes."});
 
+
+/* ───────── REGGELI ───────── */
+r({id:"feherjes-rantotta",fam:1,fsz:["fokhagymas"],c:"reggeli",t:"Krémes fehérjés rántotta pirítóssal",s:"A reggeli alapgyakorlat. Lassú tűz, sok fehérje, nulla stressz.",m:10,n:1,
+i:[["tojás",150,"3 tojás"],["tojásfehérje",100,"100 g tojásfehérje"],["cottage",50,"50 g cottage cheese"],["kenyér",60,"1 szelet teljes kiőrlésű kenyér"],["vaj",5,"5 g vaj"],["koktélparadicsom",100,"100 g koktélparadicsom"],[F,0,"só, bors, snidling"]],
+p:["Verd fel a tojásokat a tojásfehérjével, sózd, borsozd.","Olvaszd fel a vajat egy serpenyőben, kis lángon.","Öntsd bele a tojást, és fakanállal lassan, folyamatosan tologasd, amíg krémesen megszilárdul (4 perc).","Húzd le a tűzről, keverd bele a cottage cheese-t, és szórd meg snidlinggel.","Pirítsd meg a kenyeret, és tálald a rántottával és a paradicsommal."],
+tip:"A titok a kis láng: ha sietsz, gumis lesz. Vedd le a tűzről, amikor még kicsit fényes."});
+
+r({id:"sonkas-melegszendvics",fam:1,c:"reggeli",t:"Sonkás-sajtos melegszendvics",s:"A klasszikus, amit mindenki szeret. Most több sonkával.",m:15,n:2,
+i:[["kenyér",160,"4 szelet teljes kiőrlésű kenyér"],["pulykasonka",150,"150 g pulykasonka"],["mozzarellalight",100,"100 g light mozzarella"],["paradicsom",100,"1 paradicsom"],["tejföl12",40,"2 ek tejföl"],[F,0,"oregánó, bors"]],
+p:["Melegítsd elő a sütőt 200 fokra, vagy kapcsold be az airfryert.","Kend meg a kenyereket vékonyan tejföllel.","Tegyél rájuk sonkát, paradicsomkarikát és reszelt sajtot, majd szórd meg oregánóval.","Süsd, amíg a sajt megolvad és a széle ropogós (7 perc)."],
+tip:"Szendvicssütőben is működik: két szelet közé tedd a tölteléket."});
+
+r({id:"csirkes-pesztos-melegszendvics",c:"reggeli",t:"Csirkés-pesztós melegszendvics",s:"Melegszendvics, ami szintet lépett.",m:15,n:2,
+i:[["kenyér",160,"4 szelet kenyér"],["csirkemell",200,"200 g sült csirkemell (maradék is jó)"],["pesztó",30,"2 ek pesztó"],["mozzarellalight",100,"100 g light mozzarella"],["koktélparadicsom",100,"100 g koktélparadicsom"],["spenót",30,"1 marék spenót"]],
+p:["Szeleteld vékonyra a csirkét, a paradicsomot vágd félbe.","Kend meg a kenyereket pesztóval, rakj rájuk spenótot, csirkét, paradicsomot és sajtot.","Süsd sütőben 200 fokon vagy airfryerben, amíg a sajt megolvad (7 perc)."]});
+
+r({id:"tonhalas-melegszendvics",fsz:["chili"],c:"reggeli",t:"Tonhalas-cheddaros melegszendvics",s:"Amerikában tuna meltnek hívják, itthon egyszerűen nagyon jó.",m:12,n:2,
+i:[["kenyér",160,"4 szelet kenyér"],["tonhalkonzerv",160,"1 doboz tonhal (saját lében)"],["görögjoghurt0",60,"60 g görög joghurt"],["cheddar",50,"50 g cheddar"],["lilahagyma",30,"1/4 lila hagyma"],["uborka",50,"1 kis csemegeuborka vagy friss uborka"],[F,0,"mustár, bors, chilipehely"]],
+p:["Keverd össze a lecsöpögtetett tonhalat a joghurttal, egy kis mustárral, apróra vágott hagymával és uborkával.","Kend a kenyerekre, és szórd meg reszelt cheddarral.","Süsd sütőben 200 fokon vagy airfryerben, amíg a sajt bugyog (6 perc)."]});
+
+r({id:"croque-madame",c:"reggeli",t:"Tükörtojásos melegszendvics",s:"A francia croque madame laza, hazai változata. Reggelire és másnaposan is.",m:15,n:2,
+i:[["kenyér",160,"4 szelet kenyér"],["pulykasonka",120,"120 g pulykasonka"],["mozzarellalight",80,"80 g light mozzarella"],["tojás",100,"2 tojás"],["vaj",5,"5 g vaj"],[F,0,"mustár, bors, snidling"]],
+p:["Kend meg a kenyereket vékonyan mustárral, rakj rájuk sonkát és sajtot.","Süsd sütőben 200 fokon vagy airfryerben, amíg a sajt megolvad (6 perc).","Közben a vajon süss két tükörtojást, a sárgája maradjon folyós (3 perc).","Tegyél mindkét adag tetejére egy tojást, és szórd meg borssal, snidlinggel."]});
+
+r({id:"spenotos-fetas-omlett",fsz:["fokhagymas"],c:"reggeli",t:"Spenótos-fetás omlett",s:"Popeye reggelije, görög beütéssel.",m:10,n:1,
+i:[["tojás",150,"3 tojás"],["tojásfehérje",60,"60 g tojásfehérje"],["spenót",60,"2 marék spenót"],["feta",30,"30 g feta"],["koktélparadicsom",60,"pár koktélparadicsom"],["olívaolaj",5,"1 tk olaj"],["kenyér",40,"1 kis szelet kenyér"],[F,0,"só, bors, fokhagymapor"]],
+p:["Hevítsd az olajat, dobd bele a spenótot, és hagyd összeesni (1 perc).","Verd fel a tojásokat a fehérjével és a fűszerekkel, öntsd a spenótra.","Kis lángon, fedő alatt süsd, amíg a teteje majdnem megszilárdul (4 perc).","Morzsold rá a fetát és a félbevágott paradicsomot, hajtsd félbe, és tálald kenyérrel."]});
+
+r({id:"tojasmuffin",fam:1,c:"reggeli",t:"Sonkás-zöldséges tojásmuffin",s:"Vasárnap megsütöd, hétköznap csak felkapod. Meal prep reggelire.",m:30,n:4,
+i:[["tojás",400,"8 tojás"],["pulykasonka",120,"120 g pulykasonka"],["paprika",100,"1 paprika"],["spenót",50,"1 marék spenót"],["cheddar",50,"50 g cheddar"],["olívaolaj",5,"egy kevés olaj a formához"],[F,0,"só, bors, édes paprika"]],
+p:["Melegítsd elő a sütőt 180 fokra, és kend ki a 12 lyukú muffinformát.","Vágd apróra a sonkát, a paprikát és a spenótot, oszd el a formában.","Verd fel a tojásokat a fűszerekkel, öntsd a zöldségekre, és szórd meg sajttal.","Süsd, amíg a közepe is megszilárdul (20 perc).","Hűtőben 4 napig eláll, mikróban 30 mp alatt átmelegszik."],
+tip:"A gyerekeknek is ideális: kézbe fogható, és mindenki maga válogathatja a tölteléket."});
+
+r({id:"avokados-tojasos-piritos",fsz:["chili"],c:"reggeli",t:"Avokádós pirítós buggyantott tojással",s:"A hipszter kávézók kedvence, otthon fél áron.",m:15,n:1,
+i:[["kenyér",80,"2 szelet teljes kiőrlésű kenyér"],["avokádó",70,"1/2 avokádó"],["tojás",100,"2 tojás"],["cottage",60,"60 g cottage cheese"],["citrom",5,"pár csepp citromlé"],[F,0,"só, bors, chilipehely, 1 ek ecet a vízbe"]],
+p:["Forralj vizet egy kis lábasban, tegyél bele 1 ek ecetet, és vedd lejjebb a lángot, hogy csak gyöngyözzön.","Kavard örvénybe a vizet, és engedd bele egyenként a tojásokat (3 perc). Szűrőkanállal vedd ki őket.","Közben pirítsd meg a kenyeret, és törd össze villával az avokádót citromlével, sóval.","Kend a kenyérre a cottage cheese-t, rá az avokádót és a tojást. Szórd meg chilipehellyel."],
+tip:"Buggyantás helyett lágy tojás is jó: forrásban lévő vízben 6 és fél perc."});
+
+r({id:"feherjes-bundas-kenyer",fam:1,c:"reggeli",t:"Fehérjés bundás kenyér",s:"Nagyi bundás kenyere, csak edzésterv szerint.",m:15,n:2,
+i:[["kenyér",160,"4 szelet kenyér (lehet tegnapi)"],["tojás",150,"3 tojás"],["tej15",80,"80 ml tej"],["fehérjepor",20,"20 g vaníliás fehérjepor"],["vaj",10,"10 g vaj"],["skyr",150,"150 g skyr"],["bogyós",100,"100 g bogyós gyümölcs"],[F,0,"fahéj, csipet só"]],
+p:["Verd fel a tojást a tejjel, a fehérjeporral, a fahéjjal és egy csipet sóval.","Áztasd bele a kenyérszeleteket mindkét oldalukon pár másodpercig.","Süsd a vajon közepes lángon, oldalanként aranybarnára (6 perc).","Tálald skyrrel és gyümölccsel."],
+tip:"Sós változat: fehérjepor és fahéj helyett só, bors, és tejföl meg sonka a tetejére."});
+
+r({id:"reggeli-burrito",fsz:["chili"],c:"reggeli",t:"Reggeli burrito",s:"Egy kézzel ehető reggeli. A másik kéz a kávéé.",m:15,n:2,
+i:[["teljeskiörlésűtortilla",120,"2 nagy tortilla"],["tojás",200,"4 tojás"],["pulykakolbasz",100,"100 g pulykakolbász"],["vörösbabkonzerv",80,"80 g vörösbab"],["cheddar",40,"40 g cheddar"],["salsa",60,"4 ek salsa"],[F,0,"só, bors, chili, koriander"]],
+p:["Pirítsd meg a felkarikázott kolbászt egy száraz serpenyőben (3 perc).","Öntsd rá a felvert tojást, és süsd rántottának (3 perc). Keverd bele a babot.","Töltsd a tortillákba, szórd meg sajttal és salsával, majd tekerd fel szorosan.","Pirítsd meg a serpenyőben a záró oldalával lefelé (2 perc)."],
+tip:"Előre is megcsinálhatod: fóliába tekerve a hűtőben 3 napig eláll, mikróban 1 perc."});
+
+r({id:"lecsos-tojas",fam:1,fsz:["gulyas"],c:"reggeli",t:"Lecsós tojás kolbásszal",s:"Hétvégi magyar reggeli. A kenyérrel kitörölt tányér kötelező.",m:25,n:2,
+i:[["paprika",300,"3 lecsópaprika"],["paradicsom",200,"2 paradicsom"],["hagyma",80,"1 hagyma"],["pulykakolbasz",120,"120 g pulykakolbász"],["tojás",200,"4 tojás"],["olívaolaj",10,"1 ek olaj"],["kenyér",80,"2 szelet kenyér"],[F,0,"pirospaprika, só"]],
+p:["Párold üvegesre a hagymát az olajon (4 perc), add hozzá a karikára vágott kolbászt (2 perc).","Tedd bele a felcsíkozott paprikát, és párold, amíg megpuhul (6 perc).","Add hozzá a felkockázott paradicsomot, sózd, szórd meg pirospaprikával, és főzd (5 perc).","Üsd rá a tojásokat, és kevergetve süsd, amíg megszilárdulnak (3 perc). Tálald kenyérrel."]});
+
+r({id:"zabos-feherjeshake",c:"reggeli",t:"Zabos-banános reggeli shake",s:"Ha 5 perced sincs, csak 2. Reggeli turmixpohárban.",m:2,n:1,
+i:[["zabpehely",40,"40 g zabpehely"],["banán",120,"1 banán"],["fehérjepor",30,"30 g fehérjepor"],["tej15",300,"300 ml tej"],["mogyoróvaj",15,"1 ek mogyoróvaj"]],
+p:["Tegyél mindent egy turmixgépbe.","Turmixold simára (1 perc). Kész, indulhat a nap."]});
 
 /* ───────── CSALÁDI (4 fő: 2 felnőtt + 2 gyerek) ───────── */
 r({id:"rejtett-zoldseges-bolognai",fsz:["chili"],c:"csalad",t:"Rejtett zöldséges bolognai",s:"A gyerekek nem tudják, hogy répát és cukkinit esznek. Ne áruld el!",m:35,n:4,
@@ -275,7 +330,7 @@ p:["Melegítsd elő a sütőt 200 fokra.","Forgasd össze a csirkét az olaj fel
 r({w:1,id:"karacsonyi-pulykatekercs",fam:1,fsz:["nagymama"],c:"csirke",t:"Ünnepi pulykatekercs spenóttal",s:"Ünnepi fogás, ami nem borítja a bulkot. Na jó, csak egy kicsit.",m:45,n:3,
 i:[["pulykamell",600,"600 g pulykamell egyben"],["spenót",100,"100 g spenót"],["feta",60,"60 g feta"],["fokhagyma",6,"2 gerezd fokhagyma"],["édesburgonya",500,"500 g édesburgonya"],["olívaolaj",15,"1 ek olaj"],[F,0,"kakukkfű, rozmaring, só, bors, konyhai zsineg"]],
 p:["Melegítsd elő a sütőt 200 fokra.","Vágd fel a pulykamellet hosszában, és nyisd ki, mint egy könyvet. Klopfold egyenletes vastagságúra. Itt jön a klopfolóvívás!","Szórd meg spenóttal, morzsolt fetával és fokhagymával, tekerd fel, és kösd át zsineggel.","Kend be olajjal és fűszerekkel, tedd tepsibe a cikkekre vágott édesburgonyával.","Süsd, amíg a hús átsül (35 perc). Pihentesd (5 perc), és szeleteld fel."]});
-r({w:1,id:"mezeskalacs-zabkasa",c:"edes",t:"Mézeskalácsos fehérjezabkása",s:"Advent egy tálban.",m:10,n:1,
+r({w:1,id:"mezeskalacs-zabkasa",rg:1,c:"edes",t:"Mézeskalácsos fehérjezabkása",s:"Advent egy tálban.",m:10,n:1,
 i:[["zabpehely",50,"50 g zabpehely"],["tej15",200,"200 ml tej"],["fehérjepor",25,"25 g vaníliás fehérjepor"],["méz",10,"2 tk méz"],["görögjoghurt0",60,"60 g görög joghurt"],[F,0,"mézeskalács-fűszerkeverék (fahéj, gyömbér, szegfűszeg)"]],
 p:["Főzd a zabot a tejjel és a fűszerrel, kevergetve (5 perc).","Húzd le a tűzről, és csak utána keverd bele a fehérjeport, mert forrón csomós lesz.","Tálald joghurttal és mézzel."]});
 r({w:1,id:"garnelas-rizsteszta",fsz:["chili"],c:"tenger",t:"Garnélás pad thai",s:"Thai utcai étel. A wok a súlyzód.",m:25,n:2,
@@ -295,7 +350,7 @@ p:["Keverd simára a skyrt, a krémsajtot, a fehérjeport és a mézet.","Márts
 r({w:3,id:"chili-con-carne",fsz:["gulyas","chili"],c:"gyros",t:"Chili con carne",s:"Egy lábas, három napra elég, mindennap jobb.",m:45,n:4,
 i:[["marhadarált5",500,"500 g sovány darált marha"],["vörösbabkonzerv",400,"2 doboz vörösbab"],["hámozottparadicsom",400,"1 doboz paradicsom"],["kukoricakonzerv",150,"1 kis doboz kukorica"],["hagyma",150,"1 nagy hagyma"],["paprika",150,"1 paprika"],["étcsoki",10,"10 g étcsoki (titkos összetevő)"],["rizs",200,"200 g rizs (szárazon)"],[F,0,"kömény, chili, füstölt paprika, oregánó, só"]],
 p:["Pirítsd meg a hagymát és a paprikát (5 perc).","Add hozzá a húst, és süsd morzsásra (6 perc), szórd rá a fűszereket.","Öntsd hozzá a paradicsomot, a babot, a kukoricát és a csokit, főzd kis lángon (25 perc).","Tálald rizzsel és egy kanál joghurttal."]});
-r({w:3,id:"tonhalas-tojasrantotta-wrap",fsz:["chili"],c:"tenger",t:"Reggeli tonhalas wrap",s:"Reggeli, amivel 40 g fehérjével indul a nap.",m:10,n:1,
+r({w:3,id:"tonhalas-tojasrantotta-wrap",rg:1,fsz:["chili"],c:"tenger",t:"Reggeli tonhalas wrap",s:"Reggeli, amivel 40 g fehérjével indul a nap.",m:10,n:1,
 i:[["teljeskiörlésűtortilla",60,"1 nagy tortilla"],["tojás",100,"2 tojás"],["tonhalkonzerv",80,"1/2 doboz tonhal"],["spenót",30,"1 marék spenót"],["cottage",50,"50 g cottage cheese"],[F,0,"só, bors, chili"]],
 p:["Süsd meg a tojásokat rántottának a spenóttal (3 perc).","Keverd hozzá a tonhalat és a cottage cheese-t.","Tekerd tortillába, és pirítsd meg száraz serpenyőben (1 perc)."]});
 r({w:3,id:"palak-csirke",c:"indiai",t:"Spenótos csirke curry (palak)",s:"Popeye indiai nyaralása.",m:30,n:2,
@@ -312,7 +367,7 @@ r({w:4,id:"banana-bread",fam:1,c:"edes",t:"Fehérjés banánkenyér",s:"A legjob
 i:[["banán",360,"3 túlérett banán"],["zabliszt",150,"150 g zabliszt"],["fehérjepor",60,"60 g vaníliás fehérjepor"],["tojás",100,"2 tojás"],["görögjoghurt0",150,"150 g görög joghurt"],["sütőpor",8,"2 tk sütőpor"],["mogyoró",30,"30 g dió vagy mogyoró"],[F,0,"fahéj, csipet só"]],
 p:["Melegítsd elő a sütőt 175 fokra, béleld ki a formát.","Törd össze a banánt, keverd hozzá a tojást és a joghurtot.","Add hozzá a száraz hozzávalókat, keverd össze, öntsd a formába, szórd meg dióval.","Süsd, amíg a beleszúrt tű tisztán jön ki (40 perc)."]});
 
-r({w:5,id:"shakshuka",fsz:["gulyas","chili"],c:"gyros",t:"Fetás shakshuka",s:"Reggeli, ebéd, vacsora. Bármikor jó.",m:25,n:2,
+r({w:5,id:"shakshuka",rg:1,fsz:["gulyas","chili"],c:"gyros",t:"Fetás shakshuka",s:"Reggeli, ebéd, vacsora. Bármikor jó.",m:25,n:2,
 i:[["tojás",250,"5 tojás"],["hámozottparadicsom",400,"1 doboz paradicsom"],["paprika",150,"1 paprika"],["hagyma",80,"1 hagyma"],["feta",60,"60 g feta"],["kenyér",100,"2 szelet kenyér"],["olívaolaj",10,"1 ek olaj"],[F,0,"kömény, paprika, chili, petrezselyem"]],
 p:["Pirítsd meg a hagymát és a paprikát (5 perc), add hozzá a fűszereket.","Öntsd rá a paradicsomot, főzd sűrűre (8 perc).","Nyomj mélyedéseket a szószba, üsd beléjük a tojásokat, és fedd le (6 perc).","Szórd meg fetával és petrezselyemmel, tálald kenyérrel."]});
 r({w:5,id:"csirkes-gnocchi-leves",fam:1,c:"teszta",t:"Krémes csirkés gnocchileves",s:"Hideg téli estékre. Ölelés kanállal.",m:30,n:3,
@@ -335,7 +390,7 @@ p:["Turmixold össze a fagyasztott banánt, a fehérjeport és a tejet, amíg kr
 r({w:7,id:"thai-csirke-curry",c:"csirke",t:"Zöld thai csirkecurry",s:"Bangkok illata a konyhában.",m:25,n:2,
 i:[["csirkemell",400,"400 g csirkemell"],["kókusztejlight",250,"250 ml light kókusztej"],["currypaszta",30,"1,5 ek zöld currypaszta"],["paprika",100,"1 paprika"],["brokkoli",150,"150 g brokkoli"],["basmati",140,"140 g jázmin vagy basmati rizs"],["lime",15,"lime"]],
 p:["Tedd fel a rizst (12 perc).","Pirítsd meg a currypasztát (1 perc), öntsd fel a kókusztejjel.","Add hozzá a csirkét és a zöldségeket, főzd (10 perc).","Facsarj rá lime-levet."]});
-r({w:7,id:"cottage-pancake",fam:1,c:"edes",t:"Túrós amerikai palacsinta",s:"Pihe-puha, és 30 g fehérje egy tányéron.",m:15,n:1,
+r({w:7,id:"cottage-pancake",rg:1,fam:1,c:"edes",t:"Túrós amerikai palacsinta",s:"Pihe-puha, és 30 g fehérje egy tányéron.",m:15,n:1,
 i:[["túró",150,"150 g túró"],["tojás",100,"2 tojás"],["zabliszt",40,"40 g zabliszt"],["sütőpor",3,"1/2 tk sütőpor"],["bogyós",80,"gyümölcs"],["juharszirup",10,"juharszirup"]],
 p:["Turmixold össze a túrót, a tojást, a zablisztet és a sütőport.","Süss belőle kis palacsintákat (oldalanként 2 perc).","Tálald gyümölccsel és sziruppal."]});
 r({w:7,id:"garnelas-rizs",fam:1,c:"tenger",t:"Garnélás sült rizs",s:"A maradék rizs legjobb barátja.",m:15,n:2,
@@ -348,7 +403,7 @@ p:["Főzd puhára a krumplit (18 perc), törd össze a tejjel.","Gyúrd össze a
 r({w:8,id:"csirke-saltimbocca",fam:1,c:"csirke",t:"Csirke saltimbocca",s:"A neve olaszul azt jelenti: „beugrik a szájba”. Igazuk van.",m:20,n:2,
 i:[["csirkemell",400,"2 csirkemell"],["pulykasonka",60,"4 szelet sonka"],["vaj",10,"10 g vaj"],["citrom",20,"citrom"],["orzo",120,"120 g orzo"],["spenót",100,"100 g spenót"],[F,0,"zsálya, só, bors"]],
 p:["Főzd ki az orzót (10 perc).","Klopfold vékonyra a csirkét, tegyél rá zsályát és sonkát.","Süsd a sonkás oldalával kezdve (oldalanként 3 perc).","Ugyanabban a serpenyőben olvaszd fel a vajat, facsard bele a citromot, és locsold meg vele a húst. A spenótot egy percre dobd a serpenyőbe, és tálald mellé."]});
-r({w:8,id:"csokis-chia-puding",c:"edes",t:"Csokis fehérjepuding",s:"Este elkészül, reggel már te is.",m:5,n:1,
+r({w:8,id:"csokis-chia-puding",rg:1,c:"edes",t:"Csokis fehérjepuding",s:"Este elkészül, reggel már te is.",m:5,n:1,
 i:[["skyr",150,"150 g skyr"],["tej15",100,"100 ml tej"],["fehérjepor",20,"20 g csokis fehérjepor"],["zabpehely",20,"20 g zabpehely"],["kakaópor",5,"1 tk kakaó"],["bogyós",60,"gyümölcs"]],
 p:["Keverd össze mindent egy üvegben.","Tedd a hűtőbe éjszakára (legalább 4 óra), reggel gyümölccsel edd."]});
 

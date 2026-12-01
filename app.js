@@ -2,14 +2,14 @@
 "use strict";
 const FOODS=window.FOODS, BASE=window.RECIPES, ART=window.ART;
 let ALL=BASE.slice(), byId={};
-const CATS=[["csirke","Csirke"],["teszta","Tészta és gnocchi"],["gyros","Gyros és utcai kaják"],["indiai","Indiai"],["tenger","Tenger gyümölcsei"],["edes","Édes, de fehérjés"],["csalad","Családi"]];
+const CATS=[["reggeli","Reggeli"],["csirke","Csirke"],["teszta","Tészta és gnocchi"],["gyros","Gyros és utcai kaják"],["indiai","Indiai"],["tenger","Tenger gyümölcsei"],["edes","Édes, de fehérjés"],["csalad","Családi"]];
 const CATNAME=Object.fromEntries(CATS);
 // Az ajándék fűszerek (Fűszerbár)
 const SPICES=[["gulyas","Gulyás Cuvée","Mesterkeverék gulyáshoz, pörkölthöz, paprikás ételekhez"],["fokhagymas","Extra fokhagymás","Ínyenc fokhagymás keverék csirkéhez, garnélához, gyroshoz"],["steak","Pecsenye-grill-steak","Steakhez, darált húshoz, grillhez"],["nagymama","Nagymama Grill","Tepsis csirkéhez, krumplihoz, sütős fogásokhoz"],["chili","Chilipehely maggal","Csípősség a felnőttek adagjába: tésztához, curryhez, wokhoz"]];
 const SPNAME=Object.fromEntries(SPICES.map(x=>[x[0],x[1]]));
 const jar=c=>`<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="9" y="4" width="22" height="8" rx="2" fill="#111"/><path d="M7 14 H33 V40 Q33 44 29 44 H11 Q7 44 7 40 Z" fill="${c}" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="22" width="16" height="12" rx="2" fill="#fff" stroke="#111" stroke-width="2"/></svg>`;
 const JARC={gulyas:"#e0442b",fokhagymas:"#f3e7c4",steak:"#8a5a3c",nagymama:"#ffb020",chili:"#d81e1e"};
-const SHORT={csirke:"Csirke",teszta:"Tészta",gyros:"Gyros",indiai:"Indiai",tenger:"Tenger",edes:"Édes",csalad:"Családi"};
+const SHORT={reggeli:"Reggeli",csirke:"Csirke",teszta:"Tészta",gyros:"Gyros",indiai:"Indiai",tenger:"Tenger",edes:"Édes",csalad:"Családi"};
 const WEEK1=new Date(2026,11,21); // 2026. december 21., hétfő: az első heti új adag (az átadás dec. 16.)
 const DAY=864e5;
 const $=s=>document.querySelector(s);
@@ -101,6 +101,8 @@ function home(){
   <section><div class="sh"><h2>${wk.title}</h2></div><p class="small" style="margin:-6px 0 10px">${esc(wk.sub)}</p>
    <div class="row">${wk.list.map(r=>card(r,{isNew:wk.isNew})).join("")}</div></section>
   ${nd?`<section><div class="tip"><b>Következő adag: ${fmtDate(nd.date)}, hétfő.</b> ${nd.count} új recept érkezik, összesen még ${nd.left} vár feloldásra.</div></section>`:""}
+  <section><div class="sh"><h2>Reggelire</h2><a href="#/receptek/reggeli">Mind →</a></div>
+   <div class="row">${(()=>{const l=live().filter(r=>r.c==="reggeli"||r.rg);const s=(dayIx()*3)%l.length;return l.concat(l).slice(s,s+3)})().map(r=>card(r)).join("")}</div></section>
   <section><div class="sh"><h2>Kategóriák</h2><a href="#/receptek">Mind a ${live().length} →</a></div>
    <div class="cats">${CATS.map(([k,n])=>`<a class="cat c-${k}" href="#/receptek/${k}">${ART[k]}${esc(SHORT[k])}</a>`).join("")}</div></section>
   <section><div class="sh"><h2>Fehérjebombák</h2><a href="#/receptek/bomba">Mind →</a></div>
@@ -151,7 +153,7 @@ const terms=s=>s.toLowerCase().split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
 function filterList(cat){
   store.set("filters",FL);
   let rs=ALL.slice();
-  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat)rs=rs.filter(r=>r.c===cat);
+  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat==="reggeli")rs=rs.filter(r=>r.c==="reggeli"||r.rg);else if(cat)rs=rs.filter(r=>r.c===cat);
   const any=activeCount()||FL.q;
   if(any)rs=rs.filter(unlocked);
   const q=FL.q.trim().toLowerCase();
@@ -164,7 +166,7 @@ function filterList(cat){
   const inc=terms(FL.inc),exc=terms(FL.exc);
   if(inc.length)rs=rs.filter(r=>inc.every(t=>ing(r).includes(t)||r.t.toLowerCase().includes(t)));
   if(exc.length)rs=rs.filter(r=>!exc.some(t=>ing(r).includes(t)||r.t.toLowerCase().includes(t)));
-  if(FL.cats.length)rs=rs.filter(r=>FL.cats.includes(r.c)||(FL.cats.includes("csalad")&&r.fam));
+  if(FL.cats.length)rs=rs.filter(r=>FL.cats.includes(r.c)||(FL.cats.includes("csalad")&&r.fam)||(FL.cats.includes("reggeli")&&r.rg));
   if(FL.bomb)rs=rs.filter(r=>r.bomb);
   if(FL.fam)rs=rs.filter(r=>r.fam||r.c==="csalad");
   if(FL.fav)rs=rs.filter(r=>favs.has(r.id));

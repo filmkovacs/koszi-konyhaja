@@ -2,7 +2,7 @@
 
 Fehérjedús, egyszerű receptek egy telefonos webappban. Ajándék Koszinak.
 
-- 64 recept rögtön (köztük családiak 4 főre, és receptek az ajándék Fűszerbár fűszerekhez), és 2026. december 21-től minden hétfőn 3 új (összesen 24).
+- 76 recept rögtön (köztük 12 reggeli, családiak 4 főre, és receptek az ajándék Fűszerbár fűszerekhez), és 2026. december 21-től minden hétfőn 3 új (összesen 24).
 - Adagonkénti makrók, főző mód időzítőkkel, bevásárlólista, kedvencek, Yazio-kártya, receptnyomtatás QR-kóddal, saját receptek hozzáadása (a telefonon tárolva), összetett kereső (kalória, fehérje, idő, alapanyag, kategória egyszerre), mozgó figurák (a „Mozgás csökkentése” beállításnál állnak).
 - iPhone-on: nyisd meg Safariban, Megosztás → „Főképernyőhöz adás”.
 
