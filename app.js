@@ -72,7 +72,7 @@ function scaleTxt(t,k){
 
 /* ---- humor ---- */
 const RANKS=[[0,"Konyhai mugli"],[1,"Kuktajelölt"],[3,"Kukta"],[6,"Serpenyőhuszár"],[10,"Fakanálbajnok"],[16,"Séfgyakornok"],[25,"Sous-chef"],[40,"Konyhafőnök"],[60,"Koszi, a legenda"]];
-const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt.","Edzés utáni kaja: nem cheat meal, hanem flex.","Főzni chill. Mosogatni kevésbé.","Aki nem szereti a paradicsomot, az mugli. Neki ott a Muglibarát szűrő.","Ma még mugli, holnap konyhafőnök."];
+const QUOTES=["A legjobb edzés után a legjobb vacsora jön.","No pain, no gnocchi.","Ma is guggolj. Legalább a hűtő elé.","Fehérje nélkül az izom csak álom.","A bicepsz a konyhában készül. Meg az edzőteremben, de főleg itt.","Aki klopfol, az nem téved.","Egy jó szósz többet ér, mint egy rossz szett.","Pihenőnap? A sütő nem ismeri.","Minden séf egyszer odaégetett valamit. Folytasd!","A makró nemcsak az Excelben létezik.","Előbb a bemelegítés: kapcsold be a sütőt.","Edzés utáni kaja: nem cheat meal, hanem flex.","Főzni chill. Mosogatni kevésbé.","Muglibarát szűrő: ami nem kell, eltűnik a tányérról. Varázspálca nélkül.","Ma még mugli, holnap konyhafőnök."];
 const total=()=>Object.values(cooked).reduce((a,b)=>a+b,0);
 function rank(){const n=total();let cur=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){if(n>=RANKS[i][0]){cur=RANKS[i];next=RANKS[i+1]||null}}return {name:cur[1],next,n}}
 function greet(){const h=today().getHours();return h<5?"Éjféli nasi, Koszi?":h<10?"Jó reggelt, Koszi!":h<14?"Szia, Koszi!":h<18?"Jó délutánt, Koszi!":"Jó estét, Koszi!"}
@@ -123,19 +123,20 @@ function home(){
   <p class="quote">„${esc(quote())}”</p>
   <p class="foot">Koszi konyhája · ${ALL.length} recept, szeretettel a kollégáidtól</p></div>`;
 }
-const FDEF={q:"",kmax:0,pmin:0,tmax:0,inc:"",exc:"",cats:[],fam:false,bomb:false,fav:false,own:false,sort:""};
+const MUG=[["paradicsom","Paradicsom",/paradicsom|passata|salsa|kecsap/],["gomba","Gomba",/gomba/],["hagyma","Hagyma",/(^|[^k])hagyma/],["hal","Hal és tenger gyümölcsei",/garnéla|lazac|tonhal|tőkehal/],["tojas","Tojás",/tojás/],["csipos","Csípős",/chili|sriracha|csípős|currypaszta/],["dio","Dió, mogyoró",/mogyoró|kesudió|dió/],["sajt","Sajt",/sajt|mozzarella|parmezán|cheddar|feta/],["tejfol","Tejszín, tejföl",/tejszín|tejföl/],["avokado","Avokádó",/avokádó/],["spenot","Spenót",/spenót/],["koriander","Koriander",/koriander/]];
+const FDEF={mug:[],q:"",kmax:0,pmin:0,tmax:0,inc:"",exc:"",cats:[],fam:false,bomb:false,fav:false,own:false,sort:""};
 let FL=Object.assign({},FDEF,store.get("filters",{}));
-function activeCount(){let n=0;for(const k of ["kmax","pmin","tmax"])if(FL[k])n++;if(FL.inc)n++;if(FL.exc)n++;n+=FL.cats.length;for(const k of ["fam","bomb","fav","own"])if(FL[k])n++;return n}
+function activeCount(){let n=0;for(const k of ["kmax","pmin","tmax"])if(FL[k])n++;if(FL.inc)n++;if(FL.exc)n++;n+=FL.cats.length;n+=(FL.mug||[]).length;for(const k of ["fam","bomb","fav","own"])if(FL[k])n++;return n}
 function list(cat){
-  const chips=[["","Mind"],["sajat","Saját"],["bomba","Fehérjebomba"],["gyors","20 perc alatt"],["mugli","Muglibarát"],...CATS.map(([k])=>[k,SHORT[k]])];
-  const sp=(cat||"").startsWith("f-")?SPICES.find(x=>x[0]===cat.slice(2)):cat==="mugli"?["mugli","Muglibarát receptek","Paradicsom nélkül. Annak, aki még a Roxfortba sem kapott levelet."]:null;
+  const chips=[["","Mind"],["sajat","Saját"],["bomba","Fehérjebomba"],["gyors","20 perc alatt"],["mugli","Muglibarát szűrő"],...CATS.map(([k])=>[k,SHORT[k]])];
+  const sp=(cat||"").startsWith("f-")?SPICES.find(x=>x[0]===cat.slice(2)):cat==="mugli"?["mugli","Muglibarát szűrő","Jelöld be, mi maradjon ki, és eltűnnek azok a receptek. Varázspálca nem kell hozzá."]:null;
   const n=activeCount();
   const tog=(k,l)=>`<label class="tg"><input type="checkbox" data-f="${k}" ${FL[k]?"checked":""}><span>${l}</span></label>`;
   return `<header class="top">${BRAND}<h1>${sp?esc(sp[1]):"Receptek"}</h1><p>${sp?esc(sp[2]):`${live().length} recept feloldva, ${ALL.length-live().length} még titkos.`}</p></header>
   <div class="pad"><a class="btn dark addBtn" href="#/uj">+ Saját recept hozzáadása</a>
   <input class="search" id="q" type="search" enterkeyhint="search" placeholder="Keresés névre vagy alapanyagra…" value="${esc(FL.q)}" autocomplete="off">
   <div class="chips">${chips.map(([k,nm])=>`<a class="chip${(cat||"")===k?" on":""}" href="#/receptek${k?"/"+k:""}">${esc(nm)}</a>`).join("")}</div>
-  <details class="filters" id="fbox" ${store.get("fopen",false)?"open":""}><summary><span>Szűrők${n?` <b class="fn">${n}</b>`:""}</span><span class="small">kalória, fehérje, alapanyag, idő…</span></summary>
+  <details class="filters" id="fbox" ${store.get("fopen",false)||cat==="mugli"?"open":""}><summary><span>Szűrők${n?` <b class="fn">${n}</b>`:""}</span><span class="small">kalória, fehérje, alapanyag, idő…</span></summary>
    <div class="fgrid">
     <label class="rng">Még ennyi kcal fér bele (1 adag)<output id="okmax">${FL.kmax?FL.kmax+" kcal":"bármennyi"}</output><input type="range" id="fkmax" min="0" max="1000" step="50" value="${FL.kmax}"></label>
     <label class="rng">Legalább ennyi fehérje<output id="opmin">${FL.pmin?FL.pmin+" g":"bármennyi"}</output><input type="range" id="fpmin" min="0" max="70" step="5" value="${FL.pmin}"></label>
@@ -143,6 +144,8 @@ function list(cat){
     <label class="txt">Legyen benne<input id="finc" value="${esc(FL.inc)}" placeholder="pl. csirke, rizs"></label>
     <label class="txt">Ne legyen benne<input id="fexc" value="${esc(FL.exc)}" placeholder="pl. gomba, garnéla"></label>
    </div>
+   <div class="fsub" id="mugsec">Muglibarát szűrő <small>· ami ne legyen benne</small></div>
+   <div class="tgs">${MUG.map(([k,l])=>`<label class="tg"><input type="checkbox" data-mug="${k}" ${(FL.mug||[]).includes(k)?"checked":""}><span>${esc(l)}</span></label>`).join("")}</div>
    <div class="fsub">Kategóriák</div>
    <div class="tgs">${CATS.map(([k])=>`<label class="tg"><input type="checkbox" data-cat="${k}" ${FL.cats.includes(k)?"checked":""}><span>${esc(SHORT[k])}</span></label>`).join("")}</div>
    <div class="fsub">Csak ezek</div>
@@ -154,12 +157,11 @@ function list(cat){
   <p class="count" id="count"></p>
   <div class="grid" id="results"></div></div>`;
 }
-const noTomato=r=>!r.i.some(x=>/paradicsom|passata|salsa|kecsap/.test(x[0]+" "+x[2]));
 const terms=s=>s.toLowerCase().split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
 function filterList(cat){
   store.set("filters",FL);
   let rs=ALL.slice();
-  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat==="mugli")rs=rs.filter(noTomato);else if(cat==="reggeli")rs=rs.filter(r=>r.c==="reggeli"||r.rg);else if(cat)rs=rs.filter(r=>r.c===cat);
+  if(cat==="bomba")rs=rs.filter(r=>r.bomb);else if(cat==="gyors")rs=rs.filter(r=>r.m<=20);else if(cat==="sajat")rs=rs.filter(r=>r.own);else if(cat.startsWith("f-"))rs=rs.filter(r=>(r.fsz||[]).includes(cat.slice(2)));else if(cat==="csalad")rs=rs.filter(r=>r.c==="csalad"||r.fam);else if(cat==="mugli"){}else if(cat==="reggeli")rs=rs.filter(r=>r.c==="reggeli"||r.rg);else if(cat)rs=rs.filter(r=>r.c===cat);
   const any=activeCount()||FL.q;
   if(any)rs=rs.filter(unlocked);
   const q=FL.q.trim().toLowerCase();
@@ -172,6 +174,7 @@ function filterList(cat){
   const inc=terms(FL.inc),exc=terms(FL.exc);
   if(inc.length)rs=rs.filter(r=>inc.every(t=>ing(r).includes(t)||r.t.toLowerCase().includes(t)));
   if(exc.length)rs=rs.filter(r=>!exc.some(t=>ing(r).includes(t)||r.t.toLowerCase().includes(t)));
+  if((FL.mug||[]).length){const res=MUG.filter(m=>FL.mug.includes(m[0])).map(m=>m[2]);rs=rs.filter(r=>{const t=r.i.map(x=>x[0]+" "+x[2]).join(" ").toLowerCase();return !res.some(re=>re.test(t))})}
   if(FL.cats.length)rs=rs.filter(r=>FL.cats.includes(r.c)||(FL.cats.includes("csalad")&&r.fam)||(FL.cats.includes("reggeli")&&r.rg));
   if(FL.bomb)rs=rs.filter(r=>r.bomb);
   if(FL.fam)rs=rs.filter(r=>r.fam||r.c==="csalad");
@@ -193,6 +196,7 @@ function wireFilters(cat){
   $("#finc").oninput=e=>{FL.inc=e.target.value;badge();run()};
   $("#fexc").oninput=e=>{FL.exc=e.target.value;badge();run()};
   document.querySelectorAll("[data-cat]").forEach(c=>c.onchange=()=>{const k=c.dataset.cat;FL.cats=c.checked?[...new Set([...FL.cats,k])]:FL.cats.filter(x=>x!==k);badge();run()});
+  document.querySelectorAll("[data-mug]").forEach(c=>c.onchange=()=>{const k=c.dataset.mug;FL.mug=c.checked?[...new Set([...(FL.mug||[]),k])]:(FL.mug||[]).filter(x=>x!==k);badge();run()});
   document.querySelectorAll("[data-f]").forEach(c=>c.onchange=()=>{FL[c.dataset.f]=c.checked;badge();run()});
   $("#fsort").onchange=e=>{FL.sort=e.target.value;run()};
   $("#freset").onclick=()=>{FL=Object.assign({},FDEF,{cats:[]});store.set("filters",FL);route()};
@@ -362,7 +366,7 @@ function route(){
   else html=home();
   v.innerHTML=html;
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===tab));
-  if(h[0]==="receptek")wireFilters(h[1]||"");
+  if(h[0]==="receptek"){wireFilters(h[1]||"");if(h[1]==="mugli")setTimeout(()=>{const m=$("#mugsec");if(m)m.scrollIntoView({block:"center"})},60)}
   const hs=$("#hsearch");if(hs){hs.onsubmit=e=>{e.preventDefault();FL.q=$("#hq").value.trim();store.set("filters",FL);location.hash="#/receptek"};$("#hadv").onclick=()=>store.set("fopen",true)}
   if(h[0]==="f"&&cookState)renderCook();
   if(h[0]==="r"&&byId[h[1]])wireRecipe(byId[h[1]]);
